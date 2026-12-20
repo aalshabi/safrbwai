@@ -37,6 +37,9 @@ export default function InsightsPage() {
           <AirportStatusBannerLoader className="mb-8 md:hidden" />
           <AirportStatusCardLoader className="mb-10 hidden md:block xl:hidden" />
           <InsightList insights={insights} />
+          <a className="mt-8 block text-lg font-bold underline" href="/flight-cancellation" lang="ar" dir="rtl">
+            أُلغيت رحلتك؟ خطواتك وحقوقك وفق اللائحة السعودية
+          </a>
           {isNewsletterEnabled() && <NewsletterSignup />}
         </div>
         <div className="hidden xl:block">
