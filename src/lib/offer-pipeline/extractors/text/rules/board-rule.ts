@@ -162,9 +162,13 @@ const OPTION_WORD = /(?:^|[^\p{L}])(?:الخيار|خيار|خيارات|باق�
 /** The exclusion is about one place, time or case, not the offer ("في الرحلة", "if you book …"). */
 const LIMITED_EXCLUSION =
   /^\s*(?:(?:في|ضمن)\s+(?!(?:هذا\s+)?(?:السعر|العرض|الباقة))|خلال|على|مع\s|عند|إذا|اذا|لو\s|(?:in|at|on|during|with|if|when)\b(?!\s+(?:the\s+|this\s+)?(?:price|offer|package)))/iu;
-/** The exclusion as a statement about breakfast, not the name of a rate ("without breakfast"). */
+/**
+ * The exclusion as a statement about breakfast, not the name of a rate
+ * ("without breakfast"). It stays on one line and is not a heading: in «شامل
+ * الإفطار\nغير مشمول:» the second line opens the list of other things excluded.
+ */
 const BREAKFAST_NOT_INCLUDED =
-  /(?:ال)?إفطار\s*غير\s*(?:مشمول|شامل)[ةه]?|breakfast\s+(?:is\s+)?not\s+included/giu;
+  /(?:ال)?إفطار[ \t]*غير[ \t]*(?:مشمول|شامل)[ةه]?(?![ \t]*[:：])|breakfast[ \t]+(?:is[ \t]+)?not[ \t]+included(?![ \t]*[:：])/giu;
 
 /**
  * An outright "breakfast is not included" in an offer that also includes it.
@@ -175,6 +179,8 @@ const BREAKFAST_NOT_INCLUDED =
 function contradictingExclusion(text: string, included: { index: number; evidence: string }): string | null {
   if (OPTION_WORD.test(text) || hasSeveralStays(text)) return null;
   for (const m of text.matchAll(BREAKFAST_NOT_INCLUDED)) {
+    // The same word cannot be both statements («شامل الإفطار غير مشمول التأشيرة»).
+    if (m.index < included.index + included.evidence.length && included.index < m.index + m[0].length) continue;
     const after = text.slice(m.index + m[0].length);
     if (QUALIFIED_EXCLUSION.test(after) || SCOPED_PLAN.test(after) || LIMITED_EXCLUSION.test(after)) continue;
     if (scopedBefore(text, m.index)) continue;

@@ -120,6 +120,11 @@ describe("breakfast both included and not included", () => {
     ["two rooms", "الغرفة القياسية: الإفطار غير مشمول\nالغرفة الديلوكس: شامل الإفطار"],
     ["options", "الخيار الأول شامل الإفطار بسعر 600 ريال، الثاني الإفطار غير مشمول بسعر 500 ريال"],
     ["two rates", "مع الإفطار 600 ريال، بدون الإفطار 500 ريال"],
+    ["exclusion heading on the next line", "فندق في دبي 5 ليالٍ\nشامل الإفطار\nغير مشمول:\n- التأشيرة\n- التأمين"],
+    ["exclusion heading without a colon", "شامل الإفطار\nغير مشمول\n- التأشيرة"],
+    ["exclusion heading on the same line", "شامل الإفطار غير مشمول: التأشيرة"],
+    ["unpunctuated line", "شامل الإفطار غير مشمول التأشيرة"],
+    ["English heading on the next line", "With breakfast\nNot included: visa, insurance"],
     ["another meal", "شامل الإفطار، العشاء غير مشمول"],
   ])("stays clean: %s", async (_name, text) => {
     expect(await codes(text)).not.toContain("conflicting_board");
