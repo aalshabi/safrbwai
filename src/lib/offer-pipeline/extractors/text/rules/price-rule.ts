@@ -70,7 +70,7 @@ const PARTY_WORD_SIZE: Record<string, number> = {
   six: 6,
 };
 const PER_PERSON_LABEL =
-  /(?:(?:السعر|سعر|التكلفة|تكلفة)\s*(?:للشخص|للفرد|لكل\s+(?:شخص|فرد))|(?:price|cost)\s+per\s+(?:person|pax|travell?er))\s*[:：\-–—]?\s*$/i;
+  /(?:(?:(?:السعر|سعر|التكلفة|تكلفة)\s*(?:للشخص|للفرد|لكل\s+(?:شخص|فرد))|(?:سعر|تكلفة)\s+(?:الشخص|الفرد))(?:\s+الواحد)?|(?:price|cost)\s+per\s+(?:person|pax|travell?er)|\bper[-\s]person\s+(?:price|cost|rate))\s*(?:هو|هي|is)?\s*[:：\-–—]?\s*$/i;
 const PER_NIGHT_LABEL =
   /(?:(?:السعر|سعر|التكلفة|تكلفة)\s*(?:لليلة|لكل\s+ليلة|في\s+الليلة|(?:ال)?ليلة(?:\s+الواحدة)?)|(?:nightly|per[-\s]?night)\s*(?:price|cost)?)\s*[:：\-–—]?\s*$/i;
 /**
@@ -476,7 +476,7 @@ function extractPrices(text: string): { observations: PriceObservation[]; compon
     .some((clause) => SURCHARGE_STATED.test(clause) && PACKAGE_SURCHARGE.test(clause) && !BENEFIT_ITEM.test(clause));
   // Any other amount in the offer ("cleaning fee SAR 200", "deposit SAR 500") may be part of the total.
   // An amount the offer states again as its total is the same total, not another charge.
-  const otherCharge = allMatches.some(
+  const otherCharges = allMatches.filter(
     (match) =>
       !matches.includes(match) &&
       // An amount in another currency ("total SAR 2,000 (USD 533)") is a conversion, not a charge.
@@ -488,6 +488,21 @@ function extractPrices(text: string): { observations: PriceObservation[]; compon
       // An optional or excluded extra ("Optional tour SAR 500, not included") is outside the total.
       !OPTIONAL_CHARGE.test(clauseAround(normalizedText, match.index))
   );
+  const otherCharge = otherCharges.length > 0;
+  // A discount's own amount lowers the total; it is never a charge that raises it.
+  const raisingCharge = otherCharges.some(
+    (match) => !DISCOUNT_BEFORE.test(clausePrefix(normalizedText, match.index))
+  );
+  // A lower fare for some travellers or a discount explains a total below rate × travellers;
+  // another charge, a tax on top or a per-person rate per night explains a total above it.
+  const reducedFare =
+    CHILD_REDUCED.test(normalizedText) ||
+    allMatches.some(
+      (match) =>
+        match.basis !== "total" &&
+        match.basis !== "per_person" &&
+        CHILD_FARE.test(clauseAround(normalizedText, match.index))
+    );
   for (const { amount, currency, basis, evidence, party, index, length, componentScope } of matches) {
     const key = `${amount}\u0000${currency}\u0000${basis}\u0000${componentScope ?? "package"}`;
     if (seen.has(key)) continue;
@@ -501,6 +516,10 @@ function extractPrices(text: string): { observations: PriceObservation[]; compon
     const roomScoped =
       basis === "per_night" &&
       (multipleRooms || severalStays || PER_ROOM.test(normalizedText.slice(index + length, index + length + 30)));
+    const perPersonNightly =
+      basis === "per_person" && (/ليلة|night/i.test(evidence) || PER_NIGHT_QUALIFIER.test(normalizedText.slice(index + evidence.length)));
+    const totalMayBeLower = basis === "per_person" && (discountStated || reducedFare);
+    const totalMayBeHigher = basis === "per_person" && (raisingCharge || surchargeStated || perPersonNightly);
     const totalAdjusted = basis === "per_night" && (discountStated || otherCharge || surchargeStated);
     observations.push({
       amount,
@@ -510,6 +529,8 @@ function extractPrices(text: string): { observations: PriceObservation[]; compon
       ...(party ? { party } : {}),
       ...(roomScoped ? { roomScoped } : {}),
       ...(totalAdjusted ? { totalAdjusted } : {}),
+      ...(totalMayBeLower ? { totalMayBeLower } : {}),
+      ...(totalMayBeHigher ? { totalMayBeHigher } : {}),
       ...(componentScope ? { componentScope } : {}),
     });
   }
@@ -524,6 +545,11 @@ function extractPrices(text: string): { observations: PriceObservation[]; compon
  */
 /** A traveller-type label right before an amount ("Adult SAR 2,000", "Child fare SAR 1,000", «الطفل: 1,000») marks a unit rate. */
 const UNIT_LABEL_BEFORE = /(?:adults?|child(?:ren)?|infants?|(?:ال)?بالغ|(?:ال)?طفل|(?:ال)?رضيع|للبالغ|للطفل)(?:\s+(?:fare|price|rate|ticket)s?)?\s*[:：]?\s*(?:[a-z]{3}|ريال|ر\.س\.?)?\s*$/iu;
+/** A child or infant named beside its own amount ("سعر الطفل 2,500 ريال", "Child SAR 1,000"). */
+const CHILD_FARE = /(?:طفل|أطفال|اطفال|رضيع|رضّع|رضع)|\b(?:child(?:ren)?|kids?|infants?)\b/iu;
+/** Children who pay nothing or a share («الأطفال مجانًا», «سعر الطفل 50%», "children stay free"). */
+const CHILD_REDUCED =
+  /(?:طفل|أطفال|اطفال|رضيع|رضع|\bchild(?:ren)?|\bkids?|\binfants?)[^.،,;؛\n]{0,20}(?:\d\s*[%٪]|نصف\s+(?:ال)?سعر|half\s+price)|\d\s*[%٪][^.،,;؛\n]{0,20}(?:طفل|أطفال|اطفال|رضيع|رضع|\bchild(?:ren)?|\bkids?|\binfants?)|(?:طفل|أطفال|اطفال|رضيع|رضع)[^.،,;؛\n]{0,20}مجان|\b(?:child(?:ren)?|kids?|infants?)\b[^.,;\n]{0,20}\bfree\b|\bfree\s+(?:for\s+)?(?:child(?:ren)?|kids?|infants?)\b/iu;
 /** A discount or promo code anywhere in the offer ("discount SAR 200", «خصم 10%»). */
 const DISCOUNT_STATED = /\b(?:discount|promo(?:tion)?\s+code|coupon)\b|خصم|تخفيض|حسم/iu;
 /** "No discount", «بدون خصم», «الخصم غير متاح»: the offer rules a discount out. */

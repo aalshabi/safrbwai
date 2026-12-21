@@ -72,7 +72,7 @@ export const FIELDS: FieldDef[] = [
     label: { ar: "عدد الليالي", en: "Number of nights" },
     requirement: "required",
     inChecklist: true,
-    conflictCodes: ["conflicting_nights"],
+    conflictCodes: ["conflicting_nights", "nights_dates_mismatch"],
     fact: (f) => f.nights,
     question: { ar: "كم عدد الليالي بالضبط؟", en: "Exactly how many nights?" },
   },
