@@ -16,18 +16,12 @@ export function PageHeader({
   compact?: boolean;
 }) {
   return (
-    <div className="relative overflow-hidden border-b border-border bg-navy">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-70"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 15% 20%, rgba(0,167,182,0.35), transparent 45%), radial-gradient(circle at 85% 10%, rgba(0,167,182,0.15), transparent 40%)",
-        }}
-      />
-      <div className={cn("container relative", compact ? "py-8 md:py-16" : "py-14 md:py-20")}>
+    <div className="relative mx-auto w-[91%] overflow-hidden border-b-4 border-[#008E98] bg-navy md:w-[93%] max-w-[1330px]">
+
+      <div className={cn("container relative", compact ? "py-7 md:py-10" : "py-9 md:py-12")}>
         <div className="mx-auto max-w-2xl text-center">
-          <div className={cn("mx-auto mb-5 size-14 place-items-center rounded-2xl bg-teal/15 ring-1 ring-teal/30", compact ? "hidden sm:grid" : "grid")}>
-            <Icon className="size-7 text-teal-400" />
+          <div className={cn("mx-auto mb-5 size-14 place-items-center rounded-full bg-white/10", compact ? "hidden sm:grid" : "grid")}>
+            <Icon className="size-7 text-[#2ED7D1]" />
           </div>
           <h1 className="font-display text-3xl font-extrabold text-white md:text-5xl">{title}</h1>
           <p className="mt-4 text-base text-white/70 md:text-lg">{subtitle}</p>

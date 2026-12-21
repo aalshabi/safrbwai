@@ -1,3 +1,4 @@
+import styles from "@/components/editorial.module.css";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import { InsightList } from "@/components/insights/insight-list";
@@ -26,7 +27,7 @@ export default function InsightsPage() {
   );
 
   return (
-    <div className="container py-14 md:py-20">
+    <div className="container py-8 md:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(itemList)} />
       <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_19rem] xl:gap-8">
         <div className="min-w-0">
@@ -36,7 +37,9 @@ export default function InsightsPage() {
               feed call is bounded (see providers.ts). */}
           <AirportStatusBannerLoader className="mb-8 md:hidden" />
           <AirportStatusCardLoader className="mb-10 hidden md:block xl:hidden" />
-          <InsightList insights={insights} />
+          <div className={styles.monitor}>
+            <InsightList insights={insights} />
+          </div>
           <a className="mt-8 block text-lg font-bold underline" href="/flight-cancellation" lang="ar" dir="rtl">
             أُلغيت رحلتك؟ خطواتك وحقوقك وفق اللائحة السعودية
           </a>

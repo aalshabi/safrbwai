@@ -1,3 +1,4 @@
+import styles from "@/components/editorial.module.css";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import { GUIDE_SEO } from "@/lib/seo-copy";
@@ -52,7 +53,7 @@ export default async function GuidePage({ params }: Props) {
   ];
 
   return (
-    <article className="container py-14 md:py-20">
+    <article className={`container py-8 md:py-12 ${styles.article}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
       <GuideArticle guide={guide} />
       <RelatedLinks links={getRelatedLinks({ kind: "guide", slug: guide.slug })} />

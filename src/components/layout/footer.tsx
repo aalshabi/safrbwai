@@ -35,10 +35,10 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-border bg-muted/40">
-      <div className="container grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
-        <div className="space-y-4">
-          <Logo />
+    <footer className="edition-foot">
+      <div className="container grid grid-cols-2 gap-7 py-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="col-span-2 space-y-4 md:col-span-1">
+          <Logo reverse />
           <p className="max-w-xs text-sm text-muted-foreground">{t.footer.tagline}</p>
         </div>
         {columns.map((col) => (

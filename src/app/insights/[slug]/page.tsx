@@ -1,3 +1,4 @@
+import styles from "@/components/editorial.module.css";
 import type { Metadata } from "next";
 import { isNewsletterEnabled } from "@/lib/newsletter/config";
 import { NewsletterSignup } from "@/components/newsletter/newsletter-signup";
@@ -55,7 +56,7 @@ export default async function InsightPage({ params }: Props) {
   ];
 
   return (
-    <article className="container py-14 md:py-20">
+    <article className={`container py-8 md:py-12 ${styles.article}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
       <InsightArticle insight={insight} />
       {isNewsletterEnabled() && <NewsletterSignup />}

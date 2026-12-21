@@ -37,12 +37,12 @@ export function Hero() {
             {t.hero.badge}
           </div>
 
-          <h1
+          <h2
             className="enter-up text-balance font-display text-4xl font-extrabold leading-[1.15] text-white md:text-6xl"
             style={{ animationDelay: "80ms" }}
           >
             {t.hero.title}
-          </h1>
+          </h2>
 
           <p
             className="enter-up mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/70"

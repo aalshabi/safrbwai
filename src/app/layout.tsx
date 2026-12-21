@@ -1,27 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Tajawal, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { TravelDesk } from "@/components/layout/travel-desk";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import "./edition.css";
 import { WebAnalytics } from "@/components/web-analytics";
 import { SITE_ROBOTS } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
-
-const display = Tajawal({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "700", "800", "900"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const body = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -93,13 +79,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
-      <body className={`${display.variable} ${body.variable} font-sans`}>
+      <body className="font-sans">
         <Providers>
           <div className="flex min-h-dvh flex-col">
             <Navbar />
+            <TravelDesk />
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
+
           <WebAnalytics />
         </Providers>
       </body>
