@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/analyze-offer", lastModified: now },
     { path: "/analyze-hotel", lastModified: now },
     { path: "/guides", lastModified: now },
+    { path: "/authors/abdullah-alshabi", lastModified: now },
     ...getReviewedGuides().map((guide) => ({ path: `/guides/${guide.slug}`, lastModified: guide.reviewedAt })),
     { path: "/insights", lastModified: now },
     ...getPublishedInsights().map((insight) => ({
