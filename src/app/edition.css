@@ -3,7 +3,7 @@
 @font-face{font-family:Reading;src:url(/edition/9da48a48bf6500f8.woff2);font-weight:400;font-display:swap}
 @font-face{font-family:Reading;src:url(/edition/fb66eb17bf011c3b.woff2);font-weight:700;font-display:swap}
 :root{--font-display:Edition,Reading;--font-sans:Reading;--radius:.5rem;--foreground:221 63% 14%;--primary:184 100% 25%;--ring:184 100% 30%;--teal:0 106 114}
-.dark{--primary:178 68% 51%;--teal:46 215 209}
+.dark{--foreground:210 40% 96%;--primary:178 68% 51%;--teal:46 215 209}
 .desk,.quick{width:min(93%,1330px);margin-inline:auto}
 .desk{background:#0D1B3A;color:white;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:17px 0;scroll-margin-top:1rem}
 .desk a{display:flex;align-items:center;gap:16px;padding:4px clamp(12px,2.4vw,36px);font:800 21px/1.45 Edition,Reading,Arial}
