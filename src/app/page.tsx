@@ -1,3 +1,4 @@
+import { withFeaturedTikTok } from "@/lib/social/featured-tiktok";
 import { EditorialHome } from "@/components/editorial/front";
 import { Hero } from "@/components/home/hero";
 import { Benefits } from "@/components/home/benefits";
@@ -40,7 +41,7 @@ export default async function HomePage() {
         <Journey />
         <Benefits />
         <LatestInsights insights={insights} />
-        <SocialHighlights tiktok={tiktok} x={x} />
+        <SocialHighlights tiktok={withFeaturedTikTok(tiktok)} x={x} />
         <Features />
       </EditorialHome>
       <HowItWorks />
