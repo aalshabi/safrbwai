@@ -28,6 +28,7 @@ describe("public indexing", () => {
     expect(urls.every(({ protocol }) => protocol === "https:")).toBe(true);
     expect(paths).toContain("/analyze-offer");
     expect(paths).toContain("/analyze-hotel");
+    expect(paths).toContain("/authors/abdullah-alshabi");
     expect(paths).toContain("/insights");
     expect(paths).toContain("/insights/verify-hotel-booking-site");
     expect(paths).toContain("/privacy");
