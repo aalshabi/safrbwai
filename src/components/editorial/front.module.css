@@ -16,11 +16,11 @@
 .category span{padding:0 6px;color:#7a969a}
 .paper :is(h1,h2,h3),.paper .front li a{font-family:var(--font-display),Arial,sans-serif}
 .paper :is(h1,h2,h3){text-wrap:pretty;line-height:1.33}
-.paper h1{font-weight:900;font-size:clamp(34px,3.15vw,46px);margin:7px 0}
+.paper h1{font-weight:900;font-size:clamp(34px,3.15vw,46px);line-height:1.4;margin:7px 0}
 .paper h2{font-weight:900;font-size:25px;margin-bottom:18px}
 .front h2,.features h2{display:flex;align-items:center;gap:12px}
-.front h2:before,.features h2:before{content:"";width:5px;height:23px;background:#008E98}
-.front h2:after,.features h2:after{content:"";height:1px;background:var(--line);flex:1}
+.front h2:before,.features h2:before{content:"";width:5px;height:23px;background:#008E98;transform:translateY(-.18em)}
+.front h2:after,.features h2:after{content:"";height:1px;background:var(--line);flex:1;transform:translateY(-.18em)}
 .paper h3{font-size:clamp(21px,1.62vw,25px);font-weight:800}
 .paper p{color:#3f5060;font-size:17px;line-height:1.78}
 .paper .lead p{font-size:clamp(17px,1.35vw,20px)}
@@ -29,7 +29,7 @@
 .front ol{list-style:none;padding:0}
 .front li{display:flex;gap:15px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--line)}
 .front li:first-child{padding-top:4px}
-.front li span{color:var(--sea);font:italic 700 32px Georgia,serif;direction:ltr}
+.front li span{color:var(--sea);font:900 30px/1.2 var(--font-display),Arial;direction:ltr}
 .paper .front li a{font-weight:800;font-size:20px;line-height:1.5}
 .note{background:#E3F6F5;padding:21px;margin-top:22px;border-top:3px solid #008E98}
 .paper .note .category{margin:0 0 12px}

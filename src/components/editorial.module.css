@@ -71,7 +71,7 @@
   position: absolute;
   inset-inline-start: 0;
   top: 1rem;
-  font: bold italic 1.65rem/1.2 Georgia, serif;
+  font: 900 1.65rem/1.2 var(--font-display), Arial;
   color: rgb(var(--teal));
 }
 
