@@ -29,4 +29,3 @@ describe("guide listing structured data", () => {
     expect(data.itemListElement).toHaveLength(getReviewedGuides().length);
   });
 });
-
