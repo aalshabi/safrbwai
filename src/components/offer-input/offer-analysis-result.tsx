@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  CheckCircle2,
   XCircle,
   AlertTriangle,
   HelpCircle,
@@ -22,6 +21,7 @@ import type {
   OfferAnalysis,
 } from "@/lib/offer-pipeline/analysis/types";
 import { Card, CardContent } from "@/components/ui/card";
+import { VerdictIcon, VerdictTag, type Verdict } from "@/components/shared/verdict-tag";
 import { ResultCopyAction } from "./result-actions";
 import {
   formatResultValue,
@@ -93,10 +93,10 @@ function FoldableSection({
   );
 }
 
-const CHECK_STATUS: Record<ChecklistStatus, { icon: LucideIcon; className: string }> = {
-  present: { icon: CheckCircle2, className: "text-teal-700 dark:text-teal-300" },
-  missing: { icon: XCircle, className: "text-muted-foreground" },
-  conflicting: { icon: AlertTriangle, className: "text-amber-700 dark:text-amber-400" },
+const CHECK_VERDICT: Record<ChecklistStatus, Verdict> = {
+  present: "ok",
+  missing: "missing",
+  conflicting: "conflict",
 };
 
 /** Facts only a travel offer states; with none of them the text is probably something else. */
@@ -168,18 +168,12 @@ export function OfferAnalysisResult({ analysis }: { analysis: OfferAnalysis }) {
               {/* Missing fields first: they are what the traveller needs to ask about. */}
               {[...analysis.completeness.fields].sort((a, b) => Number(a.present) - Number(b.present)).map((f) => {
                 const label = labelByKey.get(f.key);
-                const Icon = f.present ? CheckCircle2 : XCircle;
                 return (
-                  <li
-                    key={f.key}
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs ${
-                      f.present
-                        ? "border-teal/30 bg-teal/5 text-teal-700 dark:text-teal-300"
-                        : "border-amber-500/50 bg-amber-500/10 font-semibold text-amber-800 dark:text-amber-300"
-                    }`}
-                  >
-                    <Icon className="size-3.5" aria-hidden />
-                    {label ? localizeBi(label, locale) : f.key}
+                  <li key={f.key}>
+                    <VerdictTag verdict={f.present ? "ok" : "missing"}>
+                      <span className="sr-only">{f.present ? r.statusPresent : r.statusMissing}: </span>
+                      {label ? localizeBi(label, locale) : f.key}
+                    </VerdictTag>
                   </li>
                 );
               })}
@@ -201,7 +195,7 @@ export function OfferAnalysisResult({ analysis }: { analysis: OfferAnalysis }) {
             <ol className="space-y-2">
               {[...analysis.suggestedQuestions, ...analysis.concerns].map((q) => (
                 <li key={q.key} className="flex items-start gap-2.5 rounded-xl border border-border p-3 text-sm text-foreground">
-                  <HelpCircle className="mt-0.5 size-4 shrink-0 text-teal" aria-hidden />
+                  <span className="mt-0.5"><VerdictIcon verdict="ask" /></span>
                   <span>{localizeBi(q.question, locale)}</span>
                 </li>
               ))}
@@ -244,9 +238,11 @@ export function OfferAnalysisResult({ analysis }: { analysis: OfferAnalysis }) {
             <p className="mb-3 text-xs text-muted-foreground">{r.missingNote}</p>
             <ul className="flex flex-wrap gap-2">
               {analysis.missingFields.map((m) => (
-                <li key={m.key} className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-xs text-foreground">
-                  {localizeBi(m.label, locale)}
-                  <span className="text-muted-foreground">· {requirementLabel[m.requirement]}</span>
+                <li key={m.key}>
+                  <VerdictTag verdict="missing">
+                    {localizeBi(m.label, locale)}
+                    <span className="font-normal">· {requirementLabel[m.requirement]}</span>
+                  </VerdictTag>
                 </li>
               ))}
             </ul>
@@ -282,16 +278,11 @@ export function OfferAnalysisResult({ analysis }: { analysis: OfferAnalysis }) {
         <FoldableSection icon={ListChecks} title={r.checklistTitle} count={analysis.checklist.length}>
           <ul className="space-y-2">
             {analysis.checklist.map((item: ChecklistItem) => {
-              const s = CHECK_STATUS[item.status];
-              const Icon = s.icon;
               return (
-                <li key={item.key} className="flex items-start gap-2.5">
-                  <Icon className={`mt-0.5 size-4 shrink-0 ${s.className}`} aria-hidden />
+                <li key={item.key} className="grid grid-cols-[7.5rem_1fr] items-start gap-3 border-b border-border pb-2 last:border-0 last:pb-0">
+                  <span><VerdictTag verdict={CHECK_VERDICT[item.status]}>{statusLabel[item.status]}</VerdictTag></span>
                   <div className="min-w-0">
-                    <p className="text-sm text-foreground">
-                      {localizeBi(item.label, locale)}
-                      <span className={`ms-2 text-xs ${s.className}`}>({statusLabel[item.status]})</span>
-                    </p>
+                    <p className="text-sm font-semibold text-foreground">{localizeBi(item.label, locale)}</p>
                     <p className="text-xs text-muted-foreground">{localizeBi(item.explanation, locale)}</p>
                   </div>
                 </li>
@@ -309,18 +300,11 @@ export function OfferAnalysisResult({ analysis }: { analysis: OfferAnalysis }) {
               {analysis.contradictions.map((c: Contradiction) => (
                 <li
                   key={c.code}
-                  className={`rounded-xl border p-3 ${
-                    c.severity === "critical"
-                      ? "border-alarm/40 bg-alarm/5"
-                      : "border-amber-500/30 bg-amber-500/5"
-                  }`}
+                  className="rounded-xl border border-border p-3"
                 >
-                  <p className="flex items-center gap-2 text-sm font-medium text-foreground">
-                    <AlertTriangle
-                      className={`size-4 shrink-0 ${c.severity === "critical" ? "text-alarm" : "text-amber-600 dark:text-amber-400"}`}
-                      aria-hidden
-                    />
-                    {localizeBi(c.message, locale)}
+                  <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-foreground">
+                    <VerdictTag verdict="conflict">{r.statusConflicting}</VerdictTag>
+                    <span>{localizeBi(c.message, locale)}</span>
                     <span className="text-xs text-muted-foreground">
                       ({c.severity === "critical" ? r.sevCritical : r.sevWarning})
                     </span>
