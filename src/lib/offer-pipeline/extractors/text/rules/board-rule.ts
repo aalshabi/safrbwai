@@ -5,7 +5,7 @@
  */
 
 import type { ExtractionRule, RuleResult } from "../rule";
-import { inExcludedSection, pricedSeparately } from "../signals";
+import { inExcludedSection, pricedSeparately, sectionHeading } from "../signals";
 import { exact } from "../utils";
 import { hasSeveralStays } from "./nights-rule";
 
@@ -176,22 +176,50 @@ const BREAKFAST_NOT_INCLUDED =
  * no options, no second room, hotel or place between them, no guest, day or
  * case the exclusion is limited to.
  */
+/** «لا يشمل: التأمين، الإفطار», "Not included: visa, breakfast", «السعر لا يشمل الإفطار»: breakfast as its own list item. */
+const EXCLUSION_LIST =
+  /(?:لا[ \t]*(?:يشمل|تشمل)|غير[ \t]*(?:مشمول|شامل)[ةه]?|not[ \t]+included|does[ \t]+not[ \t]+include|excludes?|excluding)(?:[ \t]*[:：][ \t]*(?:(?![^.\n:؛;،,]*(?:شامل|مشمول|يشمل|includ))[^.\n:؛;،,]{1,40}[،,][ \t]*)*|[ \t]+)و?(?:(?:ال)?إفطار|breakfast)(?=[ \t]*(?:[،,.؛;\n]|$)|[ \t]+(?:و|and\b))/giu;
+const LIST_BREAKFAST = /^[ \t]*(?:[-–•·▪*✗✘❌][ \t]*|\d{1,2}[.)-][ \t]+)(?:ال)?(?:إفطار|breakfast)[ \t]*[.،,]?[ \t]*$/gimu;
+
+interface Exclusion {
+  start: number;
+  end: number;
+  evidence: string;
+}
+
+const asExclusion = (m: RegExpMatchArray & { index: number }, evidence = m[0]): Exclusion => ({
+  start: m.index,
+  end: m.index + m[0].length,
+  evidence,
+});
+
+/** Breakfast listed among what the offer excludes, inline or as an item under an exclusion heading. */
+function listedExclusions(text: string): Exclusion[] {
+  const inline = [...text.matchAll(EXCLUSION_LIST)].map((m) => asExclusion(m));
+  const items = [...text.matchAll(LIST_BREAKFAST)]
+    .filter((m) => inExcludedSection(text, m.index + 1))
+    // The item alone ("- الإفطار") would not show why it is an exclusion.
+    .map((m) => asExclusion(m, `${sectionHeading(text, m.index + 1)?.trim() ?? ""}\n${m[0].trim()}`.trim()));
+  return [...inline, ...items];
+}
+
 function contradictingExclusion(text: string, included: { index: number; evidence: string }): string | null {
   if (OPTION_WORD.test(text) || hasSeveralStays(text)) return null;
-  for (const m of text.matchAll(BREAKFAST_NOT_INCLUDED)) {
+  const stated = [...text.matchAll(BREAKFAST_NOT_INCLUDED)].map((m) => asExclusion(m));
+  for (const m of [...stated, ...listedExclusions(text)]) {
     // The same word cannot be both statements («شامل الإفطار غير مشمول التأشيرة»).
-    if (m.index < included.index + included.evidence.length && included.index < m.index + m[0].length) continue;
-    const after = text.slice(m.index + m[0].length);
+    if (m.start < included.index + included.evidence.length && included.index < m.end) continue;
+    const after = text.slice(m.end);
     if (QUALIFIED_EXCLUSION.test(after) || SCOPED_PLAN.test(after) || LIMITED_EXCLUSION.test(after)) continue;
-    if (scopedBefore(text, m.index)) continue;
+    if (scopedBefore(text, m.start)) continue;
     const between =
-      m.index > included.index
-        ? text.slice(included.index + included.evidence.length, m.index)
-        : text.slice(m.index + m[0].length, included.index);
+      m.start > included.index
+        ? text.slice(included.index + included.evidence.length, m.start)
+        : text.slice(m.end, included.index);
     // One hotel named once is the offer's own; a second subject may have its own terms.
     const subjects = text.match(new RegExp(OTHER_SUBJECT.source, "giu"))?.length ?? 0;
     if (subjects > 1 && OTHER_SUBJECT.test(between)) continue;
-    return m[0];
+    return m.evidence;
   }
   return null;
 }

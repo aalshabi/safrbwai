@@ -103,6 +103,10 @@ describe("breakfast both included and not included", () => {
     "فندق في دبي 5 ليالٍ شامل الإفطار، والسعر الإجمالي 8,500 ريال. الإفطار غير مشمول.",
     "الإفطار غير مشمول في السعر\nفندق في دبي 5 ليالٍ\nشامل الإفطار والضرائب",
     "Hotel in Dubai for 5 nights, breakfast included, total price 8,500 SAR, breakfast not included",
+    "فندق في دبي 5 ليالٍ شامل الإفطار\nالسعر لا يشمل: التأمين، الإفطار، التأشيرة",
+    "فندق في دبي 5 ليالٍ شامل الإفطار\nالسعر لا يشمل الإفطار",
+    "فندق في دبي 5 ليالٍ شامل الإفطار\nغير مشمول:\n- التأشيرة\n- الإفطار",
+    "Hotel in Dubai for 5 nights, breakfast included\nNot included: visa, breakfast",
   ])("flags %s", async (text) => {
     const { analysis } = await run(text);
     expect(analysis.contradictions.map(({ code }) => code)).toEqual(["conflicting_board"]);
@@ -125,8 +129,63 @@ describe("breakfast both included and not included", () => {
     ["exclusion heading on the same line", "شامل الإفطار غير مشمول: التأشيرة"],
     ["unpunctuated line", "شامل الإفطار غير مشمول التأشيرة"],
     ["English heading on the next line", "With breakfast\nNot included: visa, insurance"],
+    ["tax excluded, breakfast in its own clause", "السعر غير شامل الضريبة، شامل الإفطار"],
+    ["other meals listed as excluded", "يشمل: الإفطار، النقل\nلا يشمل: الغداء، العشاء"],
+    ["breakfast listed under inclusions", "غير مشمول:\n- التأشيرة\nيشمل:\n- الإفطار\nشامل الإفطار"],
+    ["breakfast on arrival day excluded", "شامل الإفطار\nلا يشمل: إفطار يوم الوصول"],
+    ["excluded list then an inclusion", "لا يشمل: التأشيرة، التأمين، ويشمل الإفطار"],
     ["another meal", "شامل الإفطار، العشاء غير مشمول"],
   ])("stays clean: %s", async (_name, text) => {
     expect(await codes(text)).not.toContain("conflicting_board");
+  });
+});
+
+describe("nights listed city by city", () => {
+  it.each([
+    ["lines", "عرض تركيا 8 ليالٍ\nإسطنبول 4 ليالٍ\nطرابزون 4 ليالٍ", 8],
+    ["one line", "8 ليالٍ: إسطنبول 4 ليالٍ، طرابزون 4 ليالٍ", 8],
+    ["joined by «و»", "باقة تركيا 8 ليالٍ، إسطنبول 5 ليالٍ وطرابزون 3 ليالٍ", 8],
+    ["bullets", "باقة جورجيا 7 ليالٍ\n- تبليسي: 4 ليالٍ\n- باتومي: 3 ليالٍ", 7],
+    ["brackets", "باقة جورجيا 7 ليالٍ (تبليسي 4 ليالٍ + باتومي 3 ليالٍ)", 7],
+    ["count before the city", "باقة تركيا 8 ليالٍ: ٤ ليالٍ إسطنبول، ٤ ليالٍ طرابزون", 8],
+    ["three cities", "باقة أوروبا 10 ليالٍ: باريس 4 ليالٍ، أمستردام 3 ليالٍ، بروكسل 3 ليالٍ", 10],
+    ["total last", "إسطنبول 4 ليالٍ\nطرابزون 4 ليالٍ\nالإجمالي 8 ليالٍ", 8],
+    ["country as the total's label", "تركيا 8 ليالٍ: إسطنبول 5 ليالٍ، طرابزون 3 ليالٍ", 8],
+    ["package named after one city", "باقة إسطنبول 8 ليالٍ: إسطنبول 5 ليالٍ، طرابزون 3 ليالٍ", 8],
+    ["a city visited twice", "إسطنبول 3 ليالٍ، بورصة 2 ليالٍ، إسطنبول 1 ليلة، المجموع 6 ليالٍ", 6],
+    ["trip title before the list", "رحلة أوروبا: باريس (4 ليالٍ)، روما (3 ليالٍ)، المدة 7 ليالٍ", 7],
+    ["areas missing from the dictionary", "عرض بالي 7 ليالٍ: أوبود 3 ليالٍ، سيمينياك 4 ليالٍ", 7],
+    ["one known and one unknown place", "عرض تركيا: إسطنبول 4 ليالٍ، قرية جبلية 4 ليالٍ، المدة 8 ليالٍ", 8],
+    ["options", "عرض جورجيا 6 ليالٍ\nالخيار الأول: تبليسي 3 ليالٍ، باتومي 3 ليالٍ\nالخيار الثاني: تبليسي 4 ليالٍ، باتومي 2 ليالٍ", 6],
+    ["English", "Turkey package 8 nights\nIstanbul - 5 nights\nTrabzon - 3 nights", 8],
+    ["no punctuation", "8 ليالٍ إسطنبول 5 ليالٍ طرابزون 3 ليالٍ", 8],
+  ])("reads the cities as parts of the trip: %s", async (_name, text, nights) => {
+    const { facts, analysis } = await run(text);
+    expect(analysis.contradictions).toEqual([]);
+    expect(facts.nights?.value).toBe(nights);
+  });
+
+  it("does not confirm one city's nights as the trip's", async () => {
+    for (const text of ["إسطنبول 4 ليالٍ\nطرابزون 4 ليالٍ", "إسطنبول 5 ليالٍ، طرابزون 3 ليالٍ"]) {
+      const { facts, analysis } = await run(text);
+      expect(analysis.contradictions).toEqual([]);
+      expect(facts.nights).toBeUndefined();
+    }
+  });
+
+  it.each([
+    ["cities that do not add up", "8 ليالٍ: إسطنبول 4 ليالٍ، طرابزون 3 ليالٍ"],
+    ["unknown places that do not add up", "عرض بالي 7 ليالٍ: أوبود 3 ليالٍ، سيمينياك 3 ليالٍ"],
+    ["alternative tiers", "الذهبية 7 ليالٍ\nالفضية 4 ليالٍ\nالبرونزية 3 ليالٍ"],
+    ["one city with two values", "عرض دبي 5 ليالٍ، السعر 3000 ريال، دبي 6 ليالٍ"],
+    ["no city named", "عرض إلى مسقط يتضمن 4 ليالٍ، ويذكر لاحقًا 6 ليالٍ"],
+  ])("still flags %s", async (_name, text) => {
+    expect(await codes(text)).toContain("conflicting_nights");
+  });
+
+  it("never reads one city's dates against the whole trip", async () => {
+    expect(
+      await codes("باقة تركيا 8 ليالٍ\nإسطنبول 4 ليالٍ من 1 إلى 5 مايو\nطرابزون 4 ليالٍ من 5 إلى 9 مايو")
+    ).toEqual([]);
   });
 });
