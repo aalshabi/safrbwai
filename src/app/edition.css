@@ -2,6 +2,11 @@
 @font-face{font-family:Edition;src:url(/edition/420b3da95f5fbf98.woff2);font-weight:900;font-display:swap}
 @font-face{font-family:Reading;src:url(/edition/9da48a48bf6500f8.woff2);font-weight:400;font-display:swap}
 @font-face{font-family:Reading;src:url(/edition/fb66eb17bf011c3b.woff2);font-weight:700;font-display:swap}
+/* The files above hold Arabic letters only. These add digits, Latin and shared punctuation. */
+@font-face{font-family:Edition;src:url(/edition/tajawal-latin-800.woff2);font-weight:800;font-display:swap;unicode-range:U+0000-05FF,U+1E00-1EFF,U+2010-2027,U+2030-206F,U+20A0-20BF}
+@font-face{font-family:Edition;src:url(/edition/tajawal-latin-900.woff2);font-weight:900;font-display:swap;unicode-range:U+0000-05FF,U+1E00-1EFF,U+2010-2027,U+2030-206F,U+20A0-20BF}
+@font-face{font-family:Reading;src:url(/edition/plex-arabic-latin-400.woff2);font-weight:400;font-display:swap;unicode-range:U+0000-05FF,U+1E00-1EFF,U+2010-2027,U+2030-206F,U+20A0-20BF}
+@font-face{font-family:Reading;src:url(/edition/plex-arabic-latin-700.woff2);font-weight:700;font-display:swap;unicode-range:U+0000-05FF,U+1E00-1EFF,U+2010-2027,U+2030-206F,U+20A0-20BF}
 :root{--font-display:Edition,Reading;--font-sans:Reading;--radius:.5rem;--foreground:221 63% 14%;--primary:184 100% 25%;--ring:184 100% 30%;--teal:0 106 114}
 .dark{--foreground:210 40% 96%;--primary:178 68% 51%;--teal:46 215 209}
 .desk,.quick{width:min(93%,1330px);margin-inline:auto}
