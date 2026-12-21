@@ -14,7 +14,7 @@ import type { Contradiction, OfferObservations } from "./types";
 /** Derive per-field observation lists from a single facts object (≤ 1 each). */
 function deriveObservations(
   facts: ExtractedOfferFacts
-): Required<Omit<OfferObservations, "priceComponents">> {
+): Required<Omit<OfferObservations, "priceComponents" | "dateSpans">> {
   const explicitPrices = [
     facts.totalPrice && { ...facts.totalPrice, basis: "total" as const },
     facts.perPersonPrice && { ...facts.perPersonPrice, basis: "per_person" as const },
@@ -133,12 +133,19 @@ export function detectContradictions(
     travellerCount > 0
       ? (facts.travelers?.evidence ?? String(travellerCount))
       : (party?.evidence ?? String(headCount));
+  const perPersonGap =
+    uniqueTotals.length === 1 && uniquePerPerson.length === 1
+      ? uniqueTotals[0].amount - uniquePerPerson[0].amount * headCount
+      : 0;
   if (
     uniqueTotals.length === 1 &&
     uniquePerPerson.length === 1 &&
     headCount > 0 &&
     uniqueTotals[0].currency === uniquePerPerson[0].currency &&
-    Math.abs(uniqueTotals[0].amount - uniquePerPerson[0].amount * headCount) > 0.01
+    // The offer's own discount, child fare or extra charge may explain the gap.
+    !(perPersonGap < 0 && uniquePerPerson[0].totalMayBeLower) &&
+    !(perPersonGap > 0 && uniquePerPerson[0].totalMayBeHigher) &&
+    Math.abs(perPersonGap) > 0.01
   ) {
     out.push({
       code: "price_total_mismatch",
@@ -289,6 +296,21 @@ export function detectContradictions(
       code: "conflicting_nights",
       message: { ar: "عدد الليالي مذكور بقيمتين مختلفتين.", en: "The number of nights is stated with two different values." },
       evidence: obs.nights.map((n) => n.evidence),
+      severity: "warning",
+    });
+  }
+
+  // More nights than the trip's own dates can hold. The other direction proves
+  // nothing: an overnight flight makes the dates longer than the hotel stay.
+  const dateSpan = obs.dateSpans?.length === 1 ? obs.dateSpans[0] : undefined;
+  if (dateSpan && nights && facts.nights?.value === nights.value && nights.value > dateSpan.nights) {
+    out.push({
+      code: "nights_dates_mismatch",
+      message: {
+        ar: `عدد الليالي المذكور (${nights.value}) أكبر من عدد الليالي بين تاريخي الرحلة (${dateSpan.nights}).`,
+        en: `The stated number of nights (${nights.value}) is more than the nights between the trip dates (${dateSpan.nights}).`,
+      },
+      evidence: [nights.evidence, dateSpan.evidence],
       severity: "warning",
     });
   }

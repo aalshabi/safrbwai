@@ -33,6 +33,7 @@ export type ContradictionCode =
   | "price_nightly_mismatch"
   | "conflicting_currency"
   | "conflicting_nights"
+  | "nights_dates_mismatch"
   | "conflicting_board"
   | "conflicting_baggage"
   | "conflicting_insurance"
@@ -131,6 +132,10 @@ export interface OfferObservations {
     roomScoped?: boolean;
     /** A nightly rate in an offer that also states a discount or another charge: the total is not rate × nights. */
     totalAdjusted?: boolean;
+    /** A per-person rate in an offer that states a discount or a lower child fare: the total may be below rate × travellers. */
+    totalMayBeLower?: boolean;
+    /** A per-person rate in an offer that states another charge, a tax on top or a nightly unit: the total may be above it. */
+    totalMayBeHigher?: boolean;
     /** A unit rate explicitly belongs to one package component, not to the whole offer. */
     componentScope?: "hotel" | "flight";
   }[];
@@ -138,6 +143,8 @@ export interface OfferObservations {
   /** Itemized subtotals of the trip ("إجمالي الإقامة"), never rival totals. */
   priceComponents?: { amount: number; currency: string; evidence: string }[];
   nights?: { value: number; evidence: string }[];
+  /** The nights between the trip's two stated dates, only when the offer states a single range. */
+  dateSpans?: { nights: number; evidence: string }[];
   boards?: { value: string; evidence: string }[];
   baggage?: { value: string; evidence: string }[];
   insurance?: { value: boolean; evidence: string }[];

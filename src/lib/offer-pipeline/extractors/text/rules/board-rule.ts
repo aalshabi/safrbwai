@@ -7,6 +7,7 @@
 import type { ExtractionRule, RuleResult } from "../rule";
 import { inExcludedSection, pricedSeparately } from "../signals";
 import { exact } from "../utils";
+import { hasSeveralStays } from "./nights-rule";
 
 interface BoardSignal {
   code: string;
@@ -151,6 +152,44 @@ function firstIncluded(text: string, scanned: string, re: RegExp): RegExpExecArr
   return null;
 }
 
+/**
+ * What keeps "included" and "not included" from being about the same thing:
+ * another room, hotel, option or outing between them, or several of them.
+ */
+const OTHER_SUBJECT =
+  /(?:غرفة|غرف|جناح|فيلا|فندق|منتجع|الخيار|خيار|بديل|ديلوكس|قياسية|عادية|اقتصادية|رحلة|جولة|طيران|الأولى|الثاني|\b(?:rooms?|suites?|villas?|hotels?|resorts?|options?|alternatives?|deluxe|standard|superior|tours?|flights?|cruises?|packages?)\b)/iu;
+const OPTION_WORD = /(?:^|[^\p{L}])(?:الخيار|خيار|خيارات|باقتان|option)/iu;
+/** The exclusion is about one place, time or case, not the offer ("في الرحلة", "if you book …"). */
+const LIMITED_EXCLUSION =
+  /^\s*(?:(?:في|ضمن)\s+(?!(?:هذا\s+)?(?:السعر|العرض|الباقة))|خلال|على|مع\s|عند|إذا|اذا|لو\s|(?:in|at|on|during|with|if|when)\b(?!\s+(?:the\s+|this\s+)?(?:price|offer|package)))/iu;
+/** The exclusion as a statement about breakfast, not the name of a rate ("without breakfast"). */
+const BREAKFAST_NOT_INCLUDED =
+  /(?:ال)?إفطار\s*غير\s*(?:مشمول|شامل)[ةه]?|breakfast\s+(?:is\s+)?not\s+included/giu;
+
+/**
+ * An outright "breakfast is not included" in an offer that also includes it.
+ * Reported only when both statements can be about nothing but the one offer:
+ * no options, no second room, hotel or place between them, no guest, day or
+ * case the exclusion is limited to.
+ */
+function contradictingExclusion(text: string, included: { index: number; evidence: string }): string | null {
+  if (OPTION_WORD.test(text) || hasSeveralStays(text)) return null;
+  for (const m of text.matchAll(BREAKFAST_NOT_INCLUDED)) {
+    const after = text.slice(m.index + m[0].length);
+    if (QUALIFIED_EXCLUSION.test(after) || SCOPED_PLAN.test(after) || LIMITED_EXCLUSION.test(after)) continue;
+    if (scopedBefore(text, m.index)) continue;
+    const between =
+      m.index > included.index
+        ? text.slice(included.index + included.evidence.length, m.index)
+        : text.slice(m.index + m[0].length, included.index);
+    // One hotel named once is the offer's own; a second subject may have its own terms.
+    const subjects = text.match(new RegExp(OTHER_SUBJECT.source, "giu"))?.length ?? 0;
+    if (subjects > 1 && OTHER_SUBJECT.test(between)) continue;
+    return m[0];
+  }
+  return null;
+}
+
 export const boardRule: ExtractionRule = {
   key: "board",
   apply(text: string): RuleResult {
@@ -205,6 +244,20 @@ export const boardRule: ExtractionRule = {
     }
 
     const first = found.sort((a, b) => a.index - b.index)[0];
-    return { facts: { board: exact(first.code, first.evidence) }, warnings: [] };
+    const excluded = first.code === "BB" ? contradictingExclusion(text, first) : null;
+    return {
+      facts: { board: exact(first.code, first.evidence) },
+      warnings: [],
+      ...(excluded
+        ? {
+            observations: {
+              boards: [
+                { value: first.code, evidence: first.evidence },
+                { value: "RO", evidence: excluded },
+              ],
+            },
+          }
+        : {}),
+    };
   },
 };

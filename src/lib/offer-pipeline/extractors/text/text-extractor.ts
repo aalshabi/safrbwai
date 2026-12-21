@@ -28,6 +28,8 @@ export function extractFactsFromText(
   const currencies: NonNullable<OfferObservations["currencies"]> = [];
   const nights: NonNullable<OfferObservations["nights"]> = [];
   const priceComponents: NonNullable<OfferObservations["priceComponents"]> = [];
+  const dateSpans: NonNullable<OfferObservations["dateSpans"]> = [];
+  const boards: NonNullable<OfferObservations["boards"]> = [];
 
   for (const rule of registry.list()) {
     const result = rule.apply(text);
@@ -37,15 +39,23 @@ export function extractFactsFromText(
     currencies.push(...(result.observations?.currencies ?? []));
     nights.push(...(result.observations?.nights ?? []));
     priceComponents.push(...(result.observations?.priceComponents ?? []));
+    dateSpans.push(...(result.observations?.dateSpans ?? []));
+    boards.push(...(result.observations?.boards ?? []));
   }
 
   const observations =
-    prices.length > 0 || currencies.length > 0 || nights.length > 0
+    prices.length > 0 ||
+    currencies.length > 0 ||
+    nights.length > 0 ||
+    dateSpans.length > 0 ||
+    boards.length > 0
       ? {
           ...(prices.length > 0 ? { prices } : {}),
           ...(currencies.length > 0 ? { currencies } : {}),
           ...(nights.length > 0 ? { nights } : {}),
           ...(priceComponents.length > 0 ? { priceComponents } : {}),
+          ...(dateSpans.length > 0 ? { dateSpans } : {}),
+          ...(boards.length > 0 ? { boards } : {}),
         }
       : undefined;
   return { facts, warnings, observations };
