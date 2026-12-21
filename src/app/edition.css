@@ -1,0 +1,28 @@
+@font-face{font-family:Edition;src:url(/edition/6d87047c78b383ca.woff2);font-weight:800;font-display:swap}
+@font-face{font-family:Edition;src:url(/edition/420b3da95f5fbf98.woff2);font-weight:900;font-display:swap}
+@font-face{font-family:Reading;src:url(/edition/9da48a48bf6500f8.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:Reading;src:url(/edition/fb66eb17bf011c3b.woff2);font-weight:700;font-display:swap}
+:root{--font-display:Edition,Reading;--font-sans:Reading;--radius:.5rem;--foreground:221 63% 14%;--primary:184 100% 25%;--ring:184 100% 30%;--teal:0 106 114}
+.dark{--foreground:210 40% 96%;--primary:178 68% 51%;--teal:46 215 209}
+.desk,.quick{width:min(93%,1330px);margin-inline:auto}
+.desk{background:#0D1B3A;color:white;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:17px 0;scroll-margin-top:1rem}
+.desk a{display:flex;align-items:center;gap:16px;padding:4px clamp(12px,2.4vw,36px);font:800 21px/1.45 Edition,Reading,Arial}
+.desk a+a{border-inline-start:1px solid #ffffff42}
+.desk svg{width:30px;height:30px;color:#2ed7d1;flex:none;stroke-width:1.7}
+.desk svg:last-child{margin-inline-start:auto;width:21px}
+.desk small{display:block;font:400 14px/1.55 Reading,Arial;color:#d9e6f4}
+.desk a:is(:hover,:focus-visible){color:#2ed7d1;outline-offset:-2px}
+.quick{background:#e3f6f5;color:#0d1b3a;padding-inline:4%;border-bottom:1px solid #008e98}
+.quick summary,.quick label{cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 0}
+.quick summary,.quick button{font-weight:700;color:#00666e}
+.quick summary span{margin-inline-start:auto;direction:ltr;white-space:nowrap}
+.quick summary:after{content:"+";font:22px Arial}
+.quick[open] summary:after{content:"−"}
+.quick input{width:19px;height:19px;accent-color:#00666e;flex:none}
+.quick label{border-block-start:1px solid #b2dad9}
+.quick button{text-decoration:underline}
+.edition-foot{background:#0d1b3a;color:white;border-block-start:4px solid #008e98}
+.edition-foot :is(p,a){color:#dbe9f1}.edition-foot h3{color:#2ed7d1;font-size:18px}.edition-foot a:hover{color:#2ed7d1}
+.edition-foot>div{border-color:#ffffff30}
+@media(max-width:970px){.desk svg:last-child{display:none}.desk a{gap:10px;font-size:18px}.desk small{font-size:13px}}
+@media(max-width:760px){.desk,.quick{width:91%}.desk a{flex-direction:column;font:700 clamp(12px,3.45vw,16px)/1.5 Reading,Arial;gap:4px;padding:0 2px;text-align:center}.desk{padding:12px 0}.desk small{display:none}.desk svg{width:24px;height:24px}.quick{font-size:14px}.quick summary{gap:6px}}

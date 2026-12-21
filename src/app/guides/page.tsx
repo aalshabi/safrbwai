@@ -1,3 +1,4 @@
+import styles from "@/components/editorial.module.css";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/page-metadata";
 import { getReviewedGuides } from "@/lib/guides";
@@ -14,7 +15,7 @@ export const metadata: Metadata = pageMetadata({
 export default function GuidesPage() {
   const guides = getReviewedGuides();
   return (
-    <div className="container py-14 md:py-20">
+    <div className={`container py-8 md:py-12 ${styles.guides}`}>
       <GuideList guides={guides} />
     </div>
   );

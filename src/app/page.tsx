@@ -1,3 +1,4 @@
+import { EditorialHome } from "@/components/editorial/front";
 import { Hero } from "@/components/home/hero";
 import { Benefits } from "@/components/home/benefits";
 import { Journey } from "@/components/home/journey";
@@ -34,12 +35,14 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_JSON_LD) }}
       />
-      <Hero />
-      <Journey />
-      <Benefits />
-      <LatestInsights insights={insights} />
-      <SocialHighlights tiktok={tiktok} x={x} />
-      <Features />
+      <EditorialHome>
+        <Hero />
+        <Journey />
+        <Benefits />
+        <LatestInsights insights={insights} />
+        <SocialHighlights tiktok={tiktok} x={x} />
+        <Features />
+      </EditorialHome>
       <HowItWorks />
       <Pillars />
       <CTA />
