@@ -121,7 +121,9 @@ export function Masthead({ entries }: { entries: SearchItem[] }) {
         <div className={styles.mast}>
           <div className={styles.kicker}>
             <b>{ar ? "مرصد السفر" : "Travel monitor"}</b>
-            {ar ? "قبل لا تدفع… افهم قرار سفرك." : "Know your trip before you pay."}
+            {ar
+              ? <><span className="signal-mark">قبل لا تدفع</span>… افهم قرار سفرك.</>
+              : <>Know your trip <span className="signal-mark">before you pay</span></>}
           </div>
           <Link href="/" aria-label={t.brand.name} className={styles.brand} />
           <button className={styles.search} aria-haspopup="dialog" onClick={() => setOpen(true)}>
