@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { Tag, Sparkles, AlertCircle, Copy } from "lucide-react";
+import { FileCheck2, Sparkles, AlertCircle, Copy } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/provider";
 import {
   buildOfferInput,
@@ -312,7 +312,7 @@ export function OfferAnalyzer() {
 
   return (
     <>
-      <PageHeader icon={Tag} title={v1.title} subtitle={v1.subtitle} compact />
+      <PageHeader icon={FileCheck2} title={v1.title} subtitle={v1.subtitle} compact />
 
       {/* Screen-reader announcements for the async state changes. The full error
           text (incl. the rate-limit message) is announced by the role="alert"
@@ -321,7 +321,7 @@ export function OfferAnalyzer() {
         {phase === "submitting" ? v2.srSubmitting : phase === "success" ? v2.srSuccess : phase === "error" ? v2.srError : ""}
       </div>
 
-      <div className="container relative mt-4 pb-20 sm:-mt-4">
+      <div className="container relative mt-4 px-[4.5%] pb-20 sm:-mt-4 sm:max-md:px-[calc(4.5%+1rem)] md:px-8">
         {phase === "input" && (
           <>
             <Card className="mx-auto max-w-2xl shadow-xl">

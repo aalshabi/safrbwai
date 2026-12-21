@@ -35,7 +35,7 @@ export function TextOfferInput({
 
   return (
     <div>
-      <div className="mb-2 flex items-center justify-between">
+      <div className="mb-2 flex flex-wrap items-center gap-x-3">
         <Label htmlFor="offer-text">{v.label}</Label>
         <Button type="button" variant="ghost" size="sm" className="h-11 gap-1.5 text-xs" onClick={() => onChange(v.sample)}>
           <FileText className="size-3.5" />
@@ -55,7 +55,7 @@ export function TextOfferInput({
         aria-describedby={message ? "offer-text-error" : undefined}
         maxLength={OFFER_LIMITS.textMax + 500}
       />
-      <div className="mt-1.5 flex items-center justify-between text-xs">
+      <div className="mt-1.5 flex flex-wrap items-center gap-x-4 text-xs">
         <span className="text-muted-foreground">
           {value === v.sample
             ? v.sampleBadge
