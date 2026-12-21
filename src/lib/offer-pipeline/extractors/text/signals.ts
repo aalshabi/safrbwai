@@ -78,7 +78,7 @@ const INCLUDED_HEADING = /(?:مشمول|مشمولة|المشمولات|يشمل
  * is not a section item. Items are list lines, or plain lines right under a
  * heading ending in a colon; the heading is the first other line above them.
  */
-function sectionHeading(text: string, index: number): string | null {
+export function sectionHeading(text: string, index: number): string | null {
   const lineStart = text.lastIndexOf("\n", index - 1) + 1;
   const lines = text.slice(0, lineStart).split("\n").slice(0, -1).reverse();
   const itemLine = text.slice(lineStart, (text.indexOf("\n", index) + 1 || text.length + 1) - 1);

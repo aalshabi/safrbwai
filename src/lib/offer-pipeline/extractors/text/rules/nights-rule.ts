@@ -5,6 +5,7 @@
 
 import type { OfferObservations } from "@/lib/offer-pipeline/analysis/types";
 import type { ExtractionRule, RuleResult } from "../rule";
+import { DESTINATIONS, type DestinationEntry } from "@/lib/offer-pipeline/data/destinations";
 import { exact, toWesternDigits } from "../utils";
 
 // e.g. "5 ليالٍ", "٥ ليال", "لمدة 5 ليالي", "5 nights", "5-night" — or a count
@@ -145,7 +146,104 @@ type NightOccurrence = NightObservation & {
   onTotalLine: boolean;
   stay: string;
   option: number;
+  /** The known place the count is labelled with, if any. */
+  place?: DestinationEntry;
+  /** That place is the package's title, so the count is the trip's length. */
+  title: boolean;
+  /** The label as a short name, "" when it is not one. */
+  name: string;
 };
+
+/** Every known place name, longest first so «أبو ظبي» wins over a shorter name inside it. */
+const PLACE_NAMES = DESTINATIONS.flatMap((entry) =>
+  entry.aliases
+    .filter((alias) => !entry.markerOnlyAliases?.includes(alias))
+    .map((alias) => ({ entry, alias: alias.toLowerCase() }))
+).sort((left, right) => right.alias.length - left.alias.length);
+
+/** A place named as the package's title: «باقة إسطنبول 8 ليالٍ», «عرض إلى دبي 5 ليالٍ». */
+const PACKAGE_TITLE = /(?:باقة|عرض|برنامج|رحلة)\s+(?:(?:إلى|الى)\s+)?$/u;
+
+/** The place a count's label ends with («إسطنبول 4 ليالٍ», "- Batumi: 3 nights", «وطرابزون لمدة 3 ليالٍ»). */
+function placeBefore(label: string): { entry: DestinationEntry; title: boolean } | undefined {
+  const named = label.toLowerCase().replace(/[\s:：(|–—*_-]*(?:ل?مدة|for)?[\s:：(|–—*_-]*$/u, "");
+  const hit = PLACE_NAMES.find(
+    ({ alias }) =>
+      named.endsWith(alias) && /(?:^|[^\p{L}\p{N}])و?$/u.test(named.slice(0, named.length - alias.length))
+  );
+  return hit
+    ? { entry: hit.entry, title: PACKAGE_TITLE.test(named.slice(0, named.length - hit.alias.length)) }
+    : undefined;
+}
+
+/** The place right after a count («٤ ليالٍ إسطنبول»), unless it is the next count's label («8 ليالٍ إسطنبول 5 ليالٍ»). */
+function placeAfter(after: string): { entry: DestinationEntry; length: number } | undefined {
+  const lead = /^[ \t]*[:：(–—-]?[ \t]*/u.exec(after)?.[0].length ?? 0;
+  const rest = after.slice(lead).toLowerCase();
+  const hit = PLACE_NAMES.find(
+    ({ alias }) => rest.startsWith(alias) && !/^(?:[\p{L}\p{N}]|[ \t]*[:：(–—-]?[ \t]*\d)/u.test(rest.slice(alias.length))
+  );
+  return hit ? { entry: hit.entry, length: lead + hit.alias.length } : undefined;
+}
+
+/** Alternatives on sale, not places on one route. */
+const ALTERNATIVE = /(?:باقة|عرض|خيار|فئة|بديل|package|option|plan|offer|tier)/iu;
+
+/** A label of one to three words and nothing else ("- أوبود: ", «، سيمينياك »), or "" when it is longer. */
+function shortName(label: string): string {
+  const name = label
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\s]/gu, " ")
+    .replace(/^\s*و(?=\p{L}{3})/u, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+  return name.split(" ").length <= 3 && !ALTERNATIVE.test(name) ? name : "";
+}
+
+/**
+ * Counts labelled with the city they are spent in are stays when the offer
+ * lists two or more different places («8 ليالٍ: إسطنبول 4 ليالٍ، طرابزون 4
+ * ليالٍ»). One place alone is not a list: «دبي 5 ليالٍ … دبي 6 ليالٍ» are two
+ * values for one trip. The first count stays the trip's when its label names
+ * the package, the country of the cities that follow, or a city listed again
+ * with the others adding up to it.
+ */
+function markCityStays(occurrences: NightOccurrence[]): void {
+  const [first, ...rest] = occurrences;
+  if (!first) return;
+  const firstIsTrip =
+    first.place !== undefined &&
+    (first.title ||
+      rest.some(
+        ({ place }) => first.place?.kind === "country" && place?.countryCode === first.place.countryCode
+      ) ||
+      (rest.some(({ place }) => place === first.place) &&
+        !rest.some(({ onTotalLine }) => onTotalLine) &&
+        rest.reduce((sum, { value }) => sum + value, 0) === first.value));
+  const stays = (firstIsTrip ? rest : occurrences).filter(({ place }) => place !== undefined);
+  if (new Set(stays.map(({ place }) => place)).size >= 2) {
+    for (const stay of stays) {
+      stay.isStay = true;
+      if (!stay.onStayLine) stay.stay = stay.place?.canonical.toLowerCase() ?? stay.stay;
+    }
+  }
+  // Places the dictionary does not know («أوبود 3 ليالٍ، سيمينياك 4 ليالٍ») are read
+  // the same way only when each part has its own short name and the parts add up
+  // exactly to the stated total. A first count with a name of its own («الباقة
+  // الذهبية 7 ليالٍ») is one more item of the list, not its total.
+  const total = occurrences.find(
+    (n) => (n === first && (firstIsTrip || (!n.isStay && !n.place && n.name === ""))) || (n.onTotalLine && !n.onStayLine && !n.place)
+  );
+  const parts = occurrences.filter((n) => n !== total);
+  if (!total || parts.length < 2 || parts.every((n) => n.isStay)) return;
+  const names = parts.map((n) => n.place?.canonical.toLowerCase() ?? n.name);
+  if (names.some((name) => name === "") || new Set(names).size !== names.length) return;
+  if (parts.reduce((sum, { value }) => sum + value, 0) !== total.value) return;
+  parts.forEach((part, i) => {
+    part.isStay = true;
+    if (!part.onStayLine) part.stay = names[i];
+  });
+}
 
 /** Every night count that states a length — deadlines and penalties excluded. */
 function nightOccurrences(text: string): { normalizedText: string; occurrences: NightOccurrence[] } {
@@ -174,7 +272,10 @@ function nightOccurrences(text: string): { normalizedText: string; occurrences: 
     const label = labelBefore(normalizedText, match.index, previousEnd);
     // The place after a count ("in Dubai") belongs to it, never to the next
     // count's label ("4 nights in Dubai, 4 nights in Dubai").
-    previousEnd = end + (PLACE_AFTER.exec(normalizedText.slice(end))?.[0].length ?? 0);
+    const before = placeBefore(label);
+    const following = before ? undefined : placeAfter(normalizedText.slice(end));
+    previousEnd =
+      end + Math.max(PLACE_AFTER.exec(normalizedText.slice(end))?.[0].length ?? 0, following?.length ?? 0);
     const onStayLine = STAY_LINE.test(label);
     const after = normalizedText.slice(end);
     occurrences.push({
@@ -185,8 +286,12 @@ function nightOccurrences(text: string): { normalizedText: string; occurrences: 
       isStay: onStayLine || STAY_AFTER.test(after) || hotelAfter(after),
       stay: stayName(label, after),
       option: optionIndex(normalizedText, match.index),
+      place: before?.entry ?? following?.entry,
+      title: before?.title ?? false,
+      name: shortName(label),
     });
   }
+  markCityStays(occurrences);
   return { normalizedText, occurrences };
 }
 
