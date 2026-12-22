@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { IdentitySurface } from "@/components/brand/identity-surface";
 import { TravelDesk } from "@/components/layout/travel-desk";
 import "./globals.css";
 import { Providers } from "@/components/providers";
@@ -81,12 +82,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ar" dir="rtl" suppressHydrationWarning>
       <body className="font-sans">
         <Providers>
-          <div className="flex min-h-dvh flex-col">
+          <IdentitySurface>
             <Navbar />
             <TravelDesk />
             <main className="flex-1">{children}</main>
             <Footer />
-          </div>
+          </IdentitySurface>
 
           <WebAnalytics />
         </Providers>

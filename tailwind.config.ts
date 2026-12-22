@@ -68,11 +68,11 @@ const config: Config = {
         // #00A7B6 in dark mode and on navy panels (see globals.css).
         teal: {
           DEFAULT: "rgb(var(--teal) / <alpha-value>)",
-          50: "#e0f7f9",
-          100: "#b3ecf0",
-          300: "#5fd3dc",
-          400: "#22c4d1",
-          500: "#00A7B6",
+          50: "#e3f6f5",
+          100: "#c1edeb",
+          300: "#2ed7d1",
+          400: "#2ed7d1",
+          500: "#008E98",
           600: "#007480",
           700: "#00646e",
         },

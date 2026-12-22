@@ -1,0 +1,127 @@
+@font-face {
+  font-family: "Edition";
+  src: url("/brand/20261222/fonts/Tajawal-arabic-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Edition";
+  src: url("/brand/20261222/fonts/Tajawal-latin-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-05FF, U+1E00-1EFF, U+2010-2027, U+2030-206F, U+20A0-20BF;
+}
+@font-face {
+  font-family: "Edition";
+  src: url("/brand/20261222/fonts/Tajawal-arabic-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Edition";
+  src: url("/brand/20261222/fonts/Tajawal-latin-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-05FF, U+1E00-1EFF, U+2010-2027, U+2030-206F, U+20A0-20BF;
+}
+@font-face {
+  font-family: "Reading";
+  src: url("/brand/20261222/fonts/PlexArabic-arabic-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Reading";
+  src: url("/brand/20261222/fonts/PlexArabic-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-05FF, U+1E00-1EFF, U+2010-2027, U+2030-206F, U+20A0-20BF;
+}
+@font-face {
+  font-family: "Reading";
+  src: url("/brand/20261222/fonts/PlexArabic-arabic-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+}
+@font-face {
+  font-family: "Reading";
+  src: url("/brand/20261222/fonts/PlexArabic-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-05FF, U+1E00-1EFF, U+2010-2027, U+2030-206F, U+20A0-20BF;
+}
+
+html:root,.sbw-identity{--background: 0.00 0.00% 100.00%;
+--foreground: 221.33 63.38% 13.92%;
+--card: 0.00 0.00% 100.00%;
+--card-foreground: 221.33 63.38% 13.92%;
+--popover: 0.00 0.00% 100.00%;
+--popover-foreground: 221.33 63.38% 13.92%;
+--primary: 221.33 63.38% 13.92%;
+--primary-foreground: 0.00 0.00% 100.00%;
+--secondary: 176.84 51.35% 92.75%;
+--secondary-foreground: 221.33 63.38% 13.92%;
+--muted: 176.84 51.35% 92.75%;
+--muted-foreground: 215.22 20.00% 45.10%;
+--accent: 176.84 51.35% 92.75%;
+--accent-foreground: 184.21 100.00% 22.35%;
+--destructive: 3.22 71.29% 40.98%;
+--destructive-foreground: 0.00 0.00% 100.00%;
+--border: 188.57 15.56% 82.35%;
+--input: 202.70 14.74% 49.22%;
+--ring: 183.95 100.00% 29.80%;--teal:0 106 114;--radius:4px;--font-display:"Edition";--font-sans:"Reading";font-family:var(--font-sans),Arial,sans-serif;font-size:17px;line-height:1.78;background:hsl(var(--background));color:hsl(var(--foreground));}
+.sbw-identity{min-height:70vh}
+html.dark,.dark .sbw-identity{--background: 220.91 55.00% 7.84%;
+--foreground: 215.00 100.00% 97.65%;
+--card: 222.86 50.00% 10.98%;
+--card-foreground: 215.00 100.00% 97.65%;
+--popover: 222.86 50.00% 10.98%;
+--popover-foreground: 215.00 100.00% 97.65%;
+--primary: 221.54 54.62% 23.33%;
+--primary-foreground: 0.00 0.00% 100.00%;
+--secondary: 201.70 56.63% 16.27%;
+--secondary-foreground: 215.00 100.00% 97.65%;
+--muted: 201.70 56.63% 16.27%;
+--muted-foreground: 215.00 20.22% 65.10%;
+--accent: 201.70 56.63% 16.27%;
+--accent-foreground: 177.87 67.87% 51.18%;
+--destructive: 3.22 71.29% 40.98%;
+--destructive-foreground: 0.00 0.00% 100.00%;
+--border: 216.28 24.57% 34.31%;
+--input: 209.23 20.42% 62.55%;
+--ring: 177.87 67.87% 51.18%;--teal:46 215 209}
+.sbw-identity[data-brand-surface="tool"]{--primary:185.63 100% 25.10%;--radius:12px}
+.sbw-identity :is(h1,h2,h3,h4,.font-display){font-family:var(--font-display),Arial,sans-serif;font-weight:800;line-height:1.4}
+.sbw-identity h1{font-weight:900}
+.sbw-identity :is(.font-medium,.font-semibold,.font-bold){font-weight:700}
+.sbw-identity :is(.text-xs,.text-\[10px\],.text-\[11px\],.text-\[12px\]){font-size:14px}
+.sbw-identity :is(input,textarea,select){border-color:hsl(var(--input));border-radius:8px;font-family:var(--font-sans),Arial,sans-serif}
+.sbw-identity :is(button,[role="button"]){border-radius:4px}
+.sbw-identity[data-brand-surface="tool"] :is(button,[role="button"]){border-radius:12px}
+.sbw-identity :is(.shadow,.shadow-sm,.shadow-md,.shadow-lg,.shadow-xl){box-shadow:none}
+.sbw-identity[data-brand-surface="editorial"] :is(.rounded-xl,.rounded-2xl,.rounded-3xl){border-radius:0}
+.sbw-identity[data-brand-surface="tool"] .bg-card{border-radius:16px}
+.sbw-identity :focus-visible{outline:3px solid #008e98;outline-offset:3px}
+.sbw-identity .bg-navy{--teal:46 215 209}
+.sbw-identity .text-gradient{background:none;color:hsl(var(--foreground));-webkit-text-fill-color:currentColor}
+.sbw-identity :is(table,time,.tabular-nums){font-variant-numeric:tabular-nums}
+.sbw-identity mark{background:#ff8a3d;color:#0d1b3a;padding-inline:.2em}
+
+.sbw-identity .bg-navy .bg-primary{background:#fff;color:#0d1b3a}
+.sbw-identity .bg-navy .bg-primary:hover{background:#e3f6f5}
+.sbw-highlight{position:relative;isolation:isolate;display:inline-block;color:#0d1b3a;padding-inline:.15em}
+.sbw-highlight::before{content:"";position:absolute;z-index:-1;inset:.18em 0 .02em;background:#ff8a3d;transform:skewX(-20deg)}
+.sbw-identity .bg-navy :is(.text-teal-400,.text-teal-300){color:#2ed7d1}
+.sbw-identity [data-brand-control="primary"]{border-radius:4px}

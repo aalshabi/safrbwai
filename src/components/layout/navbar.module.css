@@ -3,7 +3,7 @@
   --sea: #006a72;
   --line: #cbd7d9;
   --copy: #425363;
-  --logo: url("/edition/logo.svg");
+  --logo: url("/brand/20261222/assets/Logo/logo.svg");
   background: hsl(var(--background));
   color: var(--ink);
   border-top: 5px solid var(--ink);
@@ -15,7 +15,7 @@
   --sea: #2ed7d1;
   --line: #415672;
   --copy: #cce7ec;
-  --logo: url("/edition/reverse.svg");
+  --logo: url("/brand/20261222/assets/Logo/logo-reverse.svg");
 }
 .header :is(a,button,input):focus-visible { outline: 3px solid #008e98; outline-offset: 3px; }
 .shell { width: min(93%, 1330px); margin-inline: auto; }
