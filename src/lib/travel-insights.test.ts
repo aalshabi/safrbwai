@@ -25,11 +25,17 @@ describe("published travel insights", () => {
 
 describe("latest insights for the homepage", () => {
   it("shows the three newest articles, same-day ones in priority order", () => {
-    expect(getLatestInsights(3).map(({ slug }) => slug)).toEqual([
+    expect(getLatestInsights(3, "2026-12-22").map(({ slug }) => slug)).toEqual([
       "uk-eta-saudi-travelers-2026",
       "flight-cancelled-saudi-airports-rights",
       "schengen-2026-ees-etias-saudi-travelers",
     ]);
+  });
+
+  it("leaves news past its review date off the homepage", () => {
+    const slugs = getLatestInsights(7, "2027-01-16").map(({ slug }) => slug);
+    expect(slugs).not.toContain("flight-cancelled-saudi-airports-rights");
+    expect(slugs).toContain("uk-eta-saudi-travelers-2026");
   });
 
   it("never returns an older article ahead of a newer one", () => {

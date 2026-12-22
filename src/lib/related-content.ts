@@ -37,6 +37,10 @@ export const RELATED_CONTENT: Readonly<Record<string, readonly ContentRef[]>> = 
     { kind: "guide", slug: "before-travel-checklist" },
     { kind: "guide", slug: "luggage-and-carry-on" },
   ],
+  "guide:turkey": [
+    { kind: "guide", slug: "before-travel-checklist" },
+    { kind: "guide", slug: "azerbaijan" },
+  ],
   "guide:thailand": [
     { kind: "guide", slug: "bali" },
     { kind: "guide", slug: "before-travel-checklist" },
