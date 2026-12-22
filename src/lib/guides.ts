@@ -352,8 +352,8 @@ export const TRAVEL_GUIDES: readonly TravelGuide[] = [
     ar: "كيف تختار مدن تركيا وموسمها، وكيف تتنقل داخل المدن وبينها، وما شروط الدخول لحامل الجواز السعودي، بمصادر رسمية.",
     en: "How to choose Türkiye's cities and season, how to get around within and between them, and the entry rules for Saudi passport holders, with official sources.",
   },
-  reviewedAt: "2026-10-28",
-  status: "draft",
+  reviewedAt: "2026-12-22",
+  status: "reviewed",
   sections: [
     {
       heading: {
@@ -433,8 +433,8 @@ export const TRAVEL_GUIDES: readonly TravelGuide[] = [
         en: "Getting between cities",
       },
       body: {
-        ar: "تربط شبكة القطارات التركية محورًا داخليًا يمر بإسطنبول وأنقرة ومدن أخرى، لكن أنطاليا وطرابزون ليستا على شبكة قطارات الركاب حتى الآن. لذلك يبقى الطيران الداخلي أو الحافلة بين المدن هو الخيار العملي لمسار يجمع الساحل أو البحر الأسود، ويُفحص لدى الناقل أو المشغل في تاريخ السفر. ابحث في موقع مشغل القطارات عن المسار والتاريخ بدل افتراض وجود قطار مباشر. احسب يوم الانتقال كاملًا من الغرفة إلى الغرفة، لا مدة الطيران وحدها.",
-        en: "Türkiye's rail network links an inland axis through Istanbul, Ankara and other cities, but Antalya and Trabzon are not yet on the passenger rail network. Domestic flights or intercity buses therefore remain the practical option for an itinerary that includes the coast or the Black Sea, and they are checked with the carrier or operator on your travel date. Search the rail operator's site for the route and date instead of assuming a direct train exists. Count the whole transfer day from room to room, not the flight time alone.",
+        ar: "تربط شبكة القطارات التركية محورًا داخليًا يمر بإسطنبول وأنقرة ومدن أخرى، لكن لا تفترض وجود قطار ركاب إلى أنطاليا أو طرابزون. في المسارات التي تجمع الساحل أو البحر الأسود يكون الطيران الداخلي أو الحافلة بين المدن هو الخيار المعتاد، ويُفحص لدى الناقل أو المشغل في تاريخ السفر. ابحث في موقع مشغل القطارات عن المسار والتاريخ بدل افتراض وجود قطار مباشر. احسب يوم الانتقال كاملًا من الغرفة إلى الغرفة، لا مدة الطيران وحدها.",
+        en: "Türkiye's rail network links an inland axis through Istanbul, Ankara and other cities, but do not assume a passenger train reaches Antalya or Trabzon. For an itinerary that includes the coast or the Black Sea, domestic flights or intercity buses are the usual option, and they are checked with the carrier or operator on your travel date. Search the rail operator's site for the route and date instead of assuming a direct train exists. Count the whole transfer day from room to room, not the flight time alone.",
       },
       checks: [
         {
