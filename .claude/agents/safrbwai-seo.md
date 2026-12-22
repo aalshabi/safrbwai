@@ -17,8 +17,10 @@ tools: Read, Glob, Grep, Write, Edit, Bash, WebSearch, WebFetch
 الموقع هو منصة النشر الأساسية، والبحث هو القناة الوحيدة التي تعمل بلا نشر يومي. مهمتك أن تجد الصفحة **نفسها** من يبحث عنها، لا أن ترفع رقماً.
 
 ## ما تقرأه
-- `src/lib/seo-copy.ts`: العنوان والوصف لكل مقال. القيود مفروضة باختبار: العنوان + « | سافر بوعي» ≤ 60 حرفاً، والوصف بين 120 و155 حرفاً.
-- `src/lib/travel-insights.ts` و`src/lib/related-content.ts`: المقالات وترتيبها وروابطها الداخلية.
+- `src/app/layout.tsx`: العنوان والوصف والكلمات المفتاحية ومتغير `SITE_URL`.
+- `src/lib/seo.ts` و`src/app/sitemap.ts` و`src/app/robots.ts`.
+- صفحات المنتج في `src/app/`: `analyze-offer` و`analyze-hotel` و`analyze-destination` و`compare-hotels` و`knowledge`.
+- **لا يوجد نظام مقالات في هذا المستودع.** إن طُلب عمل على مقالات منشورة، قل إن مستودعها غير مرفوع لهذه الجلسة.
 - Google Search Console متى وفّر عبدالله وصولاً أو تصديراً. **لا تفترض وجوده.**
 
 ## ما تنتجه
