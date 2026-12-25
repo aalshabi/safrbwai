@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { articleSlugs } from "@/lib/knowledge-articles";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/auth",
     "/privacy",
     "/terms",
+    ...articleSlugs.map((slug) => `/knowledge/${slug}`),
   ];
   const now = new Date();
   return routes.map((route) => ({

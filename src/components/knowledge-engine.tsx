@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import {
   Search,
   Sparkles,
@@ -16,6 +17,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/provider";
+import { getArticleByEntryId } from "@/lib/knowledge-articles";
 import {
   knowledgeBase,
   knowledgeCategories,
@@ -146,6 +148,7 @@ export function KnowledgeEngine() {
             <div className="grid gap-4 md:grid-cols-2">
               {hits.map(({ entry, relevance }) => {
                 const Icon = CATEGORY_ICONS[entry.category];
+                const article = getArticleByEntryId(entry.id);
                 return (
                   <Card
                     key={entry.id}
@@ -174,6 +177,14 @@ export function KnowledgeEngine() {
                       <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                         {entry.summary[locale]}
                       </p>
+                      {article && (
+                        <Link
+                          href={`/knowledge/${article.slug}`}
+                          className="mt-3 inline-flex text-sm font-semibold text-primary transition-opacity hover:opacity-80"
+                        >
+                          {locale === "ar" ? "اقرأ الإجابة كاملة" : "Read the full answer"}
+                        </Link>
+                      )}
                       {searching && (
                         <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
                           <div
