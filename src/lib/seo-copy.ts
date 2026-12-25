@@ -12,6 +12,10 @@
 export type SeoCopy = { title: string; description: string };
 
 export const GUIDE_SEO: Readonly<Record<string, SeoCopy>> = {
+  "furaveri-maldives-guide": {
+    "title": "منتجع فورافيري المالديف: دليل الفلل والتجارب",
+    "description": "تعرف على منتجع فورافيري المالديف في را أتول، والفرق بين الفلل الشاطئية والمائية والمسابح الخاصة، والمطاعم وطريقة الوصول ونصائح مهمة قبل الحجز."
+  },
   "total-price-and-inclusions": {
     title: "السعر الشامل لعرض السفر: وش يشمل وش ما يشمل؟",
     description:
