@@ -29,6 +29,465 @@ const FLYNAS = "https://www.flynas.com/";
 
 export const TRAVEL_GUIDES: readonly TravelGuide[] = [
   {
+    "slug": "furaveri-maldives-guide",
+    "stage": "destination",
+    "title": {
+      "ar": "منتجع فورافيري المالديف: دليل الفلل والتجارب قبل الحجز",
+      "en": "Furaveri Maldives: a guide to villas and experiences before booking"
+    },
+    "description": {
+      "ar": "تعرف على منتجع فورافيري في را أتول: الفرق بين الفلل الشاطئية والمائية والمسابح الخاصة، وطرق الوصول، والمطاعم والتجارب وأسئلة قبل الحجز.",
+      "en": "Explore Furaveri in Raa Atoll: beach and overwater villas, private pools, transfers, dining, activities and questions to ask before booking."
+    },
+    "reviewedAt": "2026-12-25",
+    "status": "reviewed",
+    "sections": [
+      {
+        "heading": {
+          "ar": "أين يقع منتجع فورافيري؟",
+          "en": "Where is Furaveri?"
+        },
+        "body": {
+          "ar": "حين تختار منتجعًا في المالديف، لا تكفي صورة الفيلا فوق البحر. الموقع والانتقال من المطار ونظام الوجبات وخصوصية المسبح كلها تفاصيل قد تغيّر تجربتك. فورافيري منتجع يعلن تصنيف خمس نجوم، على جزيرة مرجانية طبيعية في را أتول، على بعد نحو 150 كم شمال ماليه. تنتشر الفلل بين الحدائق والشاطئ والبحيرة وتحيط بالجزيرة شعاب مرجانية. يعلن المنتجع تخصيص مضيف لكل فيلا عند الوصول، وتسجيل الوصول من 14:00 والمغادرة حتى 12:00.",
+          "en": "A photograph of an overwater villa is not enough to choose a Maldives resort. Location, airport transfers, meal plans and pool privacy can change the experience. Furaveri advertises a five-star resort on a natural coral island in Raa Atoll, about 150 km north of Malé. Villas span gardens, beach and lagoon, with reefs around the island. The resort describes a villa host on arrival, check-in from 14:00 and check-out by 12:00."
+        },
+        "checks": []
+      },
+      {
+        "heading": {
+          "ar": "كيف تصل إلى فورافيري؟",
+          "en": "Getting to Furaveri"
+        },
+        "body": {
+          "ar": "الطائرة المائية تستغرق نحو 45 دقيقة وتعمل نهارًا فقط. ويذكر المنتجع مسارًا بديلًا بنحو 20 دقيقة بالطيران الداخلي ثم نحو 45 دقيقة بالقارب السريع. هذه المدد لا تشمل الانتظار وقد تتغير بالطقس والتشغيل أو التوقفات. لا تفترض أن الانتقال مشمول في الإقامة.",
+          "en": "The seaplane takes approximately 45 minutes and operates in daylight. The resort also describes a domestic flight of about 20 minutes followed by a speedboat of about 45 minutes. These estimates exclude waiting and may change with weather, operations or stops. Do not assume transfers are included."
+        },
+        "checks": [
+          {
+            "ar": "نسّق الطيران الدولي ومواعيد النقل واسأل عن الأمتعة والصالة والوصول المتأخر.",
+            "en": "Coordinate international flights and transfers; ask about baggage, lounge access and late arrivals."
+          }
+        ]
+      },
+      {
+        "heading": {
+          "ar": "الفلل والمساكن: 13 فئة",
+          "en": "Villas and residences: 13 categories"
+        },
+        "body": {
+          "ar": "المساحات أدناه كما ينشرها المنتجع وقد تشمل المساحات الخارجية. الفئات للتعريف وليست وعدًا بالتوفر. Garden Villa وBeach Villa تحتاجان تأكيدًا خاصًا للتواريخ. الإطلالة قد تختلف حسب الوحدة؛ روابط المواصفات لكل فئة موجودة في المصادر.",
+          "en": "The resort's published areas may include outdoor space. Categories are listed for information, not guaranteed availability. Confirm Garden Villa and Beach Villa for your dates in particular. Views vary by unit; category specifications are linked in the sources."
+        },
+        "checks": [
+          {
+            "ar": "Island Villa — 110 م²: إطلالة الحدائق، ليست واجهة بحرية مباشرة.",
+            "en": "Island Villa — 110 m²: Garden aspect, not directly beachfront."
+          },
+          {
+            "ar": "Garden Villa — 110 م²: بين النباتات الاستوائية وقريبة من الشاطئ.",
+            "en": "Garden Villa — 110 m²: Among tropical greenery, near the beach."
+          },
+          {
+            "ar": "Island Pool Villa — 110 م²: مسبح خاص وسط الطبيعة.",
+            "en": "Island Pool Villa — 110 m²: Private pool amid greenery."
+          },
+          {
+            "ar": "Beach Villa — 125 م²: واجهة شاطئية دون مسبح خاص معلن.",
+            "en": "Beach Villa — 125 m²: Beachfront, no advertised private pool."
+          },
+          {
+            "ar": "Beach Pool Villa — 155 م²: واجهة شاطئية ومسبح خاص.",
+            "en": "Beach Pool Villa — 155 m²: Beachfront with private pool."
+          },
+          {
+            "ar": "Beach Pool Villa with Jacuzzi — 200 م²: مسبح وجاكوزي ومساحة أوسع.",
+            "en": "Beach Pool Villa with Jacuzzi — 200 m²: Pool, jacuzzi and more space."
+          },
+          {
+            "ar": "Ocean Villa Horizon — 98 م²: فوق الماء مع جاكوزي.",
+            "en": "Ocean Villa Horizon — 98 m²: Overwater with jacuzzi."
+          },
+          {
+            "ar": "Ocean Villa Infinity — 150 م²: شبكة استرخاء وحوض استحمام خارجي؛ ليس مسبحًا خاصًا.",
+            "en": "Ocean Villa Infinity — 150 m²: Overwater net and outdoor bathtub; not a private pool."
+          },
+          {
+            "ar": "Sunrise Ocean Pool Villa — 160 م²: مسبح خاص فوق الماء باتجاه الشروق.",
+            "en": "Sunrise Ocean Pool Villa — 160 m²: Private overwater pool facing sunrise."
+          },
+          {
+            "ar": "Sunset Ocean Pool Villa — 160 م²: مسبح خاص فوق الماء باتجاه الغروب.",
+            "en": "Sunset Ocean Pool Villa — 160 m²: Private overwater pool facing sunset."
+          },
+          {
+            "ar": "Two Bedroom Beach Residence — 300 م²: غرفتان ومسبح خاص على الشاطئ.",
+            "en": "Two Bedroom Beach Residence — 300 m²: Two bedrooms and private beachfront pool."
+          },
+          {
+            "ar": "Two Bedroom Ocean Reef Residence — 500 م²: غرفتان ومسبح خاص فوق الماء.",
+            "en": "Two Bedroom Ocean Reef Residence — 500 m²: Two bedrooms and private overwater pool."
+          },
+          {
+            "ar": "Two Bedroom Velaa Luxury Residence — 600 م²: غرفتان ومسبح خاص وحديقة ومساحات جلوس.",
+            "en": "Two Bedroom Velaa Luxury Residence — 600 m²: Two bedrooms, private pool, garden and sitting areas."
+          }
+        ]
+      },
+      {
+        "heading": {
+          "ar": "أي فيلا تختار؟",
+          "en": "Which villa should you choose?"
+        },
+        "body": {
+          "ar": "اختر حسب احتياجك وموقع الفيلا وتجهيزاتها الفعلية، لا حسب الاسم أو الصورة.",
+          "en": "Choose according to your needs, location and actual features, not the name or image."
+        },
+        "checks": [
+          {
+            "ar": "للخصوصية والهدوء: Island Pool Villa تستحق المقارنة إن لم تحتج واجهة بحرية. تحقق من الخصوصية البصرية الفعلية.",
+            "en": "For quiet: compare Island Pool Villa if beachfront is not necessary. Check actual visual privacy."
+          },
+          {
+            "ar": "لقرب الشاطئ: Beach Pool Villa تجمع الوصول إلى الشاطئ والمسبح الخاص.",
+            "en": "For beach access: Beach Pool Villa combines beach access and a private pool."
+          },
+          {
+            "ar": "فوق الماء: Horizon تقدم جاكوزي، وInfinity تركز على التراس والشبكة والحوض الخارجي؛ ليستا فيلتين بمسبح خاص.",
+            "en": "Overwater: Horizon has a jacuzzi; Infinity focuses on the deck, net and outdoor tub. Neither is a private-pool villa."
+          },
+          {
+            "ar": "للشروق أو الغروب: الفئتان بمسبح متساويتان في المساحة المعلنة؛ اتجاه الإطلالة لا يضمن مشاهدة الشمس.",
+            "en": "Sunrise and sunset pool villas have the same published area; orientation does not guarantee sun views."
+          },
+          {
+            "ar": "للعائلات: المساكن بغرفتين توفر مساحة أكبر؛ راجع الأعمار وتوزيع الأسرّة والحواجز وملاءمة الفلل المائية.",
+            "en": "For families: two-bedroom residences offer more space; confirm ages, beds, barriers and overwater suitability."
+          }
+        ]
+      },
+      {
+        "heading": {
+          "ar": "الطعام والمطاعم",
+          "en": "Dining and restaurants"
+        },
+        "body": {
+          "ar": "تضم القائمة الرسمية عدة خيارات، منها البوفيه والمطاعم المتخصصة. تأكد من أيام وساعات التشغيل والحجز المسبق والمطاعم المشمولة في نظام إقامتك.",
+          "en": "The official dining list includes buffet and specialty restaurants. Confirm opening hours, reservations and restaurants included in your meal plan."
+        },
+        "checks": [
+          {
+            "ar": "Jaafaiy: البوفيه الدولي الرئيسي.",
+            "en": "Jaafaiy: main international buffet."
+          },
+          {
+            "ar": "Aqua: المأكولات البحرية.",
+            "en": "Aqua: seafood."
+          },
+          {
+            "ar": "Raiyvilla: المطبخ الآسيوي المدمج.",
+            "en": "Raiyvilla: Asian fusion."
+          },
+          {
+            "ar": "Amigos: المطبخ المكسيكي.",
+            "en": "Amigos: Mexican cuisine."
+          },
+          {
+            "ar": "Ocean Spice: المطبخ الهندي النباتي.",
+            "en": "Ocean Spice: Indian vegetarian cuisine."
+          },
+          {
+            "ar": "Teppan de Oishi: المطبخ الياباني وتجربة الطهي.",
+            "en": "Teppan de Oishi: Japanese cuisine and cooking experience."
+          },
+          {
+            "ar": "Olives & Vines: متوسطي ودولي.",
+            "en": "Olives & Vines: Mediterranean and international."
+          },
+          {
+            "ar": "Udhares: مشروبات ووجبات خفيفة قرب المسبح.",
+            "en": "Udhares: drinks and snacks by the pool."
+          }
+        ]
+      },
+      {
+        "heading": {
+          "ar": "أنظمة الإقامة والمشمولات",
+          "en": "Meal plans and inclusions"
+        },
+        "body": {
+          "ar": "تتوفر أنظمة الإفطار وحده (BB)، والإفطار والعشاء (HB)، وثلاث وجبات (FB)، والشامل المميز (PAI). الشامل المميز لا يعني كل مطعم وطبق ونشاط بلا استثناء. تحقق من الشروط لتواريخك واطلب تأكيد الحلال والحساسية ووجبات الأطفال والمتطلبات الخاصة مسبقًا.",
+          "en": "Options include breakfast (BB), half board (HB), full board (FB) and premium all-inclusive (PAI). Premium all-inclusive does not mean every restaurant, dish and activity is included. Confirm terms for your dates and ask in advance about halal meals, allergies, children's meals and special requirements."
+        },
+        "checks": []
+      },
+      {
+        "heading": {
+          "ar": "للأزواج وشهر العسل",
+          "en": "Couples and honeymoons"
+        },
+        "body": {
+          "ar": "يمكن ترتيب الإفطار العائم للفئة المناسبة، والعشاء الخاص، وجولات الغروب، وزيارة جزيرة رملية، ومراسم رمزية أو تجديد العهود. تعتمد الإمكانية على الطقس والحجز والنظام المختار؛ لا تفترض شمولها تلقائيًا.",
+          "en": "Floating breakfast in a suitable villa, private dining, sunset cruises, a sandbank visit and symbolic ceremonies or vow renewals may be arranged. Availability depends on weather, bookings and the chosen plan; do not assume inclusion."
+        },
+        "checks": []
+      },
+      {
+        "heading": {
+          "ar": "البحر والغوص",
+          "en": "Sea and diving"
+        },
+        "body": {
+          "ar": "توجد الشعاب حول الجزيرة، والسنوركل والكاياك والتجديف واقفًا ورحلات القوارب والصيد والرياضات المائية. يدرج PADI مركز Dive Club Furaveri كمنتجع غوص خمس نجوم مع برامج للمبتدئين وذوي الخبرة. راجع ظروف البحر وتعليمات الدخول إلى الماء؛ مشاهدة الدلافين والمانتا غير مضمونة.",
+          "en": "Reefs surround the island, with snorkeling, kayaking, paddleboarding, boat trips, fishing and water sports. PADI lists Dive Club Furaveri as a five-star dive resort, with programs for beginners and experienced divers. Check sea conditions and water-entry instructions; dolphin and manta sightings are not guaranteed."
+        },
+        "checks": []
+      },
+      {
+        "heading": {
+          "ar": "العافية والاسترخاء",
+          "en": "Wellness and relaxation"
+        },
+        "body": {
+          "ar": "تضم Wellness Village مرافق للعافية بطابع القرية المحلية، مع تدليك ويوغا وتأمل وهيدروثيرابي ومرافق للياقة والتنس والبادمنتون. اسأل عن المواعيد والحجز والمشمولات.",
+          "en": "Wellness Village has facilities inspired by a local village, with massage, yoga, meditation, hydrotherapy, fitness, tennis and badminton. Ask about times, reservations and inclusions."
+        },
+        "checks": []
+      },
+      {
+        "heading": {
+          "ar": "هل يناسب العائلات؟",
+          "en": "Is it suitable for families?"
+        },
+        "body": {
+          "ar": "يعلن المنتجع عن نادي Koamas وبرنامج يومي للأطفال من 4 إلى 11 سنة، وجليسة أطفال عند الطلب وقد تكون برسوم. المساكن بغرفتين تعطي مساحة أكبر. الفلل فوق الماء ليست بالضرورة الخيار الأفضل للأطفال الصغار؛ تحقق من الحواجز والرقابة عند المسبح وأمان الوصول للماء وسياسة الأسرّة الإضافية.",
+          "en": "Koamas Kids Club advertises a daily program for ages 4–11, with babysitting on request and potentially at extra cost. Two-bedroom residences provide more space. Overwater villas are not necessarily best for younger children; check barriers, pool supervision, access to water and extra-bed arrangements."
+        },
+        "checks": []
+      },
+      {
+        "heading": {
+          "ar": "سبعة أسئلة قبل الحجز",
+          "en": "Seven questions before booking"
+        },
+        "body": {
+          "ar": "اطلب إجابات واضحة ومكتوبة من مقدم الخدمة قبل تثبيت الإقامة.",
+          "en": "Get clear written answers from the provider before confirming."
+        },
+        "checks": [
+          {
+            "ar": "ما فئة الفيلا الدقيقة وموقعها؟",
+            "en": "What is the exact villa category and location?"
+          },
+          {
+            "ar": "هل فيها مسبح خاص أم جاكوزي أم حوض استحمام؟ وما مستوى الخصوصية؟",
+            "en": "Private pool, jacuzzi or bathtub? What is the actual privacy?"
+          },
+          {
+            "ar": "هل الإطلالة وموقع الوحدة يطابقان الصورة؟",
+            "en": "Do the view and actual unit match the photo?"
+          },
+          {
+            "ar": "ما خطة الوجبات والمطاعم والأصناف المستثناة؟",
+            "en": "What meal plan, restaurants and exclusions apply?"
+          },
+          {
+            "ar": "هل الانتقال ذهابًا وإيابًا مؤكد ومشمول؟",
+            "en": "Are roundtrip transfers confirmed and included?"
+          },
+          {
+            "ar": "هل تسمح الفئة بأعمار المسافرين وعددهم وما ترتيب الأسرّة؟",
+            "en": "Does the category allow your ages and party size, and what beds are arranged?"
+          },
+          {
+            "ar": "ما شروط التعديل والإلغاء والأنشطة التي تحتاج تأكيدًا؟",
+            "en": "What are the change and cancellation terms, and which activities need confirmation?"
+          }
+        ]
+      },
+      {
+        "heading": {
+          "ar": "خلاصة سافر بوعي",
+          "en": "SafrBwai conclusion"
+        },
+        "body": {
+          "ar": "فورافيري يستحق الدراسة لمن يريد جزيرة طبيعية وتنوع الفلل وتجارب البحر والعافية. قد لا يناسب من يفضّل انتقالًا قصيرًا بالقارب مباشرة من ماليه أو يحتاج خصوصية مطلقة لا يمكن تأكيدها دون الوحدة الفعلية. اختر على أساس احتياجك. هذا الدليل مبني على صفحات المنتجع ومصدر مستقل لتصنيف مركز الغوص (PADI)، وليس زيارة ميدانية حديثة؛ قد تتغير الخدمات والفئات والجداول والمشمولات.",
+          "en": "Furaveri is worth considering for a natural island, villa variety, marine activities and wellness. It may suit less those who want a short speedboat transfer directly from Malé or absolute privacy that cannot be confirmed without the actual unit. Choose according to your needs. This guide draws on the resort's site and independent PADI dive-center listing, not a recent site visit; services, categories, schedules and inclusions may change."
+        },
+        "checks": []
+      }
+    ],
+    "sources": [
+      {
+        "label": {
+          "ar": "الموقع الرسمي للمنتجع",
+          "en": "Resort official site"
+        },
+        "href": "https://furaveri.com/"
+      },
+      {
+        "label": {
+          "ar": "الجزيرة والوصول",
+          "en": "Island and transfers"
+        },
+        "href": "https://furaveri.com/the-island/"
+      },
+      {
+        "label": {
+          "ar": "الفلل والمساكن",
+          "en": "Villas and residences"
+        },
+        "href": "https://furaveri.com/villas/"
+      },
+      {
+        "label": {
+          "ar": "خريطة الجزيرة",
+          "en": "Island map"
+        },
+        "href": "https://furaveri.com/map/"
+      },
+      {
+        "label": {
+          "ar": "المطاعم",
+          "en": "Dining"
+        },
+        "href": "https://furaveri.com/dining/"
+      },
+      {
+        "label": {
+          "ar": "التجارب",
+          "en": "Experiences"
+        },
+        "href": "https://furaveri.com/experience/"
+      },
+      {
+        "label": {
+          "ar": "الرياضات المائية",
+          "en": "Water sports"
+        },
+        "href": "https://furaveri.com/watersports/"
+      },
+      {
+        "label": {
+          "ar": "قرية العافية",
+          "en": "Wellness Village"
+        },
+        "href": "https://furaveri.com/wellness/"
+      },
+      {
+        "label": {
+          "ar": "الأسئلة الشائعة",
+          "en": "FAQ"
+        },
+        "href": "https://furaveri.com/faq/"
+      },
+      {
+        "label": {
+          "ar": "نادي Koamas للأطفال",
+          "en": "Koamas Kids Club"
+        },
+        "href": "https://furaveri.com/koamas-kids-club/"
+      },
+      {
+        "label": {
+          "ar": "PADI – مركز الغوص",
+          "en": "PADI – Dive Club Furaveri"
+        },
+        "href": "https://www.padi.com/dive-center/maldives/dive-club-furaveri/"
+      },
+      {
+        "label": {
+          "ar": "Island Villa",
+          "en": "Island Villa"
+        },
+        "href": "https://furaveri.com/villas/island-villa/"
+      },
+      {
+        "label": {
+          "ar": "Garden Villa",
+          "en": "Garden Villa"
+        },
+        "href": "https://furaveri.com/villas/garden-villa/"
+      },
+      {
+        "label": {
+          "ar": "Island Pool Villa",
+          "en": "Island Pool Villa"
+        },
+        "href": "https://furaveri.com/villas/island-pool/"
+      },
+      {
+        "label": {
+          "ar": "Beach Villa",
+          "en": "Beach Villa"
+        },
+        "href": "https://furaveri.com/villas/beach-villa/"
+      },
+      {
+        "label": {
+          "ar": "Beach Pool Villa",
+          "en": "Beach Pool Villa"
+        },
+        "href": "https://furaveri.com/villas/beach-pool-villa/"
+      },
+      {
+        "label": {
+          "ar": "Beach Pool Villa with Jacuzzi",
+          "en": "Beach Pool Villa with Jacuzzi"
+        },
+        "href": "https://furaveri.com/villas/beach-pool-villa-with-jacuzzi/"
+      },
+      {
+        "label": {
+          "ar": "Ocean Villa Horizon",
+          "en": "Ocean Villa Horizon"
+        },
+        "href": "https://furaveri.com/villas/ocean-villa-horizon/"
+      },
+      {
+        "label": {
+          "ar": "Ocean Villa Infinity",
+          "en": "Ocean Villa Infinity"
+        },
+        "href": "https://furaveri.com/villas/ocean-villa-infinity/"
+      },
+      {
+        "label": {
+          "ar": "Sunrise Ocean Pool Villa",
+          "en": "Sunrise Ocean Pool Villa"
+        },
+        "href": "https://furaveri.com/villas/ocean-pool-villa/"
+      },
+      {
+        "label": {
+          "ar": "Sunset Ocean Pool Villa",
+          "en": "Sunset Ocean Pool Villa"
+        },
+        "href": "https://furaveri.com/villas/sunset-ocean-pool-villa/"
+      },
+      {
+        "label": {
+          "ar": "Two Bedroom Beach Residence",
+          "en": "Two Bedroom Beach Residence"
+        },
+        "href": "https://furaveri.com/villas/two-bedroom-beach-residence-with-pool/"
+      },
+      {
+        "label": {
+          "ar": "Two Bedroom Ocean Reef Residence",
+          "en": "Two Bedroom Ocean Reef Residence"
+        },
+        "href": "https://furaveri.com/villas/two-bedroom-reef-residence-with-pool/"
+      },
+      {
+        "label": {
+          "ar": "Two Bedroom Velaa Luxury Residence",
+          "en": "Two Bedroom Velaa Luxury Residence"
+        },
+        "href": "https://furaveri.com/villas/two-bedroom-velaa-residence/"
+      }
+    ]
+  },
+  {
     slug: "total-price-and-inclusions",
     stage: "booking",
     title: { ar: "راجع السعر النهائي وما يشمله العرض", en: "Review the total price and inclusions" },
