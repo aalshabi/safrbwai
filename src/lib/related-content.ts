@@ -13,6 +13,10 @@ export type ContentRef = { kind: "guide" | "insight"; slug: string };
 const key = ({ kind, slug }: ContentRef) => `${kind}:${slug}`;
 
 export const RELATED_CONTENT: Readonly<Record<string, readonly ContentRef[]>> = {
+  "guide:furaveri-maldives-guide": [
+    { kind: "guide", slug: "maldives-trip-planning" },
+    { kind: "guide", slug: "total-price-and-inclusions" },
+  ],
   "guide:total-price-and-inclusions": [
     { kind: "guide", slug: "cancellation-and-changes" },
     { kind: "insight", slug: "verify-hotel-booking-site" },
@@ -26,6 +30,7 @@ export const RELATED_CONTENT: Readonly<Record<string, readonly ContentRef[]>> = 
     { kind: "insight", slug: "ai-trip-planning-human-review" },
   ],
   "guide:maldives-trip-planning": [
+    { kind: "guide", slug: "furaveri-maldives-guide" },
     { kind: "guide", slug: "before-travel-checklist" },
     { kind: "guide", slug: "total-price-and-inclusions" },
   ],
