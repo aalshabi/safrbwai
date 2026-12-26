@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:regression": "vitest run src/lib/offer-pipeline/regression",
+    "accuracy": "node scripts/accuracy-run.mjs",
     "airport:check": "vitest run src/lib/airport-status/manual-feed.test.ts"
   },
   "dependencies": {
