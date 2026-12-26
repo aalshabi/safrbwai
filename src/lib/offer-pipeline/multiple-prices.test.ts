@@ -3,7 +3,7 @@ import { extractFactsFromText } from "./extractors/text/text-extractor";
 import { runOfferPipeline } from "./pipeline";
 
 describe("multiple final price observations", () => {
-  it("keeps the first price confirmed and reports one multiple-prices contradiction", async () => {
+  it("keeps the first extracted price but withholds confirmation when final prices conflict", async () => {
     const source = {
       type: "text",
       text: "عرض إلى دبي لمدة 4 ليالٍ؛ السعر النهائي 3200 ريال، والسعر النهائي 3500 ريال.",
@@ -18,8 +18,9 @@ describe("multiple final price observations", () => {
     const confirmedPrices = outcome.analysis.confirmedFacts.filter(
       (fact) => fact.key === "totalPrice"
     );
-    expect(confirmedPrices).toHaveLength(1);
-    expect(confirmedPrices[0]?.value).toEqual({ amount: 3200, currency: "SAR" });
+    expect(outcome.extraction.facts.totalPrice?.value).toEqual({ amount: 3200, currency: "SAR" });
+    expect(confirmedPrices).toHaveLength(0);
+    expect(outcome.analysis.checklist.find((item) => item.key === "totalPrice")?.status).toBe("conflicting");
     expect(
       outcome.analysis.contradictions.filter(
         (contradiction) => contradiction.code === "multiple_prices"

@@ -30,11 +30,6 @@ export function AboutContent() {
           ? "نراجع المعلومات بمصادر واضحة ونفصل الحقائق عن النصائح. قراراتنا التحريرية مستقلة عن بيع الرحلات."
           : "We use clear sources and distinguish facts from advice. Our editorial decisions are independent of travel sales."}
       </p>
-      <p className="mt-4 leading-8 text-muted-foreground">
-        {ar
-          ? "لا توجد علاقة تجارية بين سافر بوعي وسكاي العالمية للعطلات."
-          : "SafrBwai has no commercial relationship with Sky Global Holidays."}
-      </p>
       <h2 className="mt-12 font-display text-2xl font-bold text-foreground">
         {ar ? "التواصل الرسمي" : "Official contact"}
       </h2>

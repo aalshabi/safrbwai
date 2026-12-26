@@ -135,6 +135,7 @@ export function OfferAnalysisResult({ analysis }: { analysis: OfferAnalysis }) {
     missing: r.statusMissing,
     conflicting: r.statusConflicting,
   };
+  const checklistStatus = new Map(analysis.checklist.map((item) => [item.key, item.status]));
 
   return (
     <Card>
@@ -168,10 +169,11 @@ export function OfferAnalysisResult({ analysis }: { analysis: OfferAnalysis }) {
               {/* Missing fields first: they are what the traveller needs to ask about. */}
               {[...analysis.completeness.fields].sort((a, b) => Number(a.present) - Number(b.present)).map((f) => {
                 const label = labelByKey.get(f.key);
+                const status = checklistStatus.get(f.key) === "conflicting" ? "conflicting" : f.present ? "present" : "missing";
                 return (
                   <li key={f.key}>
-                    <VerdictTag verdict={f.present ? "ok" : "missing"}>
-                      <span className="sr-only">{f.present ? r.statusPresent : r.statusMissing}: </span>
+                    <VerdictTag verdict={CHECK_VERDICT[status]}>
+                      <span className="sr-only">{statusLabel[status]}: </span>
                       {label ? localizeBi(label, locale) : f.key}
                     </VerdictTag>
                   </li>
