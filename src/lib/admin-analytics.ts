@@ -59,7 +59,7 @@ const BASE_HOTELS: Bi[] = [
   { ar: "فندق سنترال بارك", en: "Central Park Hotel" },
   { ar: "منتجع بحيرة الزمرد", en: "Emerald Lake Resort" },
   { ar: "بوتيك الحي القديم", en: "Old Town Boutique" },
-  { ar: "أجنحة سكاي لاين", en: "Skyline Suites" },
+  { ar: "أجنحة التلال", en: "Hillview Suites" },
 ];
 
 const BASE_DESTINATIONS: Bi[] = [
