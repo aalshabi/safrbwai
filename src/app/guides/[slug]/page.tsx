@@ -42,7 +42,7 @@ export default async function GuidePage({ params }: Props) {
       description: guide.description.ar,
       path,
       image: "guides",
-      dateModified: guide.reviewedAt,
+      dateModified: guide.modifiedAt ?? guide.reviewedAt,
       inLanguage: ["ar", "en"],
     }),
     breadcrumbJsonLd([

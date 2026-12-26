@@ -40,7 +40,7 @@ describe("public indexing", () => {
   it("dates guides and insights by their last review and leaves the homepage entry as before", () => {
     const entries = new Map(sitemap().map((entry) => [new URL(entry.url).pathname, entry]));
     for (const guide of getReviewedGuides()) {
-      expect(entries.get(`/guides/${guide.slug}`)?.lastModified).toBe(guide.reviewedAt);
+      expect(entries.get(`/guides/${guide.slug}`)?.lastModified).toBe(guide.modifiedAt ?? guide.reviewedAt);
     }
     for (const insight of getPublishedInsights()) {
       expect(entries.get(`/insights/${insight.slug}`)?.lastModified).toBe(insight.reviewedAt);
