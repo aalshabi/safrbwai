@@ -31,9 +31,15 @@ export function analyzeFacts(facts: ExtractedOfferFacts, options?: AnalyzeOption
   const missingFields = buildMissingFields(facts);
   const checklist = buildChecklist(facts, contradictions);
   const context = deriveQuestionContext(facts, options?.text);
+  const rivalPrices = contradictions.some((item) => item.code === "multiple_prices");
+  const rivalNights = contradictions.some((item) => item.code === "conflicting_nights");
+  const confirmedFacts = buildConfirmedFacts(facts, options?.observations).filter((fact) =>
+    !(rivalNights && fact.key === "nights") &&
+    !(rivalPrices && ["totalPrice", "statedPrice"].includes(fact.key))
+  );
 
   return {
-    confirmedFacts: buildConfirmedFacts(facts, options?.observations),
+    confirmedFacts,
     concerns: buildInferredConcerns(facts, options?.text),
     missingFields,
     contradictions,
