@@ -70,10 +70,12 @@ describe("accommodationRule", () => {
     expect(accommodationRule.apply("فندق ٥ نجوم بإطلالة").facts.accommodation?.value).toBe("فندق ٥ نجوم");
   });
 
-  it("never guesses a hotel NAME — warns instead", () => {
+  it("retains an explicitly stated hotel name as verbatim evidence", () => {
     const r = accommodationRule.apply("الإقامة في فندق الريتز بدبي");
-    expect(r.facts.accommodation).toBeUndefined();
-    expect(r.warnings.length).toBe(1);
+    expect(r.facts.accommodation?.value).toBe("فندق الريتز");
+    expect(r.facts.accommodation?.evidence).toBe("فندق الريتز");
+    expect(accommodationRule.apply("الإقامة في فندق تقسيم").facts.accommodation?.value).toBe("فندق تقسيم");
+    expect(accommodationRule.apply("الإقامة في فندق").facts.accommodation).toBeUndefined();
   });
 });
 

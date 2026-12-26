@@ -26,9 +26,11 @@ const ADULTS = new RegExp(
   "i"
 );
 const CHILDREN = /(?<!\d)(\d{1,2})\s*(?:أطفال|طفل|رضيع|children|child|kids?|infants?)/i;
+const BARE_EN_PARTY = /\bfor\s+([1-9]\d?)\b(?!\s*(?:persons?|people|adults?|children|kids?|nights?|days?|weeks?|rooms?))/i;
 
 /** Arabic dual/singular person words whose count is inherent in the word. */
 const PERSON_WORD: { pattern: RegExp; adults: number }[] = [
+  { pattern: /\bfor\s+two(?:\s+people)?\b(?!\s*(?:weeks?|nights?|days?|rooms?|flights?|tickets?|bags?|children|adults))/i, adults: 2 },
   { pattern: /(?:شخصين|فردين|بالغين اثنين|مسافرين اثنين|زوجين)/, adults: 2 },
   { pattern: /(?:شخص واحد|فرد واحد|مسافر واحد)/, adults: 1 },
 ];
@@ -40,11 +42,18 @@ export const travellersRule: ExtractionRule = {
 
     const adultsM = ADULTS.exec(norm);
     const childrenM = CHILDREN.exec(norm);
+    const countM = adultsM ? null : BARE_EN_PARTY.exec(norm);
     const wordM = adultsM
       ? null
       : PERSON_WORD.map((p) => ({ m: p.pattern.exec(norm), adults: p.adults })).find((r) => r.m !== null) ?? null;
 
-    if (!adultsM && !childrenM && !wordM) return { facts: {}, warnings: [] };
+    if (!adultsM && !childrenM && !wordM && !countM) {
+      if (/عائلة\s+من\s+[1-9]\d?/u.test(norm)) return {
+        facts: {},
+        warnings: [{ ar: "ذُكر حجم العائلة دون توزيع البالغين والأطفال؛ يلزم تأكيده.", en: "Family size is stated without the adult/child breakdown; confirm it." }],
+      };
+      return { facts: {}, warnings: [] };
+    }
 
     const value: OfferTravelers = {};
     const evidenceParts: string[] = [];
@@ -55,6 +64,9 @@ export const travellersRule: ExtractionRule = {
         value.adults = adults;
         evidenceParts.push(text.slice(adultsM.index, adultsM.index + adultsM[0].length));
       }
+    } else if (countM) {
+      value.adults = Number(countM[1]);
+      evidenceParts.push(text.slice(countM.index, countM.index + countM[0].length));
     } else if (wordM?.m) {
       value.adults = wordM.adults;
       evidenceParts.push(text.slice(wordM.m.index, wordM.m.index + wordM.m[0].length));

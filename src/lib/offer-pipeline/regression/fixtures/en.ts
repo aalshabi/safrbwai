@@ -212,14 +212,12 @@ export const ENGLISH_REGRESSION_FIXTURES = [
       id: "en-party-total-mismatch",
       locale: "en",
       category: "price_total_mismatch",
-      description: "A total stated \"for two people\" that differs from the per-person price × 2 is a contradiction, without inventing a traveller fact",
+      description: "A total stated \"for two people\" that differs from the per-person price × 2 is a contradiction and states a two-person party",
       syntheticInput:
         "Mauritius offer: 6 nights in a 5-star beachfront hotel, half board, airport transfers included. Price SAR 9,800 per person in a double room. Total price for two people SAR 18,500. Flights not included.",
     },
     {
-      mustConfirm: ["totalPrice", "perPersonPrice", "currency", "nights", "destination"],
-      mustNotConfirm: ["travellers"],
-      mustMarkMissing: ["travellers"],
+      mustConfirm: ["totalPrice", "perPersonPrice", "currency", "nights", "destination", "travellers"],
       mustNotMarkMissing: ["totalPrice"],
       mustDetectContradictions: ["price_total_mismatch"],
       mustAsk: ["totalPrice"],

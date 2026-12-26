@@ -2,10 +2,8 @@
  * AccommodationRule — extracts the accommodation CATEGORY as stated
  * ("فندق ٥ نجوم", "شقة فندقية", "4-star hotel", "resort").
  *
- * It deliberately never captures a hotel NAME: proper-noun capture from free
- * text is not reliable enough to be an "exact" fact, and a wrong hotel name is
- * worse than an absent one. A bare "فندق" with no category yields a warning so
- * the user is told the name/category still needs confirming.
+ * An explicit hotel name may be retained as a verbatim phrase. A bare
+ * "فندق" without a name or category still yields a warning.
  */
 
 import type { ExtractionRule, RuleResult } from "../rule";
@@ -15,6 +13,7 @@ const CATEGORY =
   /(?:فندق|منتجع|نزل)\s*(?:فئة\s*)?[1-7]\s*نجوم|[1-7]\s*نجوم|شق(?:ة|ق)\s*فندقية|منتجع|resort|[1-7][-\s]?star\s*(?:hotel|resort)?|aparthotel|serviced\s*apartment|فيلا\s*(?:مائية|فوق\s*الماء|على\s*الماء|شاطئية)|(?:water|overwater|over-water|beach)\s*(?:villa|bungalow)/i;
 
 const BARE_MENTION = /فندق|إقامة|hotel|accommodation|stay/i;
+const NAMED_HOTEL = /(?:فندق|hotel)\s+(?!في\b|in\b|من\b|with\b|and\b)([\p{L}][\p{L}\-]{2,})/iu;
 
 export const accommodationRule: ExtractionRule = {
   key: "accommodation",
@@ -22,7 +21,7 @@ export const accommodationRule: ExtractionRule = {
     // Match on western-digit form so "٥ نجوم" is recognized, then slice the
     // ORIGINAL text at the same offsets to keep evidence verbatim.
     const norm = toWesternDigits(text);
-    const m = CATEGORY.exec(norm);
+    const m = CATEGORY.exec(norm) ?? NAMED_HOTEL.exec(norm);
 
     if (m) {
       const evidence = text.slice(m.index, m.index + m[0].length).trim();

@@ -38,6 +38,8 @@ const INCLUDE = new RegExp(
     `|(?:${TRANSFER_WORD})\\s*ذهاب[ًا]*\\s*و\\s*إياب[ًا]*` +
     `|(?:${TRANSFER_WORD})[^.،\\n]{0,30}?(?:بالطائرة\\s*المائية|بالقارب\\s*السريع)` +
     `|(?:seaplane|speedboat)\\s*transfers?` +
+    `|airport\\s+transfers?` +
+    `|airport\\s+pick[\\s-]?up` +
     `|(?:airport\\s*)?transfers?[^.\\n]{0,20}?included` +
     `|includes?\\s*(?:airport\\s*)?transfers?` +
     `|includes?[^.\\n]{0,40}?(?:airport\\s*)?transfers?` +

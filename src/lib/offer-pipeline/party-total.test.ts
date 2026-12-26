@@ -52,9 +52,7 @@ describe("party-qualified totals", () => {
       "Mauritius offer: 6 nights, half board. Price SAR 9,800 per person in a double room. Total price for two people SAR 18,500. Flights not included."
     );
     expect(mismatch.extraction.facts.totalPrice?.value).toEqual({ amount: 18500, currency: "SAR" });
-    // The head count comes from the total's own party phrase; no traveller
-    // fact is invented from it.
-    expect(mismatch.extraction.facts.travelers).toBeUndefined();
+    expect(mismatch.extraction.facts.travelers?.value.adults).toBe(2);
     expect(mismatch.analysis.contradictions).toEqual([
       expect.objectContaining({
         code: "price_total_mismatch",
