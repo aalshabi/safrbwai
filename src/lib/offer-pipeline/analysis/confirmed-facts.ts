@@ -14,7 +14,7 @@ function labelFor(key: string): Bi {
 
 export function buildConfirmedFacts(
   facts: ExtractedOfferFacts,
-  _observations?: OfferObservations
+  observations?: OfferObservations
 ): ConfirmedFact[] {
   const out: ConfirmedFact[] = [];
 
@@ -58,7 +58,9 @@ export function buildConfirmedFacts(
     });
   }
   add("currency", facts.currency);
-  add("nights", facts.nights);
+  if (new Set(observations?.nights?.map(({ value }) => value) ?? []).size <= 1) {
+    add("nights", facts.nights);
+  }
   add("travelDates", facts.travelDates);
   add("destination", facts.destination);
   add("travellers", facts.travelers);

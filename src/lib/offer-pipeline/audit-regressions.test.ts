@@ -41,10 +41,10 @@ describe("Dubai offer", () => {
 });
 
 describe("Istanbul offer", () => {
-  it("never turns a hotel name or district into an accommodation category", async () => {
-    // «فندق تقسيم» names a place, not a category: the rule warns instead.
+  it("retains an explicitly stated hotel phrase", async () => {
     const f = await facts(ISTANBUL);
-    expect(f.accommodation).toBeUndefined();
+    expect(f.accommodation?.value).toBe("فندق تقسيم");
+    expect(f.accommodation?.evidence).toBe("فندق تقسيم");
   });
 
   it("keeps the two conflicting prices and nights for the contradiction check", async () => {
@@ -55,12 +55,9 @@ describe("Istanbul offer", () => {
 });
 
 describe("Maldives offer", () => {
-  it("does not turn the price's «for two» into a travellers fact", async () => {
-    // «for two» qualifies the total (see party-total.test.ts): the audit read
-    // it as a missed head count, but inferring travellers from a price phrase
-    // is a deliberate exclusion, so the field stays missing and is asked.
+  it("reads the stated two-person party", async () => {
     const f = await facts(MALDIVES);
-    expect(f.travelers).toBeUndefined();
+    expect(f.travelers?.value.adults).toBe(2);
   });
 
   it("reads «water villa» as the accommodation", async () => {

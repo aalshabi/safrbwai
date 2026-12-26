@@ -11,10 +11,13 @@ describe("travellersRule", () => {
 
   it("extracts adults from English", () => {
     expect(travellersRule.apply("Booking for 2 adults").facts.travelers?.value).toEqual({ adults: 2 });
+    expect(travellersRule.apply("Package for two people").facts.travelers?.value).toEqual({ adults: 2 });
+    expect(travellersRule.apply("Package for two").facts.travelers?.value).toEqual({ adults: 2 });
   });
 
   it("does NOT invent counts when none are numbered", () => {
     expect(travellersRule.apply("رحلة عائلية ممتعة").facts.travelers).toBeUndefined();
+    expect(travellersRule.apply("رحلة عائلة من 4").facts.travelers).toBeUndefined();
   });
 
   it("returns nothing for unrelated text", () => {

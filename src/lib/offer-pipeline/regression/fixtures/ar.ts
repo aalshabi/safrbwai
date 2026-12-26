@@ -143,7 +143,8 @@ export const ARABIC_REGRESSION_FIXTURES = [
       syntheticInput: "عرض إلى مسقط بسعر إجمالي 2900 ريال، يتضمن 4 ليالٍ، ويذكر لاحقًا 6 ليالٍ.",
     },
     {
-      mustConfirm: ["totalPrice", "currency", "nights", "destination"],
+      mustConfirm: ["totalPrice", "currency", "destination"],
+      mustNotConfirm: ["nights"],
       mustDetectContradictions: ["conflicting_nights"],
       expectedValues: { nights: 4 },
     }

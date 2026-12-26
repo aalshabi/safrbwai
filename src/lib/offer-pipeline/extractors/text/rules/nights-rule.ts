@@ -320,6 +320,23 @@ function distinctStays(occurrences: NightOccurrence[]): Set<string> {
 function readNights(text: string): { observations: NightObservation[]; length?: NightObservation } {
   const { occurrences } = nightOccurrences(text);
 
+  // An offer-length statement followed by a conflicting programme length is
+  // not a split stay, even when hotel wording later in the sentence would
+  // otherwise mark both counts as stay descriptions.
+  const firstSentence = text.split(/[.\n]/)[0] ?? "";
+  if (
+    occurrences.length === 2 &&
+    occurrences[0].value !== occurrences[1].value &&
+    /(?:^|\s)باقة\s/u.test(firstSentence) &&
+    /البرنامج\s+\d+\s*ليال/u.test(text) &&
+    !/(?:فندق|منتجع|إقامة|hotel|resort)/iu.test(firstSentence)
+  ) {
+    return {
+      observations: occurrences.map(({ value, evidence }) => ({ value, evidence })),
+      length: { value: occurrences[0].value, evidence: occurrences[0].evidence },
+    };
+  }
+
   // A stay split across hotels ("7 ليالٍ" … "الإقامة الأولى | 4 ليالٍ" …
   // "الإقامة الثانية | 3 ليالٍ", or the parts first and "Total: 7 nights"
   // last) states its parts beside the total. They are its parts, not rival

@@ -8,7 +8,7 @@ const conflictingArabic =
   "عرض إلى مسقط بسعر 2900 ريال، يتضمن 4 ليالٍ، ويذكر لاحقًا 6 ليالٍ.";
 
 describe("multiple night observations", () => {
-  it("keeps the first Arabic night count and reports one deterministic contradiction", async () => {
+  it("withholds a confirmed night count and reports one deterministic contradiction", async () => {
     const extracted = extractFactsFromText(conflictingArabic);
     const first = await runOfferPipeline({ type: "text", text: conflictingArabic });
     const second = await runOfferPipeline({ type: "text", text: conflictingArabic });
@@ -24,10 +24,10 @@ describe("multiple night observations", () => {
 
     expect(
       first.analysis.confirmedFacts.filter((fact) => fact.key === "nights")
-    ).toHaveLength(1);
+    ).toHaveLength(0);
     expect(
       first.analysis.confirmedFacts.find((fact) => fact.key === "nights")?.value
-    ).toBe(4);
+    ).toBeUndefined();
     expect(
       first.analysis.contradictions.filter(
         (contradiction) => contradiction.code === "conflicting_nights"
@@ -154,7 +154,7 @@ describe("multiple night observations", () => {
     expect(
       outcome.analysis.confirmedFacts.find((fact) => fact.key === "nights")
         ?.evidence
-    ).toBe("4 ليالٍ");
+    ).toBeUndefined();
     expect(
       outcome.analysis.contradictions.find(
         (contradiction) => contradiction.code === "conflicting_nights"

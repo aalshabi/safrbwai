@@ -11,6 +11,7 @@ export type TravelGuide = Readonly<{
   title: Localized;
   description: Localized;
   reviewedAt: string;
+  modifiedAt?: string;
   status: "reviewed" | "draft";
   sections: readonly Readonly<{ heading: Localized; body: Localized; checks: readonly Localized[] }>[];
   sources: readonly Readonly<{ label: Localized; href: string }>[];
@@ -493,6 +494,7 @@ export const TRAVEL_GUIDES: readonly TravelGuide[] = [
     title: { ar: "راجع السعر النهائي وما يشمله العرض", en: "Review the total price and inclusions" },
     description: { ar: "قائمة قصيرة تكشف البنود التي يجب تثبيتها كتابيًا قبل الدفع.", en: "A short checklist of terms to confirm in writing before paying." },
     reviewedAt: "2026-09-27",
+    modifiedAt: "2026-12-26",
     status: "reviewed",
     sections: [
       {
@@ -506,7 +508,7 @@ export const TRAVEL_GUIDES: readonly TravelGuide[] = [
       },
       {
         heading: { ar: "لا تعتمد على السعر الإعلاني وحده", en: "Do not rely on the advertised price alone" },
-        body: { ar: "تشدد المصادر الرسمية على إظهار الرسوم والضرائب والإضافات بوضوح. قارن فقط بعد توحيد عدد المسافرين والتواريخ والخدمات.", en: "Official guidance emphasizes clear disclosure of fees, taxes, and additions. Compare offers only after aligning travelers, dates, and services." },
+        body: { ar: "تشدد المصادر الرسمية على إظهار الرسوم والضرائب والإضافات بوضوح. نصيحة تحريرية من سافر بوعي: قارن فقط بعد توحيد عدد المسافرين والتواريخ والخدمات.", en: "Official guidance emphasizes clear disclosure of fees, taxes, and additions. SafrBwai editorial advice: compare offers only after aligning travelers, dates, and services." },
         checks: [],
       },
     ],
@@ -551,6 +553,7 @@ export const TRAVEL_GUIDES: readonly TravelGuide[] = [
     title: { ar: "راجع الترانزيت والأمتعة قبل الحجز", en: "Review transit and baggage before booking" },
     description: { ar: "تحقق من متطلبات العبور وتفاصيل الأمتعة التي قد تغيّر القرار.", en: "Check transit requirements and baggage details that can change the decision." },
     reviewedAt: "2026-09-27",
+    modifiedAt: "2026-12-26",
     status: "reviewed",
     sections: [
       {
@@ -559,7 +562,7 @@ export const TRAVEL_GUIDES: readonly TravelGuide[] = [
         checks: [
           { ar: "اكتب كل دولة ومطار عبور ومدة التوقف.", en: "List every transit country, airport, and connection time." },
           { ar: "تحقق من تغيير المطار أو مبنى الركاب والحاجة لدخول الدولة.", en: "Check airport or terminal changes and whether entry is required." },
-          { ar: "أكد أن جميع المقاطع على حجز واحد أو افهم مخاطر الحجوزات المنفصلة.", en: "Confirm whether all segments share one booking, or understand separate-ticket risk." },
+          { ar: "نصيحة تحريرية من سافر بوعي: أكد أن جميع المقاطع على حجز واحد أو افهم مخاطر الحجوزات المنفصلة.", en: "SafrBwai editorial advice: confirm whether all segments share one booking, or understand separate-ticket risk." },
         ],
       },
       {

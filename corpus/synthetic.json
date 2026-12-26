@@ -1,0 +1,39 @@
+[
+  {
+    "synthetic": true,
+    "text": "Maldives package for two people, 4 nights water villa, round-trip economy flights, airport transfers included.",
+    "expected": { "travellers": { "adults": 2 }, "accommodation": "water villa", "flight": { "included": true }, "transfers": { "included": true }, "nights": 4 }
+  },
+  {
+    "synthetic": true,
+    "text": "Maldives package, 4 nights water villa, half board, total USD 3,400 for two, seaplane transfer not included.",
+    "expected": { "travellers": { "adults": 2 }, "accommodation": "water villa", "transfers": { "included": false }, "nights": 4, "board": "HB", "totalPrice": { "amount": 3400, "currency": "USD" } }
+  },
+  {
+    "synthetic": true,
+    "text": "باقة إسطنبول 7 ليالٍ بسعر 6,200 ريال للشخصين. البرنامج 6 ليالٍ في فندق تقسيم. السعر 5,900 ريال شامل الضريبة.",
+    "expected": { "travellers": { "adults": 2 }, "accommodation": "فندق تقسيم", "nights": null }
+  },
+  {
+    "synthetic": true,
+    "text": "عرض دبي 5 ليالٍ لشخصين في فندق 5 نجوم شامل الإفطار وتذاكر الطيران. السعر الإجمالي 8,500 ريال. الإلغاء مجاني.",
+    "expected": { "travellers": { "adults": 2 }, "nights": 5, "accommodation": "فندق 5 نجوم", "flight": { "included": true }, "totalPrice": { "amount": 8500, "currency": "SAR" } }
+  },
+  {
+    "synthetic": true,
+    "text": "Booking for 2 adults in a resort with airport transfers included.",
+    "expected": { "travellers": { "adults": 2 }, "accommodation": "resort", "transfers": { "included": true } }
+  },
+  { "synthetic": true, "text": "Package for 2", "expected": { "travellers": { "adults": 2 } } },
+  { "synthetic": true, "text": "Package for 2 adults", "expected": { "travellers": { "adults": 2 } } },
+  { "synthetic": true, "text": "عرض لشخصين", "expected": { "travellers": { "adults": 2 } } },
+  { "synthetic": true, "text": "عرض لـ 3 أشخاص", "expected": { "travellers": { "adults": 3 } } },
+  { "synthetic": true, "text": "رحلة عائلة من 4", "expected": { "travellers": null } },
+  { "synthetic": true, "text": "flights included", "expected": { "flight": { "included": true } } },
+  { "synthetic": true, "text": "شامل تذاكر طيران", "expected": { "flight": { "included": true } } },
+  { "synthetic": true, "text": "Airport pickup", "expected": { "transfers": { "included": true } } },
+  { "synthetic": true, "text": "استقبال من المطار", "expected": { "transfers": { "included": true } } },
+  { "synthetic": true, "text": "الإقامة في فندق تقسيم", "expected": { "accommodation": "فندق تقسيم" } },
+  { "synthetic": true, "text": "Stay at a resort", "expected": { "accommodation": "resort" } },
+  { "synthetic": true, "text": "الإقامة في منتجع", "expected": { "accommodation": "منتجع" } }
+]

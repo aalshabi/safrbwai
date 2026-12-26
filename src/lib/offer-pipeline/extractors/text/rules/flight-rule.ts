@@ -77,6 +77,7 @@ const INCLUDE = new RegExp(
     // "تذاكر طيران ذهاب وعودة" — stating the trip shape asserts the ticket is in the offer.
     `|(?:${FLIGHT_WORD})[^.،\\n]{0,15}?(?:ذهاب\\s*و\\s*(?:عودة|إياب)|ذهاب\\s*فقط)` +
     `|(?:round[\\s-]?trip|one[\\s-]?way|return)\\s*(?:flights?|air\\s*)?tickets?` +
+    `|(?:round[\\s-]?trip|one[\\s-]?way|return)\\s+(?:economy\\s+|business\\s+)?flights?` +
     `|${EN_FLIGHT}[^.\\n]{0,20}?included` +
     `|includes?\\s*(?:return\\s*|round[\\s-]?trip\\s*)?${EN_FLIGHT}` +
     // "includes domestic and international flights"
