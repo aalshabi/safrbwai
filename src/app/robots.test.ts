@@ -28,7 +28,6 @@ describe("public indexing", () => {
     expect(urls.every(({ protocol }) => protocol === "https:")).toBe(true);
     expect(paths).toContain("/analyze-offer");
     expect(paths).toContain("/analyze-hotel");
-    expect(paths).toContain("/authors/abdullah-alshabi");
     expect(paths).toContain("/insights");
     expect(paths).toContain("/insights/verify-hotel-booking-site");
     expect(paths).toContain("/privacy");
@@ -47,6 +46,10 @@ describe("public indexing", () => {
       expect(entries.get(`/insights/${insight.slug}`)?.lastModified).toBe(insight.reviewedAt);
     }
     const home = entries.get("/");
+    for (const path of ["/analyze-offer", "/analyze-hotel", "/about", "/corrections", "/method/accuracy", "/authors/abdullah-alshabi", "/guides", "/insights", "/privacy", "/terms"]) {
+      expect(entries.get(path)).toBeDefined();
+      expect(entries.get(path)).not.toHaveProperty("lastModified");
+    }
     expect(home?.lastModified).toBeInstanceOf(Date);
     expect(home).toMatchObject({ changeFrequency: "weekly", priority: 1 });
   });

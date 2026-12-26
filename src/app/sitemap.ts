@@ -6,30 +6,33 @@ import { getPublishedInsights } from "@/lib/travel-insights";
 
 /**
  * Guides and insights report their own review date as `lastModified`, so a
- * crawler can tell which pages actually changed. Other pages have no content
- * date and keep the build time.
+ * crawler can tell which pages actually changed. Leave undated non-homepage
+ * routes undated and preserve the existing homepage entry.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!isIndexable()) return [];
   const now = new Date();
-  const routes: { path: string; lastModified: Date | string }[] = [
+  const routes: { path: string; lastModified?: Date | string }[] = [
     { path: "", lastModified: now },
-    { path: "/analyze-offer", lastModified: now },
-    { path: "/analyze-hotel", lastModified: now },
-    { path: "/guides", lastModified: now },
-    { path: "/authors/abdullah-alshabi", lastModified: now },
+    { path: "/analyze-offer" },
+    { path: "/analyze-hotel" },
+    { path: "/about" },
+    { path: "/corrections" },
+    { path: "/method/accuracy" },
+    { path: "/authors/abdullah-alshabi" },
+    { path: "/guides" },
     ...getReviewedGuides().map((guide) => ({ path: `/guides/${guide.slug}`, lastModified: guide.reviewedAt })),
-    { path: "/insights", lastModified: now },
+    { path: "/insights" },
     ...getPublishedInsights().map((insight) => ({
       path: `/insights/${insight.slug}`,
       lastModified: insight.reviewedAt || insight.publishedAt,
     })),
-    { path: "/privacy", lastModified: now },
-    { path: "/terms", lastModified: now },
+    { path: "/privacy" },
+    { path: "/terms" },
   ];
   return routes.map(({ path, lastModified }) => ({
     url: `${SITE_URL}${path}`,
-    lastModified,
+    ...(lastModified ? { lastModified } : {}),
     changeFrequency: "weekly" as const,
     priority: path === "" ? 1 : 0.8,
   }));
