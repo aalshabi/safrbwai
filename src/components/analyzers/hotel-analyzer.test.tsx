@@ -154,7 +154,17 @@ describe("HotelAnalyzer enabled flow with mocked transport", () => {
     renderAnalyzer(true);
     await submitSearch();
     await screen.findByRole("button", { name: ar.identity.selectAction });
+    expect(screen.getByText("نتيجة واحدة مطابقة محتملة")).toBeTruthy();
     expect(screen.queryByText(ar.identity.selectedTitle)).toBeNull();
+  });
+
+  it("shows the server retry interval for a blocked search", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(
+      new Response("{}", { status: 429, headers: { "retry-after": "42" } })
+    ));
+    renderAnalyzer(true);
+    await submitSearch();
+    expect(await screen.findByText(/أعد المحاولة بعد 42 ثانية/)).toBeTruthy();
   });
 
   it("renders only approved fields and a distinct source-provided alternate name", async () => {

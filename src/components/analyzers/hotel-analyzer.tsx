@@ -44,7 +44,7 @@ type SearchState =
   | { kind: "loading" }
   | { kind: "results"; hotels: readonly SafeHotel[] }
   | { kind: "empty" }
-  | { kind: "error"; error: "invalid" | "rateLimited" | "unavailable" };
+  | { kind: "error"; error: "invalid" | "rateLimited" | "unavailable"; retryAfterSeconds?: number };
 
 const HOTEL_TYPES = new Set([
   "bed_and_breakfast",
@@ -256,7 +256,15 @@ export function HotelAnalyzer({ enabled = false }: { enabled?: boolean }) {
       });
       if (!response.ok) {
         await response.body?.cancel().catch(() => undefined);
-        setState({ kind: "error", error: statusFromResponse(response.status) });
+        const error = statusFromResponse(response.status);
+        const retryAfter = Number(response.headers.get("retry-after"));
+        setState({
+          kind: "error",
+          error,
+          ...(error === "rateLimited" && Number.isFinite(retryAfter) && retryAfter > 0
+            ? { retryAfterSeconds: Math.ceil(retryAfter) }
+            : {}),
+        });
         return;
       }
       const hotels = parseSearchResponse(await response.json());
@@ -356,14 +364,22 @@ export function HotelAnalyzer({ enabled = false }: { enabled?: boolean }) {
         </Card>
 
         <div ref={resultRef} tabIndex={-1} className="mx-auto mt-8 max-w-4xl scroll-mt-24 outline-none" aria-live="polite" aria-busy={state.kind === "loading"}>
-          {state.kind === "error" && <Card><CardContent className="p-6 text-sm text-destructive">{identity.errors[state.error]}</CardContent></Card>}
+          {state.kind === "error" && <Card><CardContent className="p-6 text-sm text-destructive">{identity.errors[state.error]}{state.error === "rateLimited" && state.retryAfterSeconds ? ` ${locale === "ar" ? `أعد المحاولة بعد ${state.retryAfterSeconds} ثانية.` : `Retry after ${state.retryAfterSeconds} seconds.`}` : null}</CardContent></Card>}
           {state.kind === "empty" && (
             <Card><CardContent className="p-6"><h2 className="font-display text-xl font-bold">{identity.emptyTitle}</h2><p className="mt-2 text-sm text-muted-foreground">{identity.emptyBody}</p></CardContent></Card>
           )}
           {state.kind === "results" && !selected && (
             <section aria-labelledby="hotel-results-title">
               <h2 id="hotel-results-title" className="font-display text-2xl font-bold">{identity.resultsTitle}</h2>
-              <p className="mt-1 text-sm text-muted-foreground">{state.hotels.length} {identity.resultCount}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{locale === "ar"
+                ? state.hotels.length === 1
+                  ? "نتيجة واحدة مطابقة محتملة"
+                  : state.hotels.length === 2
+                    ? "نتيجتان مطابقتان محتملتان"
+                    : state.hotels.length <= 10
+                      ? `${state.hotels.length} نتائج مطابقة محتملة`
+                      : `${state.hotels.length} نتيجة مطابقة محتملة`
+                : `${state.hotels.length} ${identity.resultCount}`}</p>
               {state.hotels.length > 1 && <p className="mt-3 rounded-lg bg-muted p-3 text-sm">{identity.ambiguousBody}</p>}
               <div className="mt-4 grid gap-4">
                 {state.hotels.map((hotel) => (
