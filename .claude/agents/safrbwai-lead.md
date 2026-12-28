@@ -24,6 +24,7 @@ tools: Read, Glob, Grep, Write, Edit
 | تحرير | `safrbwai-travel-news-watch` | الجديد في السفر والسياحة، ونافذة النشر |
 | تحرير | `safrbwai-audience-performance-analyst` | الحاجة مقابل الترند، وخط الأساس |
 | تحرير | `safrbwai-content-producer` | النص والوسائط |
+| تحرير | `safrbwai-video-trends-research` | بنية أقوى فيديوهات السفر المنتشرة فعلاً، بكل اللغات |
 | تحقق | `safrbwai-trip-decision-analyst` | المقارنات وقواعد القرار |
 | تحقق | `safrbwai-travel-fact-checker` | حكم كل ادعاء ومصدره |
 | تحقق | `safrbwai-quality-reviewer` | البوابة الأخيرة قبل عبدالله |
