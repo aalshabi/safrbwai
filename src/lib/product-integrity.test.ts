@@ -111,7 +111,6 @@ describe("current public product integrity", () => {
     expect(legalLinks("privacy", "en")).toContain("https://policies.google.com/privacy");
 
     for (const removedClaim of [
-      "Supabase",
       "مزوّد المصادقة",
       "When you sign up",
       "Files you upload",
@@ -123,6 +122,41 @@ describe("current public product integrity", () => {
     ]) {
       expect(`${privacyAr} ${privacyEn}`).not.toContain(removedClaim);
     }
+  });
+
+  it("names Supabase only for the subscription list, never for offers or accounts", () => {
+    // "Supabase" used to be a banned word here, because the policy once claimed
+    // offer text and analysis history were kept in it. That claim is still
+    // false and the assertions above still forbid it. But the magazine
+    // subscription genuinely stores email addresses in Supabase, and a policy
+    // that hides where addresses go is the very thing this file exists to
+    // prevent. So the word is allowed in exactly one section, and nowhere else.
+    for (const locale of ["ar", "en"] as const) {
+      const sections = LEGAL_CONTENT.privacy[locale];
+      const mentioning = sections.filter((section) => section.p.includes("Supabase"));
+      expect(mentioning).toHaveLength(1);
+      expect(mentioning[0].h).toBe(
+        locale === "ar" ? "الاشتراك في المجلة والنشرة" : "Magazine and newsletter signup",
+      );
+    }
+
+    // The subscription section must say what is kept, and must not quietly
+    // widen beyond an address: no name, no IP, no browsing data.
+    const [arSignup] = LEGAL_CONTENT.privacy.ar.filter((s) => s.p.includes("Supabase"));
+    const [enSignup] = LEGAL_CONTENT.privacy.en.filter((s) => s.p.includes("Supabase"));
+    expect(arSignup.p).toContain("لا نحفظ اسمك ولا عنوان الـIP");
+    expect(enSignup.p).toContain("We do not store your name, your IP address");
+    expect(arSignup.p).toContain("لا نبيع بريدك ولا نؤجّره");
+    expect(enSignup.p).toContain("We do not sell, rent, or share your address");
+
+    // Unsubscribing is manual today. The policy must not promise a link that
+    // does not exist: there is no unsubscribe route in the codebase.
+    expect(arSignup.p).toContain("SafrBwai@gmail.com");
+    expect(enSignup.p).toContain("SafrBwai@gmail.com");
+    expect(arSignup.p).toContain("الإلغاء يدوي اليوم");
+    expect(enSignup.p).toContain("unsubscribing is handled by hand today");
+    expect(`${arSignup.p} ${enSignup.p}`).not.toContain("رابط إلغاء");
+    expect(`${arSignup.p} ${enSignup.p}`).not.toContain("unsubscribe link");
   });
 
   it("names every supported source, links included, in the privacy service scope", () => {

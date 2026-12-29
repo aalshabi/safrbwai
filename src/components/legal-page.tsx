@@ -69,6 +69,10 @@ export const LEGAL_CONTENT: Record<Doc, Record<"ar" | "en", Section[]>> = {
         p: "قد يظهر Request ID عند بعض أخطاء التطبيق لأغراض الدعم. لا يتضمن معرّف الطلب نص العرض أو الدليل.",
       },
       {
+        h: "الاشتراك في المجلة والنشرة",
+        p: "إذا اشتركت في مجلة سافر بوعي أو في أخبار السفر، نحفظ بريدك الإلكتروني لنرسل لك ما اشتركت فيه ولا شيء غيره، وما اخترت استقباله (المجلة أو أخبار السفر أو كليهما)، ووقت موافقتك والصفحة التي اشتركت منها لنثبت أن الاشتراك تمّ بطلبك أنت. لا نحفظ اسمك ولا عنوان الـIP ولا أي بيانات عن تصفحك للموقع مع اشتراكك. لا نبيع بريدك ولا نؤجّره ولا نشاركه مع أي جهة إعلانية أو تجارية. تُحفظ البيانات لدى Supabase، ولا يصل إليها إلا خادم الموقع. لإلغاء الاشتراك: راسلنا على SafrBwai@gmail.com من البريد المشترك، أو اطلب الإلغاء في أي رسالة تصلك منا، ويُحذف بريدك من القائمة؛ الإلغاء يدوي اليوم فقد يستغرق يومًا أو يومين، ولا نرسل لك شيئًا بعده. الاشتراك اختياري تمامًا: أدوات مراجعة العروض في الموقع تعمل كاملة بلا اشتراك، ولا تطلب منك بريدًا.",
+      },
+      {
         h: "الملاحظات والتحليلات",
         p: "جمع الملاحظات غير مفعّل. نقيس عدد الزيارات بشكل مجمّع عبر Vercel Web Analytics دون ملفات تعريف الارتباط (cookies): الصفحة المزارة، والموقع الذي جئت منه، والبلد، ونوع الجهاز والمتصفح ونظام التشغيل، ومعاملات الحملة (utm). نحذف بقية معاملات الرابط قبل الإرسال، فلا يدخل في هذا القياس نص العرض أو الرابط الذي تطلب قراءته أو النتيجة أو أي بيانات تُدخلها. ونرسل إلى Vercel Web Analytics أيضًا، دون ملفات تعريف الارتباط، أربعة أحداث محددة فقط: بدء التحليل واكتماله وفشله ونسخ المخرجات، ومع كل حدث لغة الواجهة ومصدر الحملة (utm_source) ونوع المخرَج المنسوخ فقط. لا يدخل نص العرض أو الدليل أو النتيجة أو الاسم أو معلومات الاتصال أو الدفع في حمولة القياس.",
       },
@@ -136,6 +140,10 @@ export const LEGAL_CONTENT: Record<Doc, Record<"ar" | "en", Section[]>> = {
       {
         h: "Request ID",
         p: "A Request ID may appear for some application errors to support troubleshooting. The identifier does not contain the offer text or evidence.",
+      },
+      {
+        h: "Magazine and newsletter signup",
+        p: "If you subscribe to the SafrBwai magazine or to travel news, we store your email address to send you what you subscribed to and nothing else, what you chose to receive (the magazine, travel news, or both), and when you consented and which page you subscribed from, so we can show the subscription was your own request. We do not store your name, your IP address, or any browsing data alongside it. We do not sell, rent, or share your address with any advertiser or commercial party. The data is held with Supabase and is reachable only by the site's server. To unsubscribe: write to SafrBwai@gmail.com from the subscribed address, or ask to unsubscribe in reply to any message we send, and your address is removed from the list; unsubscribing is handled by hand today, so it may take a day or two, and nothing is sent to you after that. Subscribing is entirely optional: the site's offer-review tools work fully without it and never ask for an email.",
       },
       {
         h: "Feedback and analytics",
