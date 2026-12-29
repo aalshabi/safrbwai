@@ -1,6 +1,6 @@
 # Offer analyser accuracy
 
-Measured: 2026-12-26T00:50:02.699Z
+Measured: 2026-12-26T01:09:16.531Z
 Cases: 17 (17 synthetic, 0 real)
 
 | Field | Precision | Recall | TP | FP | FN |

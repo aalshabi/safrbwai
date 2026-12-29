@@ -129,7 +129,8 @@ export const ARABIC_REGRESSION_FIXTURES = [
       syntheticInput: "عرض إلى دبي لمدة 4 ليالٍ؛ السعر النهائي 3200 ريال، والسعر النهائي 3500 ريال.",
     },
     {
-      mustConfirm: ["totalPrice", "currency", "nights", "destination"],
+      mustConfirm: ["currency", "nights", "destination"],
+      mustNotConfirm: ["totalPrice"],
       mustDetectContradictions: ["multiple_prices"],
       expectedValues: { totalPrice: { amount: 3200, currency: "SAR" } },
     }
