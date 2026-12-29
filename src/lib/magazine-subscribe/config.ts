@@ -17,6 +17,13 @@ export type SubscribeConfig = {
   /** Service-role key. Server-only — never NEXT_PUBLIC_. */
   serviceKey: string;
   table: string;
+  /**
+   * Signs unsubscribe links. Required, deliberately: without it there is no way
+   * to leave the list, and a list you cannot leave should not be collecting
+   * addresses in the first place. Rotating it invalidates every link already
+   * mailed, so rotate it only if it leaks.
+   */
+  unsubscribeSecret: string;
 };
 
 export const DEFAULT_TABLE = "magazine_subscribers";
@@ -27,8 +34,16 @@ export function getSubscribeConfig(
   if (env.MAGAZINE_SUBSCRIBE_ENABLED !== "true") return null;
   const url = env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/+$/, "");
   const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  const unsubscribeSecret = env.MAGAZINE_UNSUBSCRIBE_SECRET?.trim();
   if (!url?.startsWith("https://") || !serviceKey) return null;
-  return { url, serviceKey, table: env.MAGAZINE_SUBSCRIBE_TABLE?.trim() || DEFAULT_TABLE };
+  // A short secret is worse than none: it reads as protection without being it.
+  if (!unsubscribeSecret || unsubscribeSecret.length < 32) return null;
+  return {
+    url,
+    serviceKey,
+    table: env.MAGAZINE_SUBSCRIBE_TABLE?.trim() || DEFAULT_TABLE,
+    unsubscribeSecret,
+  };
 }
 
 export function isMagazineSubscribeEnabled(

@@ -6,6 +6,14 @@ export type Interests = { magazine: boolean; news: boolean };
 export interface SubscriberStore {
   /** Adds or updates the subscriber; throws when the store does not confirm it. */
   subscribe(email: string, interests: Interests, consentedAt: Date, source: string): Promise<void>;
+  /**
+   * Removes the subscriber. Deletes the row rather than flagging it: the
+   * privacy policy says the address is removed from the list, and a row kept
+   * under an `unsubscribed` flag is still the address, still stored.
+   * Succeeds when the address was not on the list — leaving twice is not an
+   * error, and telling the caller which addresses exist would leak the list.
+   */
+  unsubscribe(email: string): Promise<void>;
 }
 
 /**
@@ -69,6 +77,24 @@ export class SupabaseSubscriberStore implements SubscriberStore {
     if (!response.ok) {
       // The address must not reach the logs, so only the status travels.
       throw new Error(`Supabase upsert failed with status ${response.status}`);
+    }
+  }
+
+  async unsubscribe(email: string): Promise<void> {
+    const response = await this.fetchImpl(
+      `${this.config.url}/rest/v1/${this.config.table}?email=eq.${encodeURIComponent(email)}`,
+      {
+        method: "DELETE",
+        headers: {
+          apikey: this.config.serviceKey,
+          authorization: `Bearer ${this.config.serviceKey}`,
+          prefer: "return=minimal",
+        },
+        signal: AbortSignal.timeout(this.timeoutMs),
+      },
+    );
+    if (!response.ok) {
+      throw new Error(`Supabase delete failed with status ${response.status}`);
     }
   }
 }

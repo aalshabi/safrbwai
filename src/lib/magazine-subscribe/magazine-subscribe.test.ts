@@ -1,4 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
+
+const SECRET = "x".repeat(40);
+import { createUnsubscribeToken, verifyUnsubscribeToken } from "./token";
+import { handleUnsubscribe, UNSUBSCRIBE_MAX_BODY_BYTES } from "./unsubscribe-handler";
 import { createInMemoryRateLimiter } from "@/lib/offer-pipeline/api/rate-limit";
 import { normalizeEmail } from "./email";
 import { getSubscribeConfig, isMagazineSubscribeEnabled } from "./config";
@@ -17,6 +21,13 @@ function post(body: unknown, headers: Record<string, string> = {}) {
 }
 
 class FakeStore implements SubscriberStore {
+  removed: string[] = [];
+  failUnsubscribe = false;
+  async unsubscribe(email: string): Promise<void> {
+    if (this.failUnsubscribe) throw new Error("boom");
+    this.removed.push(email);
+  }
+
   calls: { email: string; interests: Interests; source: string }[] = [];
   constructor(private readonly fail = false) {}
   async subscribe(email: string, interests: Interests, _at: Date, source: string) {
@@ -53,6 +64,7 @@ describe("config", () => {
     MAGAZINE_SUBSCRIBE_ENABLED: "true",
     NEXT_PUBLIC_SUPABASE_URL: "https://proj.supabase.co",
     SUPABASE_SERVICE_ROLE_KEY: "service-key",
+    MAGAZINE_UNSUBSCRIBE_SECRET: SECRET,
   };
 
   it("is off unless explicitly enabled AND configured", () => {
@@ -60,6 +72,9 @@ describe("config", () => {
     expect(isMagazineSubscribeEnabled({ ...full, MAGAZINE_SUBSCRIBE_ENABLED: "yes" })).toBe(false);
     expect(isMagazineSubscribeEnabled({ ...full, SUPABASE_SERVICE_ROLE_KEY: "" })).toBe(false);
     expect(isMagazineSubscribeEnabled({ ...full, NEXT_PUBLIC_SUPABASE_URL: "http://proj.supabase.co" })).toBe(false);
+    // Collecting addresses with no way to leave is the failure this guards.
+    expect(isMagazineSubscribeEnabled({ ...full, MAGAZINE_UNSUBSCRIBE_SECRET: "" })).toBe(false);
+    expect(isMagazineSubscribeEnabled({ ...full, MAGAZINE_UNSUBSCRIBE_SECRET: "short" })).toBe(false);
     expect(isMagazineSubscribeEnabled(full)).toBe(true);
   });
 
@@ -68,7 +83,7 @@ describe("config", () => {
     expect(config).toEqual({
       url: "https://proj.supabase.co",
       serviceKey: "service-key",
-      table: "magazine_subscribers",
+      table: "magazine_subscribers", unsubscribeSecret: SECRET,
     });
   });
 });
@@ -164,7 +179,7 @@ describe("subscribe handler", () => {
 });
 
 describe("SupabaseSubscriberStore", () => {
-  const config = { url: "https://proj.supabase.co", serviceKey: "k", table: "magazine_subscribers" };
+  const config = { url: "https://proj.supabase.co", serviceKey: "k", table: "magazine_subscribers", unsubscribeSecret: SECRET };
 
   it("upserts with the service key and never exposes it in the body", async () => {
     const fetchImpl = vi.fn(async () => new Response(null, { status: 201 }));
@@ -190,5 +205,138 @@ describe("SupabaseSubscriberStore", () => {
     await expect(
       store.subscribe("a@example.com", { magazine: true, news: true }, new Date(), "home"),
     ).rejects.toThrow("status 401");
+  });
+});
+
+describe("unsubscribe token", () => {
+  const secret = "s".repeat(40);
+
+  it("round-trips the address it was issued for", () => {
+    const token = createUnsubscribeToken("Reader@Example.com", secret);
+    expect(verifyUnsubscribeToken(token, secret)).toBe("Reader@Example.com");
+  });
+
+  it("does not expire", () => {
+    // No timestamp in the token at all: people unsubscribe from old mail.
+    const token = createUnsubscribeToken("old@example.com", secret);
+    expect(token).not.toMatch(/\d{10}/);
+    expect(verifyUnsubscribeToken(token, secret)).toBe("old@example.com");
+  });
+
+  it("rejects a token signed with another secret", () => {
+    const token = createUnsubscribeToken("a@example.com", secret);
+    expect(verifyUnsubscribeToken(token, "t".repeat(40))).toBeNull();
+  });
+
+  it("rejects a swapped address, so one link cannot remove another reader", () => {
+    const mine = createUnsubscribeToken("mine@example.com", secret);
+    const signature = mine.split(".")[1];
+    const forged = `${Buffer.from("victim@example.com").toString("base64url")}.${signature}`;
+    expect(verifyUnsubscribeToken(forged, secret)).toBeNull();
+  });
+
+  it("rejects malformed tokens without throwing", () => {
+    for (const bad of ["", ".", "a", "a.b.c", "!!!.???", `${"a".repeat(2000)}.b`]) {
+      expect(verifyUnsubscribeToken(bad, secret), bad).toBeNull();
+    }
+  });
+});
+
+describe("unsubscribe handler", () => {
+  const config = {
+    url: "https://proj.supabase.co",
+    serviceKey: "service-key",
+    table: "magazine_subscribers",
+    unsubscribeSecret: "u".repeat(40),
+  };
+  const post = (body: string, url = "https://x/api/magazine-subscribe/unsubscribe") =>
+    new Request(url, { method: "POST", body });
+
+  it("removes the address a valid token names", async () => {
+    const store = new FakeStore();
+    const token = createUnsubscribeToken("leave@example.com", config.unsubscribeSecret);
+    const result = await handleUnsubscribe(post(JSON.stringify({ token })), { config, store });
+    expect(result.ok).toBe(true);
+    expect(store.removed).toEqual(["leave@example.com"]);
+  });
+
+  it("accepts the token from the query string, for RFC 8058 one-click", async () => {
+    const store = new FakeStore();
+    const token = createUnsubscribeToken("oneclick@example.com", config.unsubscribeSecret);
+    const result = await handleUnsubscribe(
+      post("List-Unsubscribe=One-Click", `https://x/api/magazine-subscribe/unsubscribe?t=${token}`),
+      { config, store },
+    );
+    expect(result.ok).toBe(true);
+    expect(store.removed).toEqual(["oneclick@example.com"]);
+  });
+
+  it("accepts a urlencoded form field", async () => {
+    const store = new FakeStore();
+    const token = createUnsubscribeToken("form@example.com", config.unsubscribeSecret);
+    const result = await handleUnsubscribe(post(`token=${encodeURIComponent(token)}`), {
+      config,
+      store,
+    });
+    expect(result.ok).toBe(true);
+    expect(store.removed).toEqual(["form@example.com"]);
+  });
+
+  it("refuses a forged token and removes nothing", async () => {
+    const store = new FakeStore();
+    const token = createUnsubscribeToken("x@example.com", "other-secret-".repeat(4));
+    const result = await handleUnsubscribe(post(JSON.stringify({ token })), { config, store });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.code).toBe("INVALID_TOKEN");
+    expect(store.removed).toEqual([]);
+  });
+
+  it("returns 503 when subscriptions are disabled", async () => {
+    const result = await handleUnsubscribe(post("{}"), { config: null });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.status).toBe(503);
+  });
+
+  it("rejects an oversized body", async () => {
+    const result = await handleUnsubscribe(post("x".repeat(UNSUBSCRIBE_MAX_BODY_BYTES + 1)), {
+      config,
+      store: new FakeStore(),
+    });
+    expect(result.ok).toBe(false);
+    if (!result.ok) expect(result.status).toBe(413);
+  });
+
+  it("never writes the address to the logs when the store fails", async () => {
+    const store = new FakeStore();
+    store.failUnsubscribe = true;
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const token = createUnsubscribeToken("secret@example.com", config.unsubscribeSecret);
+    const result = await handleUnsubscribe(post(JSON.stringify({ token })), { config, store });
+    expect(result.ok).toBe(false);
+    for (const call of spy.mock.calls) {
+      expect(JSON.stringify(call)).not.toContain("secret@example.com");
+    }
+    spy.mockRestore();
+  });
+});
+
+describe("store.unsubscribe", () => {
+  it("deletes the row rather than flagging it", async () => {
+    const fetchImpl = vi.fn(async () => new Response(null, { status: 204 }));
+    const store = new SupabaseSubscriberStore(
+      {
+        url: "https://proj.supabase.co",
+        serviceKey: "key",
+        table: "magazine_subscribers",
+        unsubscribeSecret: "z".repeat(40),
+      },
+      fetchImpl as unknown as typeof fetch,
+    );
+    await store.unsubscribe("gone@example.com");
+    const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    expect(url).toBe(
+      "https://proj.supabase.co/rest/v1/magazine_subscribers?email=eq.gone%40example.com",
+    );
+    expect(init.method).toBe("DELETE");
   });
 });

@@ -153,10 +153,18 @@ describe("current public product integrity", () => {
     // does not exist: there is no unsubscribe route in the codebase.
     expect(arSignup.p).toContain("SafrBwai@gmail.com");
     expect(enSignup.p).toContain("SafrBwai@gmail.com");
-    expect(arSignup.p).toContain("الإلغاء يدوي اليوم");
-    expect(enSignup.p).toContain("unsubscribing is handled by hand today");
-    expect(`${arSignup.p} ${enSignup.p}`).not.toContain("رابط إلغاء");
-    expect(`${arSignup.p} ${enSignup.p}`).not.toContain("unsubscribe link");
+    // The unsubscribe link is built now (src/lib/magazine-subscribe/token.ts +
+    // /unsubscribe), so the policy promises the link. These assertions were the
+    // opposite until 2026-12-29 — they guarded against promising a link that did
+    // not exist. They now guard the reverse: once a reader is told a link is in
+    // every message, the policy must not fall back to describing it as manual.
+    expect(arSignup.p).toContain("رابط إلغاء");
+    expect(enSignup.p).toContain("unsubscribe link");
+    expect(arSignup.p).not.toContain("الإلغاء يدوي اليوم");
+    expect(enSignup.p).not.toContain("unsubscribing is handled by hand today");
+    // The manual route stays named as the fallback when the link fails.
+    expect(arSignup.p).toContain("يدويًا");
+    expect(enSignup.p).toContain("by hand");
   });
 
   it("names every supported source, links included, in the privacy service scope", () => {
