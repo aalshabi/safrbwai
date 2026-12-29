@@ -52,9 +52,9 @@ export function EditorialHome({ children }: { children: ReactNode }) {
 
           <section className={s.news}>
             <h2><Link href="/insights">{ar ? "مرصد السفر" : "Travel monitor"}</Link></h2>
-            <Story photo="plane" href="/insights/flight-cancelled-saudi-airports-rights"
-              category={ar ? "حقوق المسافر" : "Passenger rights"}
-              title={ar ? "ألغت الشركة رحلتك من مطار سعودي؟ ما خياراتك قبل قبول البديل؟" : "Flight from a Saudi airport cancelled? Check your options before rebooking"} />
+            <Story photo="plane" href="/insights/uk-eta-saudi-travelers-2026"
+              category={ar ? "متطلبات الدخول" : "Entry requirements"}
+              title={ar ? "مسافر إلى بريطانيا؟ تصريح ETA لكل مسافر حتى الرضّع" : "Flying to the UK? Every traveller needs an ETA, babies included"} />
             <Story photo="hotel" href="/insights/verify-hotel-booking-site"
               category={ar ? "حجوزات الفنادق" : "Hotel bookings"}
               title={ar ? "كيف تتحقّق من موقع حجز الفندق قبل الدفع؟" : "How can you verify a hotel booking site before paying?"} />

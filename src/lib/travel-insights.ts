@@ -11,6 +11,11 @@ export type TravelInsight = Readonly<{
   description: Localized;
   publishedAt: string;
   reviewedAt: string;
+  /**
+   * For news that goes stale: after this date the article leaves the homepage
+   * until it is reviewed again. The article page itself stays published.
+   */
+  reviewBy?: string;
   status: "published" | "draft";
   priority: number;
   sections: readonly Readonly<{
@@ -48,8 +53,11 @@ const GACA_PASSENGER_RIGHTS =
   "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Consumer-Protection/Passenger-Rights-Protection-Regulations-EN.pdf";
 const SPA_RIYADH_AIRPORT_SUSPENDED = "https://www.spa.gov.sa/en/N2697867";
 const SPA_RIYADH_AIRPORT_EXTENDED = "https://www.spa.gov.sa/en/N2699133";
-const TIMEOUT_RIYADH_AIRPORT_STATUS = "https://www.timeoutriyadh.com/news/riyadh-airport-latest-update";
-const WEGO_RIYADH_AIRPORT_STATUS = "https://blog.wego.com/is-riyadh-airport-open-live-status-2026/";
+const AAWSAT_RIYADH_AIRPORT_RESUMES =
+  "https://english.aawsat.com/gulf/5333303-riyadh-airport-partially-resumes-operations";
+const ARGAAM_DAMMAM_AIRPORT_RESUMES = "https://www.argaam.com/ar/article/articledetail/id/1946190";
+const IBT_GULF_AIRPORT_STATUS =
+  "https://www.ibtimes.com.au/gulf-airport-flight-disruptions-middle-east-travel-1880616";
 const EU_EES_FULLY_OPERATIONAL =
   "https://home-affairs.ec.europa.eu/news/entryexit-system-ees-fully-operational-2026-04-10_en";
 const EU_EES_ETIAS_DIFFERENCES =
@@ -354,21 +362,31 @@ export const TRAVEL_INSIGHTS: readonly TravelInsight[] = [
       en: "Flight from Riyadh or Dammam cancelled? Your rights and next steps",
     },
     description: {
-      ar: "اضطراب الرحلات في مطارات المملكة مستمر. ماذا تقول لائحة حقوق المسافرين عن الاسترداد والرحلة البديلة والتعويض، وما الذي تفعله قبل التوجه إلى المطار.",
-      en: "Flight disruption at Saudi airports continues. What the passenger rights regulation says about refunds, alternative flights and compensation, and what to do before heading to the airport.",
+      ar: "عاد مطارا الرياض والدمام للعمل، لكن شركات طيران أجنبية ما زالت تعلّق رحلاتها إلى الرياض. ماذا تقول لائحة حقوق المسافرين عن الاسترداد والرحلة البديلة والتعويض، وما الذي تفعله قبل التوجه إلى المطار.",
+      en: "Riyadh and Dammam airports are operating again, but some foreign airlines still suspend Riyadh flights. What the passenger rights regulation says about refunds, alternative flights and compensation, and what to do before heading to the airport.",
     },
     publishedAt: "2026-10-21",
-    reviewedAt: "2026-10-21",
+    reviewedAt: "2026-12-22",
+    reviewBy: "2027-01-15",
     status: "published",
     priority: 5,
     sections: [
       {
-        heading: { ar: "ماذا حدث؟", en: "What happened?" },
+        heading: { ar: "ما الوضع الآن؟", en: "Where things stand now" },
         body: {
-          ar: "أعلنت الهيئة العامة للطيران المدني في 10 أكتوبر 2026 تعليق العمليات في مطار الملك خالد الدولي بالرياض بعد هجوم استهدفه، ثم أعلنت في 12 أكتوبر تمديد التعليق لاستكمال التحقق من سلامة المطار وجاهزيته. بعد ذلك تباينت التقارير: دليل سفر محدَّث في 20 أكتوبر ذكر أن المطار أُعيد فتحه في 18 أكتوبر مع اشتراط إذن مسبق من الهيئة لكل رحلة، بينما ذكرت Time Out Riyadh في 21 أكتوبر أن الهيئة لم تعلن موعد إعادة الفتح بعد. ومددت شركات طيران عدة إلغاء رحلاتها إلى الرياض والدمام، بعضها حتى نهاية أكتوبر. لم نجد إعلانًا رسميًا بإعادة الفتح، لذلك نعرض هذه المعلومات كما وردت حتى 21 أكتوبر.",
-          en: "On October 10, 2026, the General Authority of Civil Aviation (GACA) announced that operations at King Khalid International Airport in Riyadh were suspended after an attack, and on October 12 it extended the suspension while it verified the airport's safety and readiness. Reports then diverged: a travel guide updated on October 20 said the airport reopened on October 18 with prior GACA permission required for every flight, while Time Out Riyadh reported on October 21 that GACA had not yet announced a reopening date. Several airlines extended cancellations to Riyadh and Dammam, some until the end of October. We found no official reopening announcement, so this is reported information as of October 21.",
+          ar: "أعلن مطار الملك خالد الدولي استئناف العمليات جزئيًا ابتداءً من 25 أكتوبر 2026: الصالة 1 للرحلات الداخلية، والصالة 2 للرحلات الدولية التي تشغّلها الناقلات الوطنية. وأعلنت الهيئة العامة للطيران المدني في 22 أكتوبر عودة الحركة الجوية في مطار الملك فهد الدولي بالدمام إلى طبيعتها. لكن تقريرًا منشورًا في 16 ديسمبر ذكر أن شركات طيران أجنبية ما زالت تعلّق رحلاتها إلى الرياض حتى مطلع يناير 2027 أو بعده، منها مجموعة لوفتهانزا وإير فرانس وKLM والخطوط البريطانية، وأن بعض الناقلات عادت بعدد رحلات أقل. مواعيد التعليق تُمدَّد أو تُلغى، فاعتمد إعلان شركتك لا هذا الملخص.",
+          en: "King Khalid International Airport announced a partial resumption of operations from October 25, 2026: Terminal 1 for domestic flights and Terminal 2 for international flights operated by national carriers. On October 22, the General Authority of Civil Aviation (GACA) announced that air traffic at King Fahd International Airport in Dammam had returned to normal. A report published on December 16, however, said several foreign airlines still suspend Riyadh flights until early January 2027 or later, among them the Lufthansa Group, Air France, KLM and British Airways, and that some carriers have returned with fewer flights. Suspension dates get extended or lifted, so rely on your airline's own notice, not this summary.",
         },
         claimType: "reported",
+        checks: [],
+      },
+      {
+        heading: { ar: "ماذا حدث في أكتوبر؟", en: "What happened in October?" },
+        body: {
+          ar: "أعلنت الهيئة العامة للطيران المدني في 10 أكتوبر 2026 تعليق العمليات في مطار الملك خالد الدولي بالرياض بعد هجوم استهدفه، ثم أعلنت في 12 أكتوبر تمديد التعليق لاستكمال التحقق من سلامة المطار وجاهزيته. وتعرّض مطار الملك فهد الدولي بالدمام لهجوم مساء 21 أكتوبر، وعادت حركته في اليوم التالي.",
+          en: "On October 10, 2026, GACA announced that operations at King Khalid International Airport in Riyadh were suspended after an attack, and on October 12 it extended the suspension while it verified the airport's safety and readiness. King Fahd International Airport in Dammam was attacked on the evening of October 21, and its traffic resumed the next day.",
+        },
+        claimType: "fact",
         checks: [],
       },
       {
@@ -381,7 +399,7 @@ export const TRAVEL_INSIGHTS: readonly TravelInsight[] = [
         checks: [],
       },
       {
-        heading: { ar: "هل ينطبق التعويض على الإلغاء الحالي؟", en: "Does compensation apply to the current cancellations?" },
+        heading: { ar: "هل ينطبق التعويض على هذه الإلغاءات؟", en: "Does compensation apply to these cancellations?" },
         body: {
           ar: "تعفي اللائحة الناقل من التعويض في حالات القوة القاهرة المثبتة بتقارير تعتمدها الهيئة، لكنها تُلزمه بإبلاغ المسافرين وتقديم خدمات المساندة، وتسمح لك بفسخ العقد واسترداد كامل قيمة التذكرة إذا امتد الحدث أكثر من 3 ساعات في الرحلات الداخلية أو 6 ساعات في الدولية. لذلك الأرجح في الإلغاءات المرتبطة بإغلاق المطار أن تحصل على استرداد كامل أو رحلة بديلة، دون تعويض إضافي. ولا يحق للناقل الاحتجاج بالقوة القاهرة إذا كان السبب عطلًا فنيًا أو ظروفًا تشغيلية أو جدولة أو تقصيرًا منه.",
           en: "The regulation exempts the carrier from compensation in force majeure cases backed by GACA-approved reports, but it still has to keep passengers informed and provide support services, and you may terminate the contract for a full refund if the event lasts more than 3 hours on domestic flights or 6 hours on international ones. So for cancellations tied to the airport closure, a full refund or an alternative flight is the likely outcome, without extra compensation. A carrier cannot claim force majeure for a technical fault, operational conditions, scheduling, or its own negligence.",
@@ -397,7 +415,7 @@ export const TRAVEL_INSIGHTS: readonly TravelInsight[] = [
         },
         claimType: "recommendation",
         checks: [
-          { ar: "تحقق من حالة الرحلة في تطبيق شركة الطيران أو موقعها قبل التوجه إلى المطار، ولا تكتفِ بالتذكرة.", en: "Check the flight status in the airline's app or website before going to the airport, not just your ticket." },
+          { ar: "تحقق من حالة الرحلة في تطبيق شركة الطيران أو موقعها قبل التوجه إلى المطار، ولا تكتفِ بالتذكرة. وإن كانت شركتك أجنبية، فاقرأ آخر إعلان تعليق نشرته.", en: "Check the flight status in the airline's app or website before going to the airport, not just your ticket. If your airline is a foreign carrier, read its latest suspension notice." },
           { ar: "اطلب كتابيًا ما تختاره: رحلة بديلة أو استرداد كامل يشمل رسوم المقعد والأمتعة، واحفظ رقم الطلب.", en: "Ask in writing for your choice, an alternative flight or a full refund including seat and baggage fees, and keep the reference number." },
           { ar: "إن حجزت عبر وكالة أو موقع وسيط، فاطلب الاسترداد من الجهة التي دفعت لها، واطلب منها تأكيد موقف الناقل.", en: "If you booked through an agency or a third-party site, request the refund from whoever you paid and ask them to confirm the carrier's position." },
           { ar: "راجع الفندق والنقل المرتبطين بالرحلة، فإلغاء الطيران لا يلغيهما تلقائيًا.", en: "Review the hotel and transfers tied to the trip; a flight cancellation does not cancel them automatically." },
@@ -427,17 +445,24 @@ export const TRAVEL_INSIGHTS: readonly TravelInsight[] = [
         sourceType: "official",
       },
       {
-        label: { ar: "هل مطار الرياض مفتوح؟", en: "Is Riyadh Airport open?" },
-        publisher: "Time Out Riyadh",
-        href: TIMEOUT_RIYADH_AIRPORT_STATUS,
-        publishedAt: "2026-10-21",
+        label: { ar: "مطار الرياض يستأنف العمليات جزئيًا", en: "Riyadh Airport partially resumes operations" },
+        publisher: "Asharq Al-Awsat",
+        href: AAWSAT_RIYADH_AIRPORT_RESUMES,
+        publishedAt: "2026-10-25",
         sourceType: "editorial",
       },
       {
-        label: { ar: "حالة مطار الرياض والرحلات", en: "Riyadh Airport status and flights" },
-        publisher: "Wego",
-        href: WEGO_RIYADH_AIRPORT_STATUS,
-        publishedAt: "2026-10-20",
+        label: { ar: "الطيران المدني: استئناف العمليات في مطار الملك فهد الدولي بالدمام", en: "GACA: operations resume at King Fahd International Airport, Dammam" },
+        publisher: "Argaam",
+        href: ARGAAM_DAMMAM_AIRPORT_RESUMES,
+        publishedAt: "2026-10-22",
+        sourceType: "editorial",
+      },
+      {
+        label: { ar: "حالة مطارات الشرق الأوسط وتعليق الرحلات", en: "Middle East airport status and airline suspensions" },
+        publisher: "International Business Times",
+        href: IBT_GULF_AIRPORT_STATUS,
+        publishedAt: "2026-12-16",
         sourceType: "editorial",
       },
     ],
@@ -633,9 +658,19 @@ export function getPublishedInsights(): readonly TravelInsight[] {
   );
 }
 
-/** The newest published insights for the homepage; same-day articles keep their priority order. */
-export function getLatestInsights(count: number): readonly TravelInsight[] {
+/** Today's date in Riyadh, as YYYY-MM-DD. */
+function riyadhToday(): string {
+  return new Date(Date.now() + 3 * 3_600_000).toISOString().slice(0, 10);
+}
+
+/**
+ * The newest published insights for the homepage; same-day articles keep
+ * their priority order. News past its review date is left out, so the
+ * homepage never leads with a stale situation.
+ */
+export function getLatestInsights(count: number, today: string = riyadhToday()): readonly TravelInsight[] {
   return [...getPublishedInsights()]
+    .filter((insight) => !insight.reviewBy || insight.reviewBy >= today)
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.priority - b.priority)
     .slice(0, count);
 }
