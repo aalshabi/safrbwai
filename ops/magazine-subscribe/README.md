@@ -14,8 +14,15 @@
 في Supabase ← SQL Editor:
 
 ```sql
+-- citext لا text: الكود يطبّع النطاق بحروف صغيرة لكنه يُبقي حالة ما قبل @
+-- كما هي (RFC تعتبرها ذات دلالة). مع text يصير Ali@x.com و ali@x.com صفّين
+-- لنفس الشخص، فيصله العدد مرتين، ورابط الإلغاء يحذف صفاً ويُبقي الآخر.
+-- مُختبَر على Postgres 16 في 2026-12-29: text أنتج صفّين وبقي صف بعد الحذف،
+-- وcitext أنتج صفاً واحداً وحُذف بالكامل أياً كانت حالة الأحرف.
+create extension if not exists citext;
+
 create table public.magazine_subscribers (
-  email          text primary key,
+  email          citext primary key,
   wants_magazine boolean not null default true,
   wants_news     boolean not null default true,
   consented_at   timestamptz not null,
