@@ -23,8 +23,9 @@
 
 تُحفظ البيانات لدى Supabase، ولا يصل إليها إلا خادم الموقع.
 
-**إلغاء الاشتراك:** في كل رسالة رابط إلغاء يعمل فوراً. أو راسلنا وسنحذف بريدك.
-عند الإلغاء يُحذف بريدك من القائمة.
+**إلغاء الاشتراك:** راسلنا على SafrBwai@gmail.com من البريد المشترك، أو اطلب الإلغاء
+في أي رسالة تصلك منا، ويُحذف بريدك من القائمة. الإلغاء يدوي اليوم، فقد يستغرق يوماً أو
+يومين؛ ولا نرسل لك شيئاً بعده.
 
 الاشتراك اختياري تماماً: أدوات مراجعة العروض في الموقع تعمل كاملة بلا اشتراك،
 ولا تطلب منك بريداً.
@@ -48,8 +49,10 @@ We do **not** store your name, your IP address, or any browsing data alongside i
 
 The data is held with Supabase and is reachable only by the site's server.
 
-**Unsubscribing:** every message carries a working unsubscribe link. You can also write
-to us and we will delete your address. On unsubscribing, your address is removed.
+**Unsubscribing:** write to SafrBwai@gmail.com from the subscribed address, or ask to
+unsubscribe in reply to any message we send, and your address is removed from the list.
+Unsubscribing is handled by hand today, so it may take a day or two; nothing is sent to
+you after that.
 
 Subscribing is entirely optional: the site's offer-review tools work fully without it
 and never ask for an email.
@@ -58,6 +61,10 @@ and never ask for an email.
 
 ## قبل الاعتماد — نقطتان
 
-1. **«رابط إلغاء يعمل فوراً» وعد لم يُبنَ بعد.** الإلغاء غير مبني (انظر README).
-   إما يُبنى قبل أول إرسال، أو يُعدَّل هذا السطر ليقول الحقيقة.
-2. **Supabase مذكورة بالاسم.** إن انتقلت القائمة لاحقاً إلى خدمة أخرى، يتغيّر هذا السطر معها.
+1. **الإلغاء يدوي، والنص يقول ذلك.** عُدِّل السطر في 2026-12-29 بقرار عبدالله، بدل الوعد
+   السابق برابط إلغاء تلقائي لم يُبنَ. متى بُني رابط الإلغاء، يُحدَّث هذا السطر في الاتجاه
+   المعاكس — ولا يُترك واعداً بأقل مما يفعله النظام.
+2. **الإلغاء اليدوي يمرّ على عبدالله شخصياً.** كل طلب إلغاء يصل إلى SafrBwai@gmail.com
+   ويُنفَّذ بحذف الصف من جدول `magazine_subscribers`. هذا مقبول عند عشرات المشتركين،
+   وغير عملي عند المئات: ابنِ رابط الإلغاء قبل أن تكبر القائمة، لا بعد أن تكبر.
+3. **Supabase مذكورة بالاسم.** إن انتقلت القائمة لاحقاً إلى خدمة أخرى، يتغيّر هذا السطر معها.

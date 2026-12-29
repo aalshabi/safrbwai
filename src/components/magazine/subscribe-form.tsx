@@ -11,7 +11,7 @@ const COPY = {
   ar: {
     title: "استلم مجلة سافر بوعي على بريدك",
     subtitle:
-      "عدد شهري يقرأه المسافر قبل أن يدفع، وأهم ما تغيّر في السفر حين يتغيّر. مجاناً، وتلغي الاشتراك متى شئت.",
+      "عدد شهري يقرأه المسافر قبل أن يدفع، وأهم ما تغيّر في السفر حين يتغيّر. مجاناً، وتلغي الاشتراك متى شئت بمراسلتنا.",
     label: "البريد الإلكتروني",
     placeholder: "name@example.com",
     magazine: "المجلة الشهرية",
@@ -25,7 +25,7 @@ const COPY = {
   en: {
     title: "Get the SafrBwai magazine by email",
     subtitle:
-      "A monthly issue to read before you pay, and what actually changed in travel when it changes. Free, and you can unsubscribe at any time.",
+      "A monthly issue to read before you pay, and what actually changed in travel when it changes. Free, and you can unsubscribe at any time by writing to us.",
     label: "Email address",
     placeholder: "name@example.com",
     magazine: "The monthly magazine",
