@@ -4,8 +4,11 @@ import Link from "next/link";
 import { useLanguage } from "@/lib/i18n/provider";
 import { Logo } from "@/components/shared/logo";
 import { getNavigableCapabilities } from "@/lib/product/capabilities";
+import { MagazineSubscribeForm } from "@/components/magazine/subscribe-form";
 
-export function Footer() {
+/** `subscribeEnabled` is decided on the server (layout.tsx) and defaults to false,
+ *  so no dead form is rendered and tests can mount the footer with no props. */
+export function Footer({ subscribeEnabled = false }: { subscribeEnabled?: boolean }) {
   const { locale, t } = useLanguage();
   const year = 2026;
   const productLinks = getNavigableCapabilities().map((capability) => ({
@@ -40,6 +43,7 @@ export function Footer() {
         <div className="col-span-2 space-y-4 md:col-span-1">
           <Logo reverse />
           <p className="max-w-xs text-sm text-muted-foreground">{t.footer.tagline}</p>
+          {subscribeEnabled ? <MagazineSubscribeForm source="footer" compact /> : null}
         </div>
         {columns.map((col) => (
           <div key={col.title} className="space-y-3">

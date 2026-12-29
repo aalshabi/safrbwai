@@ -2,6 +2,8 @@ import styles from "@/components/editorial.module.css";
 import type { Metadata } from "next";
 import { isNewsletterEnabled } from "@/lib/newsletter/config";
 import { NewsletterSignup } from "@/components/newsletter/newsletter-signup";
+import { isMagazineSubscribeEnabled } from "@/lib/magazine-subscribe/config";
+import { MagazineSubscribeForm } from "@/components/magazine/subscribe-form";
 import { pageMetadata } from "@/lib/page-metadata";
 import { INSIGHT_SEO } from "@/lib/seo-copy";
 import { notFound } from "next/navigation";
@@ -60,6 +62,11 @@ export default async function InsightPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
       <InsightArticle insight={insight} />
       {isNewsletterEnabled() && <NewsletterSignup />}
+      {isMagazineSubscribeEnabled() && (
+        <div className="mt-8">
+          <MagazineSubscribeForm source="insights" />
+        </div>
+      )}
       <RelatedLinks links={getRelatedLinks({ kind: "insight", slug: insight.slug })} />
     </article>
   );

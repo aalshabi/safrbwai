@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: `/insights/${insight.slug}`,
       lastModified: insight.reviewedAt || insight.publishedAt,
     })),
+    { path: "/magazine" },
     { path: "/privacy" },
     { path: "/terms" },
   ];

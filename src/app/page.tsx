@@ -7,6 +7,8 @@ import { Features } from "@/components/home/features";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { Pillars } from "@/components/home/pillars";
 import { CTA } from "@/components/home/cta";
+import { isMagazineSubscribeEnabled } from "@/lib/magazine-subscribe/config";
+import { MagazineSubscribeForm } from "@/components/magazine/subscribe-form";
 import { LatestInsights } from "@/components/home/latest-insights";
 import { SocialHighlights } from "@/components/home/social-highlights";
 import { getLatestInsights } from "@/lib/travel-insights";
@@ -44,6 +46,13 @@ export default async function HomePage() {
         <SocialHighlights tiktok={withFeaturedTikTok(tiktok)} x={x} />
         <Features />
       </EditorialHome>
+      {isMagazineSubscribeEnabled() && (
+        <section className="section">
+          <div className="container mx-auto max-w-2xl">
+            <MagazineSubscribeForm source="home" />
+          </div>
+        </section>
+      )}
       <HowItWorks />
       <Pillars />
       <CTA />

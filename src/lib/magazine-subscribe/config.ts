@@ -1,0 +1,38 @@
+/**
+ * Magazine subscriptions are OFF unless explicitly enabled AND a destination is
+ * configured. Server-only: the service-role key never reaches the browser.
+ *
+ * Before switching MAGAZINE_SUBSCRIBE_ENABLED on, the privacy policy must
+ * describe what is collected, why, where it is stored and how to unsubscribe.
+ * A signup form with no matching privacy section is a product defect, not a
+ * copy gap — see ops/magazine-subscribe/PRIVACY-DRAFT.md.
+ *
+ * This path has nothing to do with the Wati/WhatsApp newsletter in
+ * src/lib/newsletter: that one stores phone numbers on a third-party WhatsApp
+ * platform and stays disabled.
+ */
+export type SubscribeConfig = {
+  /** Supabase project REST base, e.g. https://xxxx.supabase.co */
+  url: string;
+  /** Service-role key. Server-only — never NEXT_PUBLIC_. */
+  serviceKey: string;
+  table: string;
+};
+
+export const DEFAULT_TABLE = "magazine_subscribers";
+
+export function getSubscribeConfig(
+  env: Record<string, string | undefined> = process.env,
+): SubscribeConfig | null {
+  if (env.MAGAZINE_SUBSCRIBE_ENABLED !== "true") return null;
+  const url = env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/+$/, "");
+  const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (!url?.startsWith("https://") || !serviceKey) return null;
+  return { url, serviceKey, table: env.MAGAZINE_SUBSCRIBE_TABLE?.trim() || DEFAULT_TABLE };
+}
+
+export function isMagazineSubscribeEnabled(
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  return getSubscribeConfig(env) !== null;
+}

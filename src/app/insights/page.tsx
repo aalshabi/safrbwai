@@ -10,6 +10,8 @@ import {
 import { getPublishedInsights } from "@/lib/travel-insights";
 import { isNewsletterEnabled } from "@/lib/newsletter/config";
 import { NewsletterSignup } from "@/components/newsletter/newsletter-signup";
+import { isMagazineSubscribeEnabled } from "@/lib/magazine-subscribe/config";
+import { MagazineSubscribeForm } from "@/components/magazine/subscribe-form";
 import { itemListJsonLd, jsonLdHtml } from "@/lib/structured-data";
 
 export const metadata: Metadata = pageMetadata({
@@ -44,6 +46,11 @@ export default function InsightsPage() {
             أُلغيت رحلتك؟ خطواتك وحقوقك وفق اللائحة السعودية
           </a>
           {isNewsletterEnabled() && <NewsletterSignup />}
+          {isMagazineSubscribeEnabled() && (
+            <div className="mt-8">
+              <MagazineSubscribeForm source="insights" />
+            </div>
+          )}
         </div>
         <div className="hidden xl:block">
           <AirportStatusSidebarLoader />

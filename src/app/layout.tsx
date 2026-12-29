@@ -5,6 +5,7 @@ import "./globals.css";
 import { Providers } from "@/components/providers";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { isMagazineSubscribeEnabled } from "@/lib/magazine-subscribe/config";
 import "./edition.css";
 import { WebAnalytics } from "@/components/web-analytics";
 import { SITE_ROBOTS } from "@/lib/seo";
@@ -86,7 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Navbar />
             <TravelDesk />
             <main className="flex-1">{children}</main>
-            <Footer />
+            <Footer subscribeEnabled={isMagazineSubscribeEnabled()} />
           </IdentitySurface>
 
           <WebAnalytics />
