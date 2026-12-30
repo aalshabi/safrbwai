@@ -3,6 +3,7 @@ import { getReviewedGuides } from "@/lib/guides";
 import { isIndexable } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
 import { getPublishedInsights } from "@/lib/travel-insights";
+import { publishedMagazineIssues, magazineArticlePath } from "@/lib/magazine";
 
 /**
  * Guides and insights report their own review date as `lastModified`, so a
@@ -27,7 +28,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: `/insights/${insight.slug}`,
       lastModified: insight.reviewedAt || insight.publishedAt,
     })),
-    { path: "/magazine" },
+    ...(publishedMagazineIssues().length ? [
+      { path: "/magazine", lastModified: publishedMagazineIssues()[0].updatedAt || publishedMagazineIssues()[0].publishedAt! },
+      ...publishedMagazineIssues().flatMap((issue) => [
+        { path: `/magazine/${issue.slug}`, lastModified: issue.updatedAt || issue.publishedAt! },
+        ...issue.articles.map((article) => ({
+          path: magazineArticlePath(issue, article.slug), lastModified: issue.updatedAt || issue.publishedAt!,
+        })),
+      ]),
+    ] : []),
     { path: "/privacy" },
     { path: "/terms" },
   ];
