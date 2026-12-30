@@ -1,0 +1,47 @@
+.shell{background:linear-gradient(150deg,#edf7f6,#f8fbfa 48%,#f1f8f7);color:#0d1b3a;min-height:70vh;padding:clamp(24px,5vw,68px) 18px 80px}
+.inner{max-width:1060px;margin:auto}
+.eyebrow{color:#006a72;font-weight:700;font-size:14px;letter-spacing:.02em}
+.title{font:900 clamp(34px,5vw,64px)/1.22 Edition,Reading,sans-serif;margin:12px 0 16px;color:#0d1b3a}
+.intro{max-width:740px;color:#38576b;font-size:clamp(16px,2vw,19px);line-height:1.85}
+.issue{display:grid;grid-template-columns:minmax(190px,300px) 1fr;gap:clamp(24px,5vw,58px);align-items:center;margin:34px 0 48px;background:#fff;border:1px solid #cbd6d8;border-radius:4px;padding:clamp(18px,3vw,36px)}
+.cover{width:100%;height:auto;display:block;border:1px solid #cbd6d8;box-shadow:0 16px 30px #0d1b3a20}
+.issue h2,.sectionTitle{font:800 clamp(24px,3vw,36px)/1.35 Edition,Reading,sans-serif;color:#0d1b3a}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;background:#0d1b3a;color:#fff!important;border-radius:4px;font-weight:700;text-decoration:none!important}
+.secondary{background:#e3f6f5;color:#006a72!important;border:1px solid #008e98}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.card{display:block;background:#fff;border:1px solid #cbd6d8;border-inline-start:4px solid #008e98;padding:18px 20px;border-radius:4px;color:#0d1b3a;text-decoration:none;min-height:135px}
+.card:hover,.card:focus-visible{border-color:#006a72;box-shadow:0 6px 18px #0d1b3a12}
+.card strong{display:block;font:800 21px/1.5 Edition,Reading,sans-serif;color:#0d1b3a}
+.card span{display:block;color:#526b79;font-size:14px;line-height:1.8;margin-top:5px}
+.article{max-width:800px;margin:30px auto;background:#fff;border:1px solid #cbd6d8;padding:clamp(20px,5vw,54px);border-radius:4px}
+.article h1{font:900 clamp(30px,4vw,50px)/1.35 Edition,Reading,sans-serif;color:#0d1b3a}
+.part{border-block-start:1px solid #cbd6d8;padding-top:24px;margin-top:30px}
+.part h2{font:800 clamp(22px,3vw,31px)/1.4 Edition,Reading,sans-serif;color:#0d1b3a;margin:0 0 10px}
+.content{font:400 17px/1.95 Reading,Arial,sans-serif;color:#0d1b3a}
+.content :is(p,figure,table,.cards,.steps,.season-grid,.month-list,.news,.note){margin-block:18px}
+.content h3{font:800 21px/1.5 Edition,Reading,sans-serif;margin:0 0 6px;color:#006a72}
+.content :is(.cards,.season-grid,.month-list,.steps,.two){display:grid;gap:12px}
+.content :is(.card,.season,.month,.step,.news,.qa,.intro-band,.pull){background:#f3faf9;border:1px solid #cbd6d8;border-radius:4px;padding:14px 18px}
+.content .note{background:#e3f6f5;border-inline-start:4px solid #008e98;padding:14px 18px}
+.content .note strong{color:#006a72}
+.content .step{display:flex;gap:12px}.content .stepnum{font-weight:700;color:#006a72}
+.content .month>b{display:block;color:#006a72;font-weight:700}
+.content .fine,.content .refs,.content figcaption{font-size:13px;color:#526b79;line-height:1.7}
+.content img{max-width:100%;height:auto;display:block;border-radius:4px}
+.content figure{margin-inline:0}.content figcaption{padding-block:6px}
+.content table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;min-width:460px}
+.content th,.content td{border:1px solid #cbd6d8;padding:10px;text-align:right}
+.content thead{background:#0d1b3a;color:#fff}.content tbody tr:nth-child(even){background:#f3faf9}
+.content .budget,.content>table{display:table}
+.content:has(table){overflow-x:auto}
+.content .pricehero{background:#0d1b3a;color:#fff;padding:18px;border-radius:4px}
+.content .pricehero strong{display:block;color:#ffb47f;font:800 24px/1.5 Edition,Reading,sans-serif}
+.content .status{font-size:13px;color:#006a72;font-weight:700}
+.content .checklist label{display:flex;align-items:start;gap:9px;padding:9px 0;border-bottom:1px solid #cbd6d8;cursor:pointer}
+.content .checklist input{margin-top:9px;accent-color:#006a72;min-width:17px;min-height:17px}
+.content a,.sources a{color:#006a72;text-decoration:underline;text-underline-offset:3px}
+.sources{max-width:800px;margin:30px auto;padding:24px;background:#fff;border:1px solid #cbd6d8;border-radius:4px}
+.sources ol{padding-inline-start:24px}.sources li{padding:5px 0;overflow-wrap:anywhere}
+.review{display:inline-block;background:#ffe3cf;color:#7c350e;padding:6px 12px;border-radius:4px;font-size:13px;font-weight:700;margin:16px 0}
+@media(max-width:680px){.issue{grid-template-columns:1fr}.cover{max-width:245px;margin:auto}.grid{grid-template-columns:1fr}.article{margin:18px auto}.content{font-size:16px}}

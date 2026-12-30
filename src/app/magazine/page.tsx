@@ -1,62 +1,35 @@
-import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
+import { canReadMagazineIssue, MAGAZINE_ISSUES, publishedMagazineIssues } from "@/lib/magazine";
 import { pageMetadata } from "@/lib/page-metadata";
 import { isMagazineSubscribeEnabled } from "@/lib/magazine-subscribe/config";
 import { MagazineSubscribeForm } from "@/components/magazine/subscribe-form";
+import styles from "./magazine.module.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "مجلة سافر بوعي — SafrBwai magazine",
-  description:
-    "عدد شهري يقرأه المسافر قبل أن يدفع: مقارنات وجهات، وأدوات فحص العروض والفنادق، وما تغيّر فعلاً في السفر. اشترك ويصلك على بريدك مجاناً.",
+  title: "مجلة سافر بوعي — الأعداد",
+  description: "أعداد سافر بوعي الشهرية: أفكار وجهات، ومقارنات تساعدك على اتخاذ قرار سفر أوضح.",
   path: "/magazine",
-  image: "site",
+  image: "insights",
+  ...(!publishedMagazineIssues().length ? { robots: { index: false, follow: false } } : {}),
 });
 
-export default function MagazinePage() {
-  const enabled = isMagazineSubscribeEnabled();
-  return (
-    <div className="container py-10 md:py-16" dir="rtl" lang="ar">
-      <div className="mx-auto max-w-2xl space-y-6">
-        <header className="space-y-3">
-          <p className="text-sm font-bold text-teal">مجلة شهرية</p>
-          <h1 className="font-display text-3xl font-black md:text-4xl">مجلة سافر بوعي</h1>
-          <p className="text-muted-foreground">
-            عدد شهري واحد، يقرأه المسافر قبل أن يدفع. مقارنات بين الوجهات بشروط متساوية، وأدوات
-            بسيطة لفحص أي فندق أو عرض، وما تغيّر فعلاً في قواعد السفر هذا الشهر.
-          </p>
-        </header>
-
-        <section className="space-y-3 rounded border border-border p-5">
-          <h2 className="font-display text-lg font-bold">ماذا يصلك</h2>
-          <ul className="list-inside list-disc space-y-1.5 text-sm text-muted-foreground">
-            <li>العدد الشهري كاملاً، مجاناً، بلا إعلان مدفوع.</li>
-            <li>أهم ما تغيّر في السفر — تأشيرات ورسوم وقواعد طيران — حين يتغيّر، لا بعد شهر.</li>
-            <li>الرأي التحريري مفصولاً عن المعلومة، ومصدر كل معلومة مذكور.</li>
-          </ul>
-          <p className="text-sm text-muted-foreground">
-            سافر بوعي منصة توعوية: لا تبيع رحلات، ولا تحجز، ولا تأخذ عمولة.
-          </p>
-        </section>
-
-        {enabled ? (
-          <MagazineSubscribeForm source="magazine" />
-        ) : (
-          <section className="rounded border border-border bg-card p-6">
-            <h2 className="font-display text-lg font-bold">الاشتراك يُفتح قريباً</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              نجهّز العدد التأسيسي. حتى يفتح الاشتراك، تجد الجديد في{" "}
-              <Link href="/insights" className="underline hover:text-teal">
-                مرصد السفر
-              </Link>{" "}
-              و
-              <Link href="/guides" className="underline hover:text-teal">
-                الأدلة
-              </Link>
-              .
-            </p>
-          </section>
-        )}
+export default function MagazineArchive() {
+  const published = publishedMagazineIssues();
+  const reviewable = MAGAZINE_ISSUES.filter((issue) => canReadMagazineIssue(issue) && issue.status === "draft");
+  return <div className={styles.shell} dir="rtl"><div className={styles.inner}>
+    <span className={styles.eyebrow}>مجلة سافر بوعي</span>
+    <h1 className={styles.title}>اقرأ الرحلة قبل أن تختارها</h1>
+    <p className={styles.intro}>عدد شهري يجمع القصص العملية والاختيارات الموسمية، مع مقالات قابلة للقراءة والمشاركة ونسخة كاملة للتحميل.</p>
+    {isMagazineSubscribeEnabled() && <MagazineSubscribeForm source="magazine" magazineOnly />}
+    {[...published, ...reviewable].length ? [...published, ...reviewable].map((issue) => <section className={styles.issue} aria-label={`العدد ${issue.number}`} key={issue.slug}>
+      <Image className={styles.cover} src={issue.cover} width={360} height={540} alt={`غلاف العدد ${issue.number} من مجلة سافر بوعي`} />
+      <div><span className={styles.eyebrow}>العدد {issue.number} · {issue.status === "published" && issue.publishedAt ? issue.publishedAt : issue.plannedDate}</span>
+        {issue.status === "draft" && <span className={styles.review}>نسخة مراجعة · غير منشورة</span>}
+        <h2>{issue.title}</h2><p className={styles.intro}>{issue.summary}</p>
+        <Link className={styles.action} href={`/magazine/${issue.slug}`}>تصفح العدد والمقالات</Link>
       </div>
-    </div>
-  );
+    </section>) : <p className={styles.review}>العدد الأول قيد المراجعة التحريرية.</p>}
+  </div></div>;
 }

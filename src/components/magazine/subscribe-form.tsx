@@ -51,16 +51,18 @@ export type SubscribeSource = "magazine" | "insights" | "guides" | "home" | "foo
 export function MagazineSubscribeForm({
   source,
   compact = false,
+  magazineOnly = false,
 }: {
   source: SubscribeSource;
   compact?: boolean;
+  magazineOnly?: boolean;
 }) {
   const { locale } = useLanguage();
   const copy = COPY[locale];
   const id = useId();
   const [email, setEmail] = useState("");
   const [magazine, setMagazine] = useState(true);
-  const [news, setNews] = useState(true);
+  const [news, setNews] = useState(!magazineOnly);
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -115,7 +117,7 @@ export function MagazineSubscribeForm({
         {compact ? null : <Mail aria-hidden className="mb-2 h-6 w-6 text-teal" />}
         {copy.title}
       </h2>
-      {compact ? null : <p className="text-sm text-muted-foreground">{copy.subtitle}</p>}
+      {compact ? null : <p className="text-sm text-muted-foreground">{magazineOnly ? (locale === "ar" ? "استقبل العدد الشهري على بريدك. الاشتراك مجاني ويمكن إلغاؤه من أي رسالة." : "Get the monthly issue by email. Free, with an unsubscribe link in every message.") : copy.subtitle}</p>}
 
       <form onSubmit={submit} className="space-y-3">
         <label htmlFor={`${id}-email`} className="block text-sm font-medium">
@@ -148,7 +150,7 @@ export function MagazineSubscribeForm({
           />
         </div>
 
-        {compact ? null : (
+        {compact || magazineOnly ? null : (
           <fieldset className="space-y-2">
             <label className="flex items-start gap-2 text-sm">
               <input
