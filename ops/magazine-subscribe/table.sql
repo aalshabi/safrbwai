@@ -1,6 +1,6 @@
 -- جدول مشتركي مجلة سافر بوعي
 -- الصقه في: Supabase → مشروعك → SQL Editor → New query → Run
--- مُختبَر على Postgres 16 في 2026-12-29 (لا على مشروعك — شغّله وتحقق من النتيجة).
+-- مطبق على مشروع SafrBwai Magazine في 2026-12-31؛ تحقق من الحالة بعد أي تطبيق جديد.
 
 -- citext لا text. السبب: الكود يُنزّل حروف النطاق فقط ويُبقي ما قبل @ كما كُتب.
 -- مع text يصير Ali@x.com و ali@x.com صفّين لنفس الشخص: يصله العدد مرتين،
@@ -10,7 +10,7 @@ create extension if not exists citext;
 create table public.magazine_subscribers (
   email          citext primary key,          -- on_conflict=email يعتمد على هذا المفتاح
   wants_magazine boolean not null default true,
-  wants_news     boolean not null default true,
+  wants_news     boolean not null default false, -- النشرة غير مفعلة؛ لا اشتراك ضمني
   consented_at   timestamptz not null,        -- وقت الموافقة، إثباتاً أن الاشتراك بطلبه
   source         text not null,               -- الصفحة التي اشترك منها
   updated_at     timestamptz not null default now()
