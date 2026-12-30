@@ -69,8 +69,8 @@ export const LEGAL_CONTENT: Record<Doc, Record<"ar" | "en", Section[]>> = {
         p: "قد يظهر Request ID عند بعض أخطاء التطبيق لأغراض الدعم. لا يتضمن معرّف الطلب نص العرض أو الدليل.",
       },
       {
-        h: "الاشتراك في المجلة والنشرة",
-        p: "إذا اشتركت في مجلة سافر بوعي أو في أخبار السفر، نحفظ بريدك الإلكتروني لنرسل لك ما اشتركت فيه ولا شيء غيره، وما اخترت استقباله (المجلة أو أخبار السفر أو كليهما)، ووقت موافقتك والصفحة التي اشتركت منها لنثبت أن الاشتراك تمّ بطلبك أنت. لا نحفظ اسمك ولا عنوان الـIP ولا أي بيانات عن تصفحك للموقع مع اشتراكك. لا نبيع بريدك ولا نؤجّره ولا نشاركه مع أي جهة إعلانية أو تجارية. تُحفظ البيانات لدى Supabase، ولا يصل إليها إلا خادم الموقع. لإلغاء الاشتراك: في كل رسالة تصلك منا رابط إلغاء خاص بك؛ تفتحه وتضغط زر التأكيد، فيُحذف بريدك من القائمة في حينه ولا نرسل لك شيئًا بعده. الرابط لا ينتهي، فيعمل ولو فتحت أقدم رسالة في بريدك، ولا يطلب منك تسجيل دخول ولا سبباً. ولو تعذّر الرابط، راسلنا على SafrBwai@gmail.com من البريد المشترك ونحذفه يدويًا. الاشتراك اختياري تمامًا: أدوات مراجعة العروض في الموقع تعمل كاملة بلا اشتراك، ولا تطلب منك بريدًا.",
+        h: "الاشتراك في المجلة",
+        p: "إذا اشتركت في مجلة سافر بوعي، نحفظ بريدك الإلكتروني ووقت موافقتك والصفحة التي اشتركت منها، لنرسل لك أعداد المجلة التي وافقت على استلامها. لا نحفظ اسمك ولا عنوان الـIP ولا أي بيانات عن تصفحك للموقع مع اشتراكك. لا نبيع بريدك ولا نؤجّره ولا نستخدمه للإعلانات. تُحفظ قائمة المشتركين لدى Supabase، ويُرسل عنوان بريدك إلى Resend لمعالجة إرسال العدد؛ ولا نستخدمه لإرسال أخبار السفر. في كل رسالة رابط إلغاء خاص بك؛ عند تأكيد الإلغاء يُحذف بريدك من قائمة الاشتراك لدينا. الرابط لا ينتهي ولا يطلب تسجيل دخول أو سببًا. ولو تعذّر الرابط، راسلنا على safrbwai@gmail.com من البريد المشترك ونحذفه يدويًا. الاشتراك اختياري تمامًا: أدوات مراجعة العروض تعمل بلا اشتراك.",
       },
       {
         h: "الملاحظات والتحليلات",
@@ -142,8 +142,8 @@ export const LEGAL_CONTENT: Record<Doc, Record<"ar" | "en", Section[]>> = {
         p: "A Request ID may appear for some application errors to support troubleshooting. The identifier does not contain the offer text or evidence.",
       },
       {
-        h: "Magazine and newsletter signup",
-        p: "If you subscribe to the SafrBwai magazine or to travel news, we store your email address to send you what you subscribed to and nothing else, what you chose to receive (the magazine, travel news, or both), and when you consented and which page you subscribed from, so we can show the subscription was your own request. We do not store your name, your IP address, or any browsing data alongside it. We do not sell, rent, or share your address with any advertiser or commercial party. The data is held with Supabase and is reachable only by the site's server. To unsubscribe: every message we send carries your own unsubscribe link; open it, press the confirm button, and your address is deleted from the list there and then, with nothing sent to you afterwards. The link does not expire, so it still works in the oldest message in your inbox, and it asks for no login and no reason. If the link fails, write to SafrBwai@gmail.com from the subscribed address and we will remove it by hand. Subscribing is entirely optional: the site's offer-review tools work fully without it and never ask for an email.",
+        h: "Magazine signup",
+        p: "If you subscribe to the SafrBwai magazine, we store your email address, when you consented and which page you subscribed from to send the issues you requested. We do not store your name, your IP address, or any browsing data alongside it. We do not sell or rent your address or use it for advertising. The subscriber list is stored with Supabase, and your address is sent to Resend to deliver the issue; it is not used to send travel news. Every message includes your own unsubscribe link; confirming it removes your address from our subscription list. The link does not expire and asks for no login or reason. If it fails, write to safrbwai@gmail.com from the subscribed address and we will remove it by hand. Signup is entirely optional: the site's offer-review tools work without it.",
       },
       {
         h: "Feedback and analytics",
