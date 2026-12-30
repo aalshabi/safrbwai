@@ -1,4 +1,4 @@
-import { getSubscribeConfig, isMagazineSubscribeEnabled } from "@/lib/magazine-subscribe/config";
+import { getSubscribeConfig, isMagazineDeliveryEnabled } from "@/lib/magazine-subscribe/config";
 import { deliverLatestIssue, ResendMailer, SupabaseDeliveryStore } from "@/lib/magazine-subscribe/delivery";
 
 export const runtime = "nodejs";
@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   const config = getSubscribeConfig();
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.MAGAZINE_FROM_EMAIL?.trim();
-  if (!isMagazineSubscribeEnabled() || !config || !apiKey || !from) {
+  if (!isMagazineDeliveryEnabled() || !config || !apiKey || !from) {
     return Response.json({ skipped: "disabled" }, { headers: { "cache-control": "no-store" } });
   }
   try {

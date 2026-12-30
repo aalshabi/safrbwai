@@ -49,8 +49,14 @@ export function getSubscribeConfig(
 export function isMagazineSubscribeEnabled(
   env: Record<string, string | undefined> = process.env,
 ): boolean {
-  return env.MAGAZINE_SUBSCRIBE_ENABLED === "true" &&
-    env.MAGAZINE_DELIVERY_ENABLED === "true" &&
+  return env.MAGAZINE_SUBSCRIBE_ENABLED === "true" && isMagazineDeliveryEnabled(env);
+}
+
+/** Pausing signups must not stop delivery to readers who already consented. */
+export function isMagazineDeliveryEnabled(
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  return env.MAGAZINE_DELIVERY_ENABLED === "true" &&
     Boolean(env.RESEND_API_KEY?.trim()) &&
     Boolean(env.MAGAZINE_FROM_EMAIL && /^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(env.MAGAZINE_FROM_EMAIL)) &&
     Boolean(env.CRON_SECRET && env.CRON_SECRET.length >= 32) &&

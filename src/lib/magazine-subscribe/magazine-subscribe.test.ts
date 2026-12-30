@@ -5,7 +5,7 @@ import { createUnsubscribeToken, verifyUnsubscribeToken } from "./token";
 import { handleUnsubscribe, UNSUBSCRIBE_MAX_BODY_BYTES } from "./unsubscribe-handler";
 import { createInMemoryRateLimiter } from "@/lib/offer-pipeline/api/rate-limit";
 import { normalizeEmail } from "./email";
-import { getSubscribeConfig, isMagazineSubscribeEnabled } from "./config";
+import { getSubscribeConfig, isMagazineDeliveryEnabled, isMagazineSubscribeEnabled } from "./config";
 import { createSubscribeHandler } from "./handler";
 import { SupabaseSubscriberStore } from "./store";
 import type { Interests, SubscriberStore } from "./store";
@@ -74,6 +74,7 @@ describe("config", () => {
   it("is off unless explicitly enabled AND configured", () => {
     expect(isMagazineSubscribeEnabled({})).toBe(false);
     expect(isMagazineSubscribeEnabled({ ...full, MAGAZINE_SUBSCRIBE_ENABLED: "yes" })).toBe(false);
+    expect(isMagazineDeliveryEnabled({ ...full, MAGAZINE_SUBSCRIBE_ENABLED: "false" })).toBe(true);
     expect(isMagazineSubscribeEnabled({ ...full, MAGAZINE_DELIVERY_ENABLED: "false" })).toBe(false);
     expect(isMagazineSubscribeEnabled({ ...full, RESEND_API_KEY: "" })).toBe(false);
     expect(isMagazineSubscribeEnabled({ ...full, MAGAZINE_FROM_EMAIL: "" })).toBe(false);

@@ -34,7 +34,7 @@ begin
   ), claimed as (
     insert into public.magazine_deliveries (issue_slug, email, status)
     select p_issue_slug, eligible.email, 'sending' from eligible
-    on conflict (issue_slug, email) do update
+    on conflict on constraint magazine_deliveries_pkey do update
       set status = 'sending', claimed_at = now()
       where public.magazine_deliveries.status = 'retryable'
     returning public.magazine_deliveries.email
