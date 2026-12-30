@@ -67,6 +67,9 @@ export default async function IssuePage({ params }: Props) {
       <p>إفصاح: رئيس التحرير عبدالله الشعبي يملك وكالة سفر مرخصة. لا يتضمن هذا العدد محتوى مدفوعًا أو روابط عمولة.</p>
       <p>للتصحيحات والملاحظات: safrbwai@gmail.com</p>
     </section>
-    {isMagazineSubscribeEnabled() && <MagazineSubscribeForm source="magazine" magazineOnly />}
+    {isMagazineSubscribeEnabled() ? <MagazineSubscribeForm source="magazine" magazineOnly /> : <section className={styles.subscribeNotice} aria-label="الاشتراك في المجلة">
+      <h2>اشترك في المجلة الشهرية</h2>
+      <p>الاشتراك البريدي غير متاح حاليًا. سيظهر نموذج التسجيل هنا عند تفعيل الخدمة.</p>
+    </section>}
   </div></div>;
 }

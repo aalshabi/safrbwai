@@ -43,5 +43,8 @@
 .content a,.sources a{color:#006a72;text-decoration:underline;text-underline-offset:3px}
 .sources{max-width:800px;margin:30px auto;padding:24px;background:#fff;border:1px solid #cbd6d8;border-radius:4px}
 .sources ol{padding-inline-start:24px}.sources li{padding:5px 0;overflow-wrap:anywhere}
+.subscribeNotice{max-width:800px;margin:28px auto;padding:24px;background:#e3f6f5;border:1px solid #8bc9c8;border-radius:4px}
+.subscribeNotice h2{font:800 clamp(22px,3vw,30px)/1.4 Edition,Reading,sans-serif;color:#0d1b3a;margin:0 0 8px}
+.subscribeNotice p{color:#38576b;line-height:1.8;margin:0}
 .review{display:inline-block;background:#ffe3cf;color:#7c350e;padding:6px 12px;border-radius:4px;font-size:13px;font-weight:700;margin:16px 0}
 @media(max-width:680px){.issue{grid-template-columns:1fr}.cover{max-width:245px;margin:auto}.grid{grid-template-columns:1fr}.article{margin:18px auto}.content{font-size:16px}}

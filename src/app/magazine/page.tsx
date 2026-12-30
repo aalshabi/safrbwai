@@ -22,7 +22,10 @@ export default function MagazineArchive() {
     <span className={styles.eyebrow}>مجلة سافر بوعي</span>
     <h1 className={styles.title}>اقرأ الرحلة قبل أن تختارها</h1>
     <p className={styles.intro}>عدد شهري يجمع القصص العملية والاختيارات الموسمية، مع مقالات قابلة للقراءة والمشاركة ونسخة كاملة للتحميل.</p>
-    {isMagazineSubscribeEnabled() && <MagazineSubscribeForm source="magazine" magazineOnly />}
+    {isMagazineSubscribeEnabled() ? <MagazineSubscribeForm source="magazine" magazineOnly /> : <section className={styles.subscribeNotice} aria-label="الاشتراك في المجلة">
+      <h2>اشترك في المجلة الشهرية</h2>
+      <p>الاشتراك البريدي غير متاح حاليًا. سيظهر نموذج التسجيل هنا عند تفعيل الخدمة.</p>
+    </section>}
     {[...published, ...reviewable].length ? [...published, ...reviewable].map((issue) => <section className={styles.issue} aria-label={`العدد ${issue.number}`} key={issue.slug}>
       <Image className={styles.cover} src={issue.cover} width={360} height={540} alt={`غلاف العدد ${issue.number} من مجلة سافر بوعي`} />
       <div><span className={styles.eyebrow}>العدد {issue.number} · {issue.status === "published" && issue.publishedAt ? issue.publishedAt : issue.plannedDate}</span>
