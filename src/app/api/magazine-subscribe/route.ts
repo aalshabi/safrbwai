@@ -1,12 +1,12 @@
 import { createInMemoryRateLimiter } from "@/lib/offer-pipeline/api/rate-limit";
-import { getSubscribeConfig } from "@/lib/magazine-subscribe/config";
+import { getSubscribeConfig, isMagazineSubscribeEnabled } from "@/lib/magazine-subscribe/config";
 import { createSubscribeHandler } from "@/lib/magazine-subscribe/handler";
 import { SupabaseSubscriberStore } from "@/lib/magazine-subscribe/store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const config = getSubscribeConfig();
+const config = isMagazineSubscribeEnabled() ? getSubscribeConfig() : null;
 
 export const POST = createSubscribeHandler({
   store: config ? new SupabaseSubscriberStore(config) : null,

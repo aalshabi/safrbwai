@@ -10,12 +10,9 @@ import { Input } from "@/components/ui/input";
 const COPY = {
   ar: {
     title: "استلم مجلة سافر بوعي على بريدك",
-    subtitle:
-      "عدد شهري يقرأه المسافر قبل أن يدفع، وأهم ما تغيّر في السفر حين يتغيّر. مجاناً، وفي كل رسالة رابط إلغاء بضغطة واحدة.",
+    subtitle: "استقبل العدد الشهري على بريدك. الاشتراك مجاني ويمكن إلغاؤه من أي رسالة.",
     label: "البريد الإلكتروني",
     placeholder: "name@example.com",
-    magazine: "المجلة الشهرية",
-    news: "أهم أخبار السفر حين تتغيّر",
     consent: "أوافق على استقبال هذه الرسائل على بريدي.",
     privacy: "سياسة الخصوصية",
     submit: "اشترك",
@@ -24,12 +21,9 @@ const COPY = {
   },
   en: {
     title: "Get the SafrBwai magazine by email",
-    subtitle:
-      "A monthly issue to read before you pay, and what actually changed in travel when it changes. Free, and every message carries a one-click unsubscribe link.",
+    subtitle: "Get the monthly issue by email. Free, with an unsubscribe link in every message.",
     label: "Email address",
     placeholder: "name@example.com",
-    magazine: "The monthly magazine",
-    news: "Important travel news when it changes",
     consent: "I agree to receive these messages by email.",
     privacy: "Privacy Policy",
     submit: "Subscribe",
@@ -51,7 +45,6 @@ export type SubscribeSource = "magazine" | "insights" | "guides" | "home" | "foo
 export function MagazineSubscribeForm({
   source,
   compact = false,
-  magazineOnly = false,
 }: {
   source: SubscribeSource;
   compact?: boolean;
@@ -61,8 +54,6 @@ export function MagazineSubscribeForm({
   const copy = COPY[locale];
   const id = useId();
   const [email, setEmail] = useState("");
-  const [magazine, setMagazine] = useState(true);
-  const [news, setNews] = useState(!magazineOnly);
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -74,7 +65,7 @@ export function MagazineSubscribeForm({
       const response = await fetch("/api/magazine-subscribe", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, magazine, news, consent, source, website }),
+        body: JSON.stringify({ email, magazine: true, news: false, consent, source, website }),
       });
       const body = (await response.json()) as {
         ok: boolean;
@@ -117,7 +108,7 @@ export function MagazineSubscribeForm({
         {compact ? null : <Mail aria-hidden className="mb-2 h-6 w-6 text-teal" />}
         {copy.title}
       </h2>
-      {compact ? null : <p className="text-sm text-muted-foreground">{magazineOnly ? (locale === "ar" ? "استقبل العدد الشهري على بريدك. الاشتراك مجاني ويمكن إلغاؤه من أي رسالة." : "Get the monthly issue by email. Free, with an unsubscribe link in every message.") : copy.subtitle}</p>}
+      {compact ? null : <p className="text-sm text-muted-foreground">{copy.subtitle}</p>}
 
       <form onSubmit={submit} className="space-y-3">
         <label htmlFor={`${id}-email`} className="block text-sm font-medium">
@@ -149,31 +140,6 @@ export function MagazineSubscribeForm({
             onChange={(e) => setWebsite(e.target.value)}
           />
         </div>
-
-        {compact || magazineOnly ? null : (
-          <fieldset className="space-y-2">
-            <label className="flex items-start gap-2 text-sm">
-              <input
-                type="checkbox"
-                className="mt-1"
-                checked={magazine}
-                onChange={(e) => setMagazine(e.target.checked)}
-                disabled={busy}
-              />
-              <span>{copy.magazine}</span>
-            </label>
-            <label className="flex items-start gap-2 text-sm">
-              <input
-                type="checkbox"
-                className="mt-1"
-                checked={news}
-                onChange={(e) => setNews(e.target.checked)}
-                disabled={busy}
-              />
-              <span>{copy.news}</span>
-            </label>
-          </fieldset>
-        )}
 
         <label className="flex items-start gap-2 text-sm text-muted-foreground">
           <input
