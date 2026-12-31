@@ -63,7 +63,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
       ar: [
         {
           h: "لماذا يخدعك الرقم العام",
-          p: "التقييم العام متوسط، والمتوسط يخفي الطرفين. فندق تقييمه 9.2 قد يكون ممتازاً في الغرف وسيئاً في العزل الصوتي، والرقم الواحد لا يفرّق. والمسافر يحجز بناءً على الرقم، ثم يكتشف المشكلة ليلة الوصول.",
+          p: "التقييم العام متوسط قد يخفي اختلاف تجارب النزلاء. قد تمدح مراجعات الغرف وتنتقد أخرى العزل الصوتي؛ اقرأ التفاصيل التي تهم رحلتك بدل الاعتماد على الرقم وحده.",
         },
         {
           h: "ست إشارات تستحق الفحص",
@@ -83,7 +83,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
             "سجّل الشكاوى التي تهم نوع غرفتك وتواريخ رحلتك.",
             "احذف ما يخص الذوق الشخصي (لون الأثاث، نوع الإفطار).",
             "قارن الشكوى المتكررة بتواريخ الإقامة ونوع الغرفة ومراجعات منصات أخرى؛ التكرار إشارة للفحص وليس إثباتًا.",
-            "اسأل نفسك: هل أحتمل هذه الحقيقة سبع ليالٍ؟",
+            "اسأل نفسك: هل أتحمل هذه المشكلة المحتملة طوال مدة إقامتي؟",
           ],
         },
         {
@@ -98,7 +98,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
       en: [
         {
           h: "Why the overall number misleads",
-          p: "The overall score is an average, and an average hides both ends. A hotel at 9.2 can be excellent in the rooms and poor at sound insulation, and a single figure will not tell them apart. Travelers book on the number, then meet the problem on arrival night.",
+          p: "An overall score is an average that can hide differences between guests' experiences. Some reviews may praise the rooms while others mention noise; read the details relevant to your trip instead of relying on one number.",
         },
         {
           h: "Six signals worth checking",
@@ -118,7 +118,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
             "Note complaints relevant to your room type and travel dates.",
             "Strike out anything that is personal taste (furniture colour, breakfast style).",
             "Compare repeated complaints against stay dates, room types and other platforms; repetition is a prompt to check, not proof.",
-            "Ask yourself: can I live with this fact for seven nights?",
+            "Ask yourself: could I live with this possible problem for my stay?",
           ],
         },
         {
