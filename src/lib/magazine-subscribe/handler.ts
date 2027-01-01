@@ -32,8 +32,8 @@ const MESSAGES = {
     en: "Please agree to receive messages by email.",
   },
   nothing: {
-    ar: "اختر المجلة أو أخبار السفر، أو كليهما.",
-    en: "Choose the magazine or travel news, or both.",
+    ar: "اشترك في المجلة الشهرية لاستقبال الأعداد الجديدة.",
+    en: "Subscribe to the monthly magazine to receive new issues.",
   },
   rateLimited: {
     ar: "محاولات كثيرة خلال وقت قصير. حاول بعد قليل.",
@@ -152,8 +152,11 @@ export function createSubscribeHandler({ store, rateLimiter, now = () => new Dat
     }
     if (consent !== true) return fail(400, "CONSENT_REQUIRED", MESSAGES.consent);
 
-    const interests: Interests = { magazine: magazine !== false, news: news !== false };
-    if (!interests.magazine && !interests.news) {
+    // News delivery is not available. Never collect consent for a message
+    // that this system cannot send.
+    if (news === true) return fail(400, "BAD_REQUEST", MESSAGES.invalid);
+    const interests: Interests = { magazine: magazine !== false, news: false };
+    if (!interests.magazine) {
       return fail(400, "NOTHING_SELECTED", MESSAGES.nothing);
     }
 

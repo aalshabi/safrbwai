@@ -1,6 +1,6 @@
 /**
- * Magazine subscriptions are OFF unless explicitly enabled AND a destination is
- * configured. Server-only: the service-role key never reaches the browser.
+ * Magazine subscriptions are OFF unless both storage and delivery are ready.
+ * Server-only: the service-role key never reaches the browser.
  *
  * Before switching MAGAZINE_SUBSCRIBE_ENABLED on, the privacy policy must
  * describe what is collected, why, where it is stored and how to unsubscribe.
@@ -31,7 +31,7 @@ export const DEFAULT_TABLE = "magazine_subscribers";
 export function getSubscribeConfig(
   env: Record<string, string | undefined> = process.env,
 ): SubscribeConfig | null {
-  if (env.MAGAZINE_SUBSCRIBE_ENABLED !== "true") return null;
+  // Keep unsubscribe usable even when new signups and deliveries are paused.
   const url = env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/+$/, "");
   const serviceKey = env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   const unsubscribeSecret = env.MAGAZINE_UNSUBSCRIBE_SECRET?.trim();
@@ -49,5 +49,16 @@ export function getSubscribeConfig(
 export function isMagazineSubscribeEnabled(
   env: Record<string, string | undefined> = process.env,
 ): boolean {
-  return getSubscribeConfig(env) !== null;
+  return env.MAGAZINE_SUBSCRIBE_ENABLED === "true" && isMagazineDeliveryEnabled(env);
+}
+
+/** Pausing signups must not stop delivery to readers who already consented. */
+export function isMagazineDeliveryEnabled(
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  return env.MAGAZINE_DELIVERY_ENABLED === "true" &&
+    Boolean(env.RESEND_API_KEY?.trim()) &&
+    Boolean(env.MAGAZINE_FROM_EMAIL && /^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(env.MAGAZINE_FROM_EMAIL)) &&
+    Boolean(env.CRON_SECRET && env.CRON_SECRET.length >= 32) &&
+    getSubscribeConfig(env) !== null;
 }

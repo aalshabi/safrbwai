@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { isMagazineSubscribeEnabled } from "@/lib/magazine-subscribe/config";
+import { getSubscribeConfig } from "@/lib/magazine-subscribe/config";
 import { UnsubscribeConfirm } from "@/components/magazine/unsubscribe-confirm";
 
 export const dynamic = "force-dynamic";
@@ -20,7 +20,7 @@ export default async function UnsubscribePage({
   const params = await searchParams;
   const raw = params.t;
   const token = typeof raw === "string" ? raw : "";
-  const enabled = isMagazineSubscribeEnabled();
+  const enabled = Boolean(getSubscribeConfig());
 
   return (
     <div className="container py-10 md:py-16" dir="rtl" lang="ar">

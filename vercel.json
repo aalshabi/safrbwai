@@ -1,0 +1,3 @@
+{
+  "crons": [{ "path": "/api/magazine-subscribe/deliver", "schedule": "0 6 * * *" }]
+}

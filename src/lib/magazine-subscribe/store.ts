@@ -1,6 +1,6 @@
 import type { SubscribeConfig } from "./config";
 
-/** What the reader asked to receive. Both default to true on the main form. */
+/** What the reader asked to receive. The current form accepts magazine only. */
 export type Interests = { magazine: boolean; news: boolean };
 
 export interface SubscriberStore {
@@ -28,7 +28,7 @@ export interface SubscriberStore {
  *   create table public.magazine_subscribers (
  *     email          text primary key,
  *     wants_magazine boolean not null default true,
- *     wants_news     boolean not null default true,
+ *     wants_news     boolean not null default false,
  *     consented_at   timestamptz not null,
  *     source         text not null,
  *     updated_at     timestamptz not null default now()

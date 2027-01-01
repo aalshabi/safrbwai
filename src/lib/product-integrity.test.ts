@@ -136,7 +136,7 @@ describe("current public product integrity", () => {
       const mentioning = sections.filter((section) => section.p.includes("Supabase"));
       expect(mentioning).toHaveLength(1);
       expect(mentioning[0].h).toBe(
-        locale === "ar" ? "الاشتراك في المجلة والنشرة" : "Magazine and newsletter signup",
+        locale === "ar" ? "الاشتراك في المجلة" : "Magazine signup",
       );
     }
 
@@ -147,12 +147,13 @@ describe("current public product integrity", () => {
     expect(arSignup.p).toContain("لا نحفظ اسمك ولا عنوان الـIP");
     expect(enSignup.p).toContain("We do not store your name, your IP address");
     expect(arSignup.p).toContain("لا نبيع بريدك ولا نؤجّره");
-    expect(enSignup.p).toContain("We do not sell, rent, or share your address");
+    expect(enSignup.p).toContain("We do not sell or rent your address");
+    expect(arSignup.p).toContain("Resend لمعالجة إرسال العدد");
+    expect(enSignup.p).toContain("Resend to deliver the issue");
+    expect(arSignup.p).toContain("ولا نستخدمه لإرسال أخبار السفر");
 
-    // Unsubscribing is manual today. The policy must not promise a link that
-    // does not exist: there is no unsubscribe route in the codebase.
-    expect(arSignup.p).toContain("SafrBwai@gmail.com");
-    expect(enSignup.p).toContain("SafrBwai@gmail.com");
+    expect(arSignup.p).toContain("safrbwai@gmail.com");
+    expect(enSignup.p).toContain("safrbwai@gmail.com");
     // The unsubscribe link is built now (src/lib/magazine-subscribe/token.ts +
     // /unsubscribe), so the policy promises the link. These assertions were the
     // opposite until 2026-12-29 — they guarded against promising a link that did

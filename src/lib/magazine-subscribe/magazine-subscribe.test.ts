@@ -5,7 +5,7 @@ import { createUnsubscribeToken, verifyUnsubscribeToken } from "./token";
 import { handleUnsubscribe, UNSUBSCRIBE_MAX_BODY_BYTES } from "./unsubscribe-handler";
 import { createInMemoryRateLimiter } from "@/lib/offer-pipeline/api/rate-limit";
 import { normalizeEmail } from "./email";
-import { getSubscribeConfig, isMagazineSubscribeEnabled } from "./config";
+import { getSubscribeConfig, isMagazineDeliveryEnabled, isMagazineSubscribeEnabled } from "./config";
 import { createSubscribeHandler } from "./handler";
 import { SupabaseSubscriberStore } from "./store";
 import type { Interests, SubscriberStore } from "./store";
@@ -65,17 +65,26 @@ describe("config", () => {
     NEXT_PUBLIC_SUPABASE_URL: "https://proj.supabase.co",
     SUPABASE_SERVICE_ROLE_KEY: "service-key",
     MAGAZINE_UNSUBSCRIBE_SECRET: SECRET,
+    MAGAZINE_DELIVERY_ENABLED: "true",
+    RESEND_API_KEY: "mail-key",
+    MAGAZINE_FROM_EMAIL: "magazine@updates.safrbwai.com",
+    CRON_SECRET: "c".repeat(40),
   };
 
   it("is off unless explicitly enabled AND configured", () => {
     expect(isMagazineSubscribeEnabled({})).toBe(false);
     expect(isMagazineSubscribeEnabled({ ...full, MAGAZINE_SUBSCRIBE_ENABLED: "yes" })).toBe(false);
+    expect(isMagazineDeliveryEnabled({ ...full, MAGAZINE_SUBSCRIBE_ENABLED: "false" })).toBe(true);
+    expect(isMagazineSubscribeEnabled({ ...full, MAGAZINE_DELIVERY_ENABLED: "false" })).toBe(false);
+    expect(isMagazineSubscribeEnabled({ ...full, RESEND_API_KEY: "" })).toBe(false);
+    expect(isMagazineSubscribeEnabled({ ...full, MAGAZINE_FROM_EMAIL: "" })).toBe(false);
     expect(isMagazineSubscribeEnabled({ ...full, SUPABASE_SERVICE_ROLE_KEY: "" })).toBe(false);
     expect(isMagazineSubscribeEnabled({ ...full, NEXT_PUBLIC_SUPABASE_URL: "http://proj.supabase.co" })).toBe(false);
     // Collecting addresses with no way to leave is the failure this guards.
     expect(isMagazineSubscribeEnabled({ ...full, MAGAZINE_UNSUBSCRIBE_SECRET: "" })).toBe(false);
     expect(isMagazineSubscribeEnabled({ ...full, MAGAZINE_UNSUBSCRIBE_SECRET: "short" })).toBe(false);
     expect(isMagazineSubscribeEnabled(full)).toBe(true);
+    expect(getSubscribeConfig({ ...full, MAGAZINE_SUBSCRIBE_ENABLED: "false" })).not.toBeNull();
   });
 
   it("defaults the table and trims a trailing slash off the url", () => {
@@ -126,6 +135,13 @@ describe("subscribe handler", () => {
       post({ email: "a@example.com", magazine: false, news: false, consent: true }),
     );
     expect((await response.json()).error.code).toBe("NOTHING_SELECTED");
+    expect(store.calls).toHaveLength(0);
+  });
+
+  it("does not collect news-only consent when news delivery is absent", async () => {
+    const store = new FakeStore();
+    const handle = createSubscribeHandler({ store, rateLimiter: limiter() });
+    expect((await handle(post({ email: "a@example.com", magazine: false, news: true, consent: true }))).status).toBe(400);
     expect(store.calls).toHaveLength(0);
   });
 
