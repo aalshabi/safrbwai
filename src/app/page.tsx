@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import { withFeaturedTikTok } from "@/lib/social/featured-tiktok";
 import { EditorialHome } from "@/components/editorial/front";
 import { Hero } from "@/components/home/hero";
@@ -46,6 +48,28 @@ export default async function HomePage() {
         <SocialHighlights tiktok={withFeaturedTikTok(tiktok)} x={x} />
         <Features />
       </EditorialHome>
+      <section className="border-y border-border bg-background py-10" aria-labelledby="inaugural-magazine-title" dir="rtl">
+        <div className="container mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-7 md:justify-start">
+          <Link href="/magazine/2027-01" aria-label="تصفح العدد التأسيسي من مجلة سافر بوعي">
+            <Image
+              src="/magazine/2027-01/cover.webp"
+              alt="غلاف العدد التأسيسي: وين نسافر في 2027؟"
+              width={160}
+              height={240}
+              className="rounded-md shadow-md"
+            />
+          </Link>
+          <div className="max-w-xl space-y-3 text-right">
+            <p className="text-sm font-semibold text-teal">مجلة سافر بوعي · العدد التأسيسي · يناير 2027</p>
+            <h2 id="inaugural-magazine-title" className="text-2xl font-bold text-foreground">وين نسافر في 2027؟</h2>
+            <p className="text-muted-foreground">18 صفحة من أفكار الوجهات ومقارنات تساعدك تختار رحلتك بوعي، دون إعلانات مدفوعة أو روابط عمولة.</p>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/magazine/2027-01" className="inline-flex min-h-11 items-center font-bold text-teal underline underline-offset-4">اقرأ العدد</Link>
+              <Link href="/magazine/2027-01/pdf" className="inline-flex min-h-11 items-center text-foreground underline underline-offset-4">تحميل PDF</Link>
+            </div>
+          </div>
+        </div>
+      </section>
       {isMagazineSubscribeEnabled() && (
         <section className="section">
           <div className="container mx-auto max-w-2xl">
