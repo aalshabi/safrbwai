@@ -75,6 +75,10 @@ export const RELATED_CONTENT: Readonly<Record<string, readonly ContentRef[]>> = 
     { kind: "guide", slug: "transit-and-baggage" },
     { kind: "insight", slug: "ai-trip-planning-human-review" },
   ],
+  "insight:saudia-flight-pass-real-cost": [
+    { kind: "guide", slug: "cancellation-and-changes" },
+    { kind: "guide", slug: "total-price-and-inclusions" },
+  ],
   "insight:uk-eta-saudi-travelers-2026": [
     { kind: "insight", slug: "schengen-2026-ees-etias-saudi-travelers" },
     { kind: "guide", slug: "before-travel-checklist" },
