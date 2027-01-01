@@ -63,8 +63,119 @@ const JNTO_DEPARTURE_TAX = "https://www.japan.travel/en/ca/news/japans-internati
 const NTA_DEPARTURE_TAX = "https://www.nta.go.jp/english/taxes/indirect/basic_knowledge.htm";
 const KYOTO_LODGING_TAX = "https://www.city.kyoto.lg.jp/gyozai/page/0000345893.html";
 const KYOTO_LODGING_TAX_GUIDE = "https://kyoto.travel/en/news/tax-change/";
+const SAUDIA_FLIGHT_PASS = "https://flightpass.saudia.com/ar-sa/sv/subscriptions";
+const SAUDIA_FLIGHT_PASS_TERMS =
+  "https://www.saudia.com/ar-SA/information/terms-and-conditions/flight-pass-terms-and-conditions";
+const SAUDIA_RIYADH_UPDATES = "https://www.saudia.com/ar-SA/travel-updates/riyadh-updates";
+const ARGAAM_FLIGHT_PASS = "https://www.argaam.com/en/article/articledetail/id/1860669";
+const AGBI_FLIGHT_PASS =
+  "https://www.agbi.com/aviation/2025/11/saudia-bets-on-subscription-model-to-attract-domestic-travellers/";
 
 export const TRAVEL_INSIGHTS: readonly TravelInsight[] = [
+  {
+    slug: "saudia-flight-pass-real-cost",
+    category: { ar: "التكلفة الكاملة", en: "Full trip cost" },
+    title: {
+      ar: "فلايت باس السعودية: السعر ثابت، لكن الالتزام سنة كاملة",
+      en: "Saudia Flight Pass: a fixed price, and a full-year commitment",
+    },
+    description: {
+      ar: "اشتراك للرحلات الداخلية يبدأ من 349 ريالًا كل ثلاثة أشهر، ومن 649 ريالًا بين الرياض وجدة. قبل أن تشترك: مسار واحد فقط، وضرائب خارج السعر، ورحلات تنتهي إن لم تستخدمها، ورسم للتغيير يقترب من ثمن الرحلة نفسها.",
+      en: "A domestic flight subscription starting at SAR 349 every three months, or SAR 649 between Riyadh and Jeddah. Before you subscribe: one route only, taxes on top, unused flights expire, and a change fee close to the price of the flight itself.",
+    },
+    publishedAt: "2027-01-01",
+    reviewedAt: "2027-01-01",
+    status: "published",
+    priority: 1,
+    sections: [
+      {
+        heading: { ar: "ما الخدمة؟ وهل هي جديدة؟", en: "What is it, and is it new?" },
+        body: {
+          ar: "«فلايت باس» اشتراك سنوي من الخطوط السعودية للرحلات الداخلية المباشرة على درجة الضيافة الأساسية بسعر ثابت. وهو ليس إعلانًا جديدًا: أطلقته الشركة في نوفمبر 2025 بالشراكة مع الهيئة السعودية للسياحة، ويتداول الناس أسعاره مجددًا هذه الأيام. تختار بين رحلتين أو 4 أو 6 رحلات كل ثلاثة أشهر، أو تدفع مرة واحدة مقابل 8 أو 16 أو 24 رحلة في السنة. وكل اتجاه يُحسب رحلة، فالذهاب والعودة رحلتان من رصيدك.",
+          en: "Flight Pass is an annual Saudia subscription for direct domestic flights in its basic economy fare at a fixed price. It is not a new announcement: the airline launched it in November 2025 with the Saudi Tourism Authority, and its prices are circulating again these days. You choose two, four, or six flights every three months, or pay once for 8, 16, or 24 flights a year. Each direction counts as one flight, so a round trip uses two.",
+        },
+        claimType: "fact",
+        checks: [],
+      },
+      {
+        heading: { ar: "كم تدفع بين الرياض وجدة؟", en: "What do you pay between Riyadh and Jeddah?" },
+        body: {
+          ar: "عرض موقع الاشتراك في 1 يناير 2027 ثلاث باقات ربع سنوية على هذا المسار: رحلتان بسعر 649 ريالًا، و4 رحلات بسعر 1,199، و6 رحلات بسعر 1,649. وهذه أسعار ترويجية للسنة الأولى فقط؛ والأسعار الأساسية المعلنة التي تُطبَّق عند التجديد هي 780 و1,485 و2,115 ريالًا. أما سعر 349 ريالًا المنتشر في الإعلانات فهو بداية الأسعار على مسارات أخرى. ويشمل السعر ضريبة القيمة المضافة، ولا يشمل ضرائب المطارات ورسومها ولا رسوم الناقل الإضافية، وتدفعها عند إصدار كل تذكرة.",
+          en: "On January 1, 2027, the subscription site showed three quarterly bundles on this route: two flights for SAR 649, four for SAR 1,199, and six for SAR 1,649. These are promotional prices for the first year only; the listed base prices that apply on renewal are SAR 780, 1,485, and 2,115. The advertised SAR 349 is the starting price on other routes. The price includes VAT but not airport taxes and fees or carrier surcharges, which you pay each time a ticket is issued.",
+        },
+        claimType: "fact",
+        checks: [],
+      },
+      {
+        heading: { ar: "المشكلة ليست في السعر، بل في الشروط", en: "The issue is not the price but the terms" },
+        body: {
+          ar: "العقد مدته 12 شهرًا، والإلغاء دون رسوم متاح خلال أول 7 أيام فقط وبشرط ألّا تصدر أي تذكرة. الاشتراك لمسار واحد بين مدينتين، وتُستثنى منه الدوادمي ونيوم ورفحاء والبحر الأحمر ووادي الدواسر. ويلزمك الحجز قبل السفر بثلاثة أيام على الأقل، فلا يفيدك في السفر الطارئ. وفي الدفع ربع السنوي تنتهي الرحلات التي لم تستخدمها بنهاية كل دورة ولا تُرحَّل. وبعد السنة الأولى يتجدد الاشتراك تلقائيًا ما لم توقف التجديد قبل نهايته بشهر. ويمكنك إضافة مستفيدين بحسب الباقة (ولا تسمح باقة الرحلتين بأي مستفيد)، لكنهم يستهلكون من رصيدك نفسه ولا يمكن استبدالهم حتى نهاية الاشتراك.",
+          en: "The contract runs 12 months, and cancelling free of charge is possible only within the first 7 days and only if no ticket has been issued. The subscription covers one route between two cities, and Dawadmi, NEOM, Rafha, Red Sea, and Wadi Al-Dawasir are excluded. You must book at least three days before departure, so it does not help with urgent travel. On quarterly payment, unused flights expire at the end of each cycle and do not roll over. After the first year it renews automatically unless you stop renewal a month before it ends. You can add beneficiaries depending on the bundle (the two-flight bundle allows none), but they use your same balance and cannot be replaced until the subscription ends.",
+        },
+        claimType: "fact",
+        checks: [],
+      },
+      {
+        heading: { ar: "احسبها: كم تكلفك رحلة واحدة غيّرت موعدها؟", en: "Do the math: what does one changed flight cost?" },
+        body: {
+          ar: "أصغر باقة بين الرياض وجدة تعني 649 × 4 = 2,596 ريالًا في السنة مقابل 8 رحلات، أي 324.50 ريالًا للرحلة قبل ضرائب المطارات. ورسم تغيير الموعد 250 ريالًا تُضاف إليه ضريبة القيمة المضافة، أي 287.50 ريالًا بنسبة 15٪. معنى ذلك أن تغيير موعد رحلة واحدة يكلفك قرابة 89٪ من ثمنها. أما رسم إلغاء الرحلة فوجدنا فيه تعارضًا على موقعَي الشركة: 300 ريال في صفحة الشروط والأحكام، و400 ريال في الأسئلة الشائعة على موقع الاشتراك، قبل الضريبة في الحالتين. وتقول الشركة نفسها إن الاشتراك لا يضمن أن يكون دائمًا أقل من سعر الدرجة الأساسية.",
+          en: "The smallest Riyadh–Jeddah bundle means 649 × 4 = SAR 2,596 a year for 8 flights, or SAR 324.50 per flight before airport taxes. Changing a date costs SAR 250 plus VAT, or SAR 287.50 at 15%. So changing one flight costs about 89% of its price. On the fee for cancelling a flight, the company's two sites disagree: SAR 300 on the terms page and SAR 400 in the FAQ on the subscription site, both before VAT. The airline itself says the subscription is not guaranteed to always cost less than the basic fare.",
+        },
+        claimType: "inference",
+        checks: [],
+      },
+      {
+        heading: { ar: "قبل أن تشترك", en: "Before you subscribe" },
+        body: {
+          ar: "الأقرب أن يناسبك الاشتراك إذا كنت تسافر على المسار نفسه كل ثلاثة أشهر بمواعيد تعرفها مبكرًا، خاصة في المواسم. وإن كانت مواعيدك تتغير كثيرًا أو تتنقل بين مدن مختلفة، فالتذاكر المفردة قد تكون أوفر لك.",
+          en: "The subscription most likely suits you if you fly the same route every three months on dates you know early, especially in peak seasons. If your dates change often or you move between different cities, single tickets may cost you less.",
+        },
+        claimType: "recommendation",
+        checks: [
+          { ar: "عُدّ رحلاتك الفعلية على هذا المسار في آخر 12 شهرًا، ولا تشترك بعدد تتمنى أن تسافره.", en: "Count the flights you actually took on this route in the past 12 months; do not subscribe for the number you hope to take." },
+          { ar: "قارن سعر الرحلة في الباقة بعد إضافة ضرائب المطار ورسومه بسعر التذكرة المفردة النهائي في التواريخ نفسها.", en: "Compare the bundle's per-flight price plus airport taxes and fees with the final single-ticket price on the same dates." },
+          { ar: "اشترك في بداية الشهر: الشهر الذي تشترك فيه يُحسب كاملًا ضمن دورة الفوترة.", en: "Subscribe early in the month: the month you join counts in full toward the billing cycle." },
+          { ar: "اسأل السعودية كتابيًا عن رسم إلغاء الرحلة، لأن الرقمين المنشورين مختلفان.", en: "Ask Saudia in writing for the flight cancellation fee, because the two published figures differ." },
+          { ar: "ضع تذكيرًا قبل نهاية الاشتراك بأكثر من شهر إن لم ترغب في التجديد بالسعر الأساسي.", en: "Set a reminder more than a month before the end if you do not want to renew at the base price." },
+          { ar: "إن كان مسارك يبدأ من الرياض أو ينتهي فيها، فتأكد من المطار قبل الحجز: تذكر صفحة التحديثات لدى السعودية، وهي بلا تاريخ، تسيير رحلات للرياض عبر مطار القصيم مع حافلة.", en: "If your route starts or ends in Riyadh, confirm the airport before booking: Saudia's undated updates page says it is operating Riyadh flights via Qassim airport with a bus transfer." },
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: { ar: "فلايت باس: الباقات والأسعار والأسئلة الشائعة", en: "Flight Pass: bundles, prices, and FAQ" },
+        publisher: "Saudia",
+        href: SAUDIA_FLIGHT_PASS,
+        sourceType: "official",
+      },
+      {
+        label: { ar: "فلايت باس: الشروط والأحكام وجدول الرسوم", en: "Flight Pass: terms, conditions, and fee table" },
+        publisher: "Saudia",
+        href: SAUDIA_FLIGHT_PASS_TERMS,
+        sourceType: "official",
+      },
+      {
+        label: { ar: "مستجدات الرحلات من الرياض وإليها", en: "Updates on flights to and from Riyadh" },
+        publisher: "Saudia",
+        href: SAUDIA_RIYADH_UPDATES,
+        sourceType: "official",
+      },
+      {
+        label: { ar: "السعودية تطلق «فلايت باس» بأسعار ثابتة", en: "Saudia launches ‘Flight Pass’ at fixed prices" },
+        publisher: "Argaam",
+        href: ARGAAM_FLIGHT_PASS,
+        publishedAt: "2025-11-20",
+        sourceType: "editorial",
+      },
+      {
+        label: { ar: "السعودية تجرّب نموذج الاشتراك للسفر الداخلي", en: "Saudia takes on a subscription model for domestic travel" },
+        publisher: "AGBI",
+        href: AGBI_FLIGHT_PASS,
+        publishedAt: "2025-11-25",
+        sourceType: "trade",
+      },
+    ],
+  },
   {
     slug: "uk-eta-saudi-travelers-2026",
     category: { ar: "التأشيرات والدخول", en: "Visas and entry" },
@@ -79,7 +190,7 @@ export const TRAVEL_INSIGHTS: readonly TravelInsight[] = [
     publishedAt: "2026-11-02",
     reviewedAt: "2026-11-02",
     status: "published",
-    priority: 1,
+    priority: 2,
     sections: [
       {
         heading: { ar: "ما هو التصريح، وأين يسري؟", en: "What it is, and where it applies" },
@@ -162,7 +273,7 @@ export const TRAVEL_INSIGHTS: readonly TravelInsight[] = [
     publishedAt: "2026-10-14",
     reviewedAt: "2026-10-14",
     status: "published",
-    priority: 2,
+    priority: 3,
     sections: [
       {
         heading: { ar: "ما الذي رُصد؟", en: "What was reported?" },
@@ -228,7 +339,7 @@ export const TRAVEL_INSIGHTS: readonly TravelInsight[] = [
     publishedAt: "2026-10-14",
     reviewedAt: "2026-10-14",
     status: "published",
-    priority: 3,
+    priority: 4,
     sections: [
       {
         heading: { ar: "ماذا تعني الجائزة؟", en: "What does the award mean?" },
@@ -294,7 +405,7 @@ export const TRAVEL_INSIGHTS: readonly TravelInsight[] = [
     publishedAt: "2026-10-14",
     reviewedAt: "2026-10-14",
     status: "published",
-    priority: 4,
+    priority: 5,
     sections: [
       {
         heading: { ar: "أين وصل الاستخدام؟", en: "Where does adoption stand?" },
@@ -360,7 +471,7 @@ export const TRAVEL_INSIGHTS: readonly TravelInsight[] = [
     publishedAt: "2026-10-21",
     reviewedAt: "2026-10-21",
     status: "published",
-    priority: 5,
+    priority: 6,
     sections: [
       {
         heading: { ar: "ماذا حدث؟", en: "What happened?" },
@@ -456,7 +567,7 @@ export const TRAVEL_INSIGHTS: readonly TravelInsight[] = [
     publishedAt: "2026-10-21",
     reviewedAt: "2026-10-21",
     status: "published",
-    priority: 6,
+    priority: 7,
     sections: [
       {
         heading: { ar: "ما الذي تغيّر؟", en: "What changed?" },
@@ -551,7 +662,7 @@ export const TRAVEL_INSIGHTS: readonly TravelInsight[] = [
     publishedAt: "2026-10-21",
     reviewedAt: "2026-10-21",
     status: "published",
-    priority: 7,
+    priority: 8,
     sections: [
       {
         heading: { ar: "ضريبة المغادرة", en: "The departure tax" },
