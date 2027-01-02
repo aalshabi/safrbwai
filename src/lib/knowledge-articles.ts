@@ -22,6 +22,11 @@ export interface ArticleSection {
   list?: string[];
 }
 
+export interface ArticleSource {
+  label: Bi;
+  href: string;
+}
+
 export interface KnowledgeArticle {
   /** URL segment under /knowledge */
   slug: string;
@@ -33,6 +38,7 @@ export interface KnowledgeArticle {
   /** the short answer, before any detail */
   answer: Bi;
   sections: Record<Locale, ArticleSection[]>;
+  sources: ArticleSource[];
   /** last reviewed, ISO date */
   updated: string;
 }
@@ -42,47 +48,47 @@ export const knowledgeArticles: KnowledgeArticle[] = [
     slug: "fake-hotel-reviews",
     entryId: "h1",
     title: {
-      ar: "كيف تكشف المراجعات المزيفة قبل الحجز",
-      en: "How to spot fake hotel reviews before booking",
+      ar: "كيف تفحص مراجعات الفندق قبل الحجز",
+      en: "How to evaluate hotel reviews before booking",
     },
     summary: {
-      ar: "التقييم العام لا يكفي. ست إشارات تفصل المراجعة الحقيقية عن المزيّفة، وطريقة قراءة التعليقات السلبية قبل أن تدفع.",
-      en: "The overall score is not enough. Six signals that separate a real review from a planted one, and how to read the negative ones before you pay.",
+      ar: "التقييم العام لا يكفي. ست إشارات تستحق الفحص، وطريقة لمقارنة المراجعات قبل الحجز دون الجزم بأنها مزيفة.",
+      en: "The overall score is not enough. Six signals worth checking, and a way to compare reviews without claiming certainty about fakes.",
     },
     answer: {
-      ar: "لا تقرأ التقييم العام، اقرأ التوزيع. افتح أسوأ عشر مراجعات أولاً: إذا تكررت الشكوى نفسها عند ثلاثة أشخاص مختلفين فهي صفة في الفندق، لا مزاج نزيل.",
-      en: "Do not read the overall score; read the distribution. Open the ten worst reviews first: if the same complaint appears from three different people, it is a property of the hotel, not one guest's mood.",
+      ar: "اقرأ التعليقات الحديثة والسلبية والإيجابية من أكثر من منصة، وقارن الشكاوى المتكررة بتفاصيلها. لا تكفي علامة واحدة لإثبات أن مراجعة مزيفة أو أن مشكلة عامة في الفندق.",
+      en: "Read recent, negative and positive reviews across more than one platform, and compare repeated complaints in context. No single signal proves a review fake or a hotel-wide problem.",
     },
     sections: {
       ar: [
         {
           h: "لماذا يخدعك الرقم العام",
-          p: "التقييم العام متوسط، والمتوسط يخفي الطرفين. فندق تقييمه 9.2 قد يكون ممتازاً في الغرف وسيئاً في العزل الصوتي، والرقم الواحد لا يفرّق. والمسافر يحجز بناءً على الرقم، ثم يكتشف المشكلة ليلة الوصول.",
+          p: "التقييم العام متوسط قد يخفي اختلاف تجارب النزلاء. قد تمدح مراجعات الغرف وتنتقد أخرى العزل الصوتي؛ اقرأ التفاصيل التي تهم رحلتك بدل الاعتماد على الرقم وحده.",
         },
         {
-          h: "ست إشارات تكشف المراجعة المزيفة",
+          h: "ست إشارات تستحق الفحص",
           list: [
             "تركّز التواريخ: عشرات المراجعات الممتازة في أيام متقاربة، ثم صمت طويل.",
-            "لغة عامة بلا تفاصيل: «مكان رائع، خدمة ممتازة» بلا ذكر رقم غرفة ولا موظف ولا موقف محدد.",
+            "لغة عامة متكررة بلا وصف لتجربة الإقامة؛ غياب التفاصيل وحده ليس دليل تزوير.",
             "مديح للفندق كاسم تجاري لا كتجربة: تكرار الاسم الكامل للفندق داخل نص المراجعة.",
-            "حسابات بمراجعة واحدة يتيمة، كلها لفنادق في المدينة نفسها.",
-            "ردود إدارة منسوخة حرفياً على مراجعات مختلفة.",
+            "سجل حساب محدود أو نمط مراجعات متشابه؛ افحصه في سياق المنصة.",
+            "ردود إدارة متطابقة على شكاوى مختلفة؛ قد تدل على ضعف معالجة الشكاوى.",
             "تناقض بين النجوم والنص: خمس نجوم مع نص يذكر مشكلة لم تُحل.",
           ],
         },
         {
-          h: "اقرأ السلبي أولاً — وبهذا الترتيب",
+          h: "اقرأ السلبي والحديث — وبهذا الترتيب",
           list: [
-            "رتّب المراجعات من الأدنى تقييماً، لا من الأحدث.",
-            "اقرأ عشراً، وسجّل كل شكوى في سطر.",
+            "اقرأ المراجعات الحديثة ثم السلبية والإيجابية، ولا تكتفِ بالتقييم العام.",
+            "سجّل الشكاوى التي تهم نوع غرفتك وتواريخ رحلتك.",
             "احذف ما يخص الذوق الشخصي (لون الأثاث، نوع الإفطار).",
-            "ما تبقى وتكرر عند ثلاثة أشخاص أو أكثر: هذه حقائق عن المكان.",
-            "اسأل نفسك: هل أحتمل هذه الحقيقة سبع ليالٍ؟",
+            "قارن الشكوى المتكررة بتواريخ الإقامة ونوع الغرفة ومراجعات منصات أخرى؛ التكرار إشارة للفحص وليس إثباتًا.",
+            "اسأل نفسك: هل أتحمل هذه المشكلة المحتملة طوال مدة إقامتي؟",
           ],
         },
         {
           h: "الشكاوى التي لا تُحتمل عادةً",
-          p: "الضجيج والعزل الصوتي، وضعف ضغط الماء، والمصعد الواحد في مبنى مرتفع، وقرب الغرف من شارع ليلي أو مصعد خدمة. هذه لا تتغيّر بتغيير غرفة، وغالباً لا يُنصفك فيها الفندق لأنها في تصميم المبنى نفسه.",
+          p: "الضجيج وضعف ضغط الماء وقرب بعض الغرف من المصعد أو الشارع قد تؤثر في راحتك. تحقق من نوع الغرفة وموقعها؛ أحيانًا يمكن معالجة المشكلة بتغيير الغرفة، وأحيانًا لا.",
         },
         {
           h: "قبل أن تدفع",
@@ -92,32 +98,32 @@ export const knowledgeArticles: KnowledgeArticle[] = [
       en: [
         {
           h: "Why the overall number misleads",
-          p: "The overall score is an average, and an average hides both ends. A hotel at 9.2 can be excellent in the rooms and poor at sound insulation, and a single figure will not tell them apart. Travelers book on the number, then meet the problem on arrival night.",
+          p: "An overall score is an average that can hide differences between guests' experiences. Some reviews may praise the rooms while others mention noise; read the details relevant to your trip instead of relying on one number.",
         },
         {
-          h: "Six signals of a planted review",
+          h: "Six signals worth checking",
           list: [
             "Clustered dates: dozens of glowing reviews within days of each other, then a long silence.",
-            "Generic language with no specifics: no room number, no staff member, no particular moment.",
+            "Repeated generic praise without a description of the stay; lack of detail alone does not prove a fake.",
             "Praise for the brand rather than the stay: the hotel's full name repeated inside the review text.",
-            "Accounts with a single review, all for hotels in the same city.",
-            "Management replies copied word for word across different reviews.",
+            "Limited account history or similar review patterns; assess them in the platform's context.",
+            "Identical management replies to different complaints; these may indicate poor complaint handling.",
             "Stars that contradict the text: five stars alongside an unresolved problem.",
           ],
         },
         {
-          h: "Read the negative first, in this order",
+          h: "Read recent and negative reviews, in context",
           list: [
-            "Sort by lowest rating, not by most recent.",
-            "Read ten, and write each complaint on one line.",
+            "Read recent, negative and positive reviews, not just the overall score.",
+            "Note complaints relevant to your room type and travel dates.",
             "Strike out anything that is personal taste (furniture colour, breakfast style).",
-            "What remains, repeated by three or more people, is a fact about the place.",
-            "Ask yourself: can I live with this fact for seven nights?",
+            "Compare repeated complaints against stay dates, room types and other platforms; repetition is a prompt to check, not proof.",
+            "Ask yourself: could I live with this possible problem for my stay?",
           ],
         },
         {
           h: "Complaints that usually cannot be lived with",
-          p: "Noise and sound insulation, weak water pressure, a single lift in a tall building, rooms beside a night-time street or a service lift. These do not change with a room change, and the hotel often cannot make them right, because they sit in the design of the building.",
+          p: "Noise, weak water pressure and rooms near a lift or busy street may affect your stay. Check the room type and location; a room change may help in some cases but not others.",
         },
         {
           h: "Before you pay",
@@ -125,7 +131,11 @@ export const knowledgeArticles: KnowledgeArticle[] = [
         },
       ],
     },
-    updated: "2026-12-25",
+    sources: [
+      { label: { ar: "وزارة التجارة: أحكام نظام حماية المستهلك", en: "Saudi Ministry of Commerce: consumer protection provisions" }, href: "https://mc.gov.sa/ar/cps/Pages/new-provisions.aspx" },
+      { label: { ar: "لجنة التجارة الفيدرالية: تقييم المراجعات", en: "FTC: how to evaluate online reviews" }, href: "https://consumer.ftc.gov/articles/how-evaluate-online-reviews" },
+    ],
+    updated: "2026-12-31",
   },
   {
     slug: "hidden-hotel-fees",
@@ -139,8 +149,8 @@ export const knowledgeArticles: KnowledgeArticle[] = [
       en: "The nightly rate is not what you will pay. The charges added at checkout, and where to find them before you press book.",
     },
     answer: {
-      ar: "قارن التكلفة الكلية للإقامة، لا سعر الليلة. وافتح صفحة الشروط قبل الدفع: الرسوم التي تُضاف لاحقاً مكتوبة فيها، لكنها خارج الرقم الكبير.",
-      en: "Compare the total cost of the stay, not the nightly rate. Open the terms page before paying: the charges added later are written there, outside the big number.",
+      ar: "قارن التكلفة الكلية للإقامة، لا سعر الليلة. راجع الإجمالي والشروط وما يُدفع في الفندق، واسأل عن أي رسم لا يظهر بوضوح قبل الدفع.",
+      en: "Compare the total stay cost, not just the nightly rate. Check the total, terms and charges payable at the property, and ask about any unclear fee before paying.",
     },
     sections: {
       ar: [
@@ -171,7 +181,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
         },
         {
           h: "سطر واحد يغيّر كل شيء",
-          p: "«غير قابل للاسترداد» ليست خصماً، بل مخاطرة تشتريها. تغيير تاريخ واحد قد يعني دفع الليلة مرتين. اقرأ هذا السطر قبل أن تفرح بالسعر — ومكانه عادة تحت السعر بخط أصغر منه.",
+          p: "«غير قابل للاسترداد» شرط مهم عند مقارنة الأسعار. قد يترتب على تغيير التاريخ مبلغ إضافي أو خسارة قيمة الحجز بحسب السياسة. اقرأ شروط السعر نفسها قبل الدفع، أينما عُرضت.",
         },
         {
           h: "ماذا تفعل عند المغادرة",
@@ -206,7 +216,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
         },
         {
           h: "One line that changes everything",
-          p: "Non-refundable is not a discount; it is a risk you are buying. A single date change can mean paying that night twice. Read the line before you celebrate the price — it usually sits under the rate, in smaller type than the rate.",
+          p: "Non-refundable is an important condition when comparing rates. A date change may add a charge or forfeit the booking value, depending on the policy. Read the rate terms wherever they are shown before paying.",
         },
         {
           h: "At checkout",
@@ -214,14 +224,18 @@ export const knowledgeArticles: KnowledgeArticle[] = [
         },
       ],
     },
-    updated: "2026-12-25",
+    sources: [
+      { label: { ar: "وزارة السياحة: حقوق السائح ومستند الحجز", en: "Saudi Ministry of Tourism: booking document and tourist rights" }, href: "https://cdn.mt.gov.sa/files/A360/TouristsRights-EN.pdf" },
+      { label: { ar: "وزارة التجارة: أحكام نظام حماية المستهلك", en: "Saudi Ministry of Commerce: consumer protection provisions" }, href: "https://mc.gov.sa/ar/cps/Pages/new-provisions.aspx" },
+    ],
+    updated: "2026-12-31",
   },
   {
     slug: "fake-transit-trick",
     entryId: "f1",
     title: {
-      ar: "الترانزيت الوهمي: كيف تصير التذكرة الرخيصة أغلى رحلة",
-      en: "Fake transit: how the cheap ticket becomes the costly trip",
+      ar: "الحجز المنفصل في الترانزيت: احسب التكلفة والمخاطرة",
+      en: "Separate tickets in transit: count the cost and risk",
     },
     summary: {
       ar: "السعر المعروض ليس سعر رحلتك. أربعة بنود تحوّل أرخص تذكرة إلى الأغلى، وكيف تحسبها قبل أن تقارن.",
@@ -235,7 +249,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
       ar: [
         {
           h: "من أين يأتي الفرق",
-          p: "محركات البحث ترتّب النتائج بالسعر المعروض، وهو سعر المقعد وحده. وكل ما عداه يُضاف لاحقاً أو يُدفع في المطار. فيبدو خيار أرخص بمئات، ثم ينتهي أغلى من المباشر بعد جمع البنود.",
+          p: "قد لا يشمل السعر المعروض ما تحتاجه من أمتعة أو اختيار مقاعد أو انتقال بين مطارين. افحص تفاصيل كل خيار وشروطه قبل مقارنة الإجمالي.",
         },
         {
           h: "البنود الأربعة",
@@ -248,14 +262,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
         },
         {
           h: "فخ المطارين",
-          p: "بعض المدن فيها أكثر من مطار. والحجز الذي يهبط في مطار ويقلع من آخر يعني نقلاً برياً على حسابك، وأحياناً دخولاً وخروجاً من الحدود. وإذا تأخرت الرحلة الأولى فأنت وحدك — لأن القطعتين تذكرتان منفصلتان لا رحلة واحدة.",
+          p: "بعض المدن فيها أكثر من مطار. تغيير المطار قد يتطلب نقلًا بريًا وإجراءات دخول بحسب المسار والجواز. تحقق أيضًا هل الرحلتان على حجز واحد أم حجزين منفصلين؛ تغيير المطار وحده لا يحدد ذلك.",
         },
         {
           h: "اختبار التذكرة الواحدة",
           list: [
             "اسأل: هل القطعتان على تذكرة واحدة أم حجزين منفصلين؟",
-            "على تذكرة واحدة، شركة الطيران مسؤولة عن إيصالك إن تأخرت القطعة الأولى.",
-            "على حجزين منفصلين، تأخر ساعة واحد يعني شراء تذكرة جديدة.",
+            "إذا كان الربط ضمن حجز واحد، اطلب من الناقل تحديد خيارات إعادة الحجز عند فوات الربط؛ الحقوق تختلف بحسب المسار والنظام المعمول به.",
+            "إذا كانا حجزين منفصلين، تحقق من سياسة كل ناقل واترك وقتًا كافيًا؛ قد تحتاج إلى تذكرة جديدة إذا فاتتك الرحلة الثانية.",
             "تحقق من اسم المطار، لا اسم المدينة، في كل قطعة.",
           ],
         },
@@ -267,7 +281,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
       en: [
         {
           h: "Where the gap comes from",
-          p: "Search engines rank by the advertised fare, which covers the seat alone. Everything else is added later or paid at the airport. So an option looks hundreds cheaper, then ends up above the direct flight once the items are counted.",
+          p: "The displayed fare may exclude bags, seat selection or a transfer between airports that you need. Check each option's details and conditions before comparing totals.",
         },
         {
           h: "The four items",
@@ -280,14 +294,14 @@ export const knowledgeArticles: KnowledgeArticle[] = [
         },
         {
           h: "The two-airport trap",
-          p: "Some cities have more than one airport. A booking that lands at one and departs from another means a ground transfer at your cost, sometimes crossing a border in and out. And if the first leg is late you are on your own, because the two legs are separate tickets rather than one journey.",
+          p: "Some cities have more than one airport. Changing airports may require ground transport and entry formalities depending on your route and passport. Also check whether the flights are on one reservation or separate bookings; the airport change alone does not determine this.",
         },
         {
           h: "The single-ticket test",
           list: [
             "Ask: are both legs on one ticket, or two separate bookings?",
-            "On one ticket, the airline owes you onward carriage when the first leg is late.",
-            "On two bookings, an hour's delay can mean buying a new ticket.",
+            "On one reservation, ask the carrier about rebooking options after a missed connection; rights vary by route and applicable rules.",
+            "On separate bookings, check each carrier's terms and leave enough time; a missed second flight may require a new ticket.",
             "Check the airport name, not the city name, on every leg.",
           ],
         },
@@ -297,7 +311,11 @@ export const knowledgeArticles: KnowledgeArticle[] = [
         },
       ],
     },
-    updated: "2026-12-25",
+    sources: [
+      { label: { ar: "الاتحاد الأوروبي: حقوق المسافر عند فوات رحلة ربط ضمن حجز واحد", en: "Your Europe: missed connecting flights on a single reservation" }, href: "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm" },
+      { label: { ar: "IATA: إرشادات الأمتعة بين الناقلين والحجوزات المنفصلة", en: "IATA: interline baggage guidance and separate tickets" }, href: "https://www.iata.org/contentassets/e7a533819be440edbb1e49da96e0f2a8/guidance-document-on-baggage-standards-for-interline.pdf" },
+    ],
+    updated: "2026-12-31",
   },
   {
     slug: "seat-and-baggage-rules",
@@ -324,8 +342,8 @@ export const knowledgeArticles: KnowledgeArticle[] = [
           h: "اختلاف الحدود داخل الرحلة نفسها",
           list: [
             "رحلة بقطعتين على شركتين قد يكون لكل قطعة نظام أمتعة مختلف.",
-            "القطعة الداخلية القصيرة غالباً أقسى من الدولية الطويلة.",
-            "الأقسى بينهما هو ما يحكم رحلتك عملياً، فخطّط عليه.",
+            "قد تختلف حدود القطعة الداخلية عن الدولية بحسب الناقل والتذكرة.",
+            "استخدم حدود كل مقطع عند التخطيط، واسأل الناقل عن تطبيق قواعد الأمتعة على رحلتك كاملة.",
             "تحقق من كل قطعة على حدة، لا من الحجز كاملاً.",
           ],
         },
@@ -356,8 +374,8 @@ export const knowledgeArticles: KnowledgeArticle[] = [
           h: "Limits differ within one trip",
           list: [
             "A trip with two legs on two carriers can carry two different baggage systems.",
-            "The short domestic leg is often stricter than the long international one.",
-            "The stricter of the two governs your trip in practice, so plan against it.",
+            "Domestic and international legs may have different limits depending on carrier and ticket.",
+            "Plan for each leg's limits, and ask the carrier which baggage rules apply to the full itinerary.",
             "Check each leg on its own, not the booking as a whole.",
           ],
         },
@@ -380,7 +398,11 @@ export const knowledgeArticles: KnowledgeArticle[] = [
         },
       ],
     },
-    updated: "2026-12-25",
+    sources: [
+      { label: { ar: "الهيئة العامة للطيران المدني: حقوق المسافرين والأمتعة", en: "GACA: passenger rights and baggage" }, href: "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Consumer-Protection/Passenger-Rights-Protection-Regulations-EN.pdf" },
+      { label: { ar: "IATA: مركز السفر", en: "IATA Travel Centre" }, href: "https://www.iata.org/en/travel-centre/" },
+    ],
+    updated: "2026-12-31",
   },
   {
     slug: "esim-abroad-checklist",
@@ -420,7 +442,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
           list: [
             "بعض الباقات تبدأ عند التفعيل، وبعضها عند أول اتصال بالشبكة في الوجهة.",
             "لو بدأت عند الشراء، فأيام ما قبل السفر تُحتسب عليك.",
-            "ركّب الشريحة في البيت لكن أجّل التفعيل حتى الوصول، إن سمح النظام بذلك.",
+            "ثبّت الشريحة في البيت إذا سمحت تعليمات المزوّد، وتحقق متى تبدأ صلاحيتها؛ أجّل تشغيل بياناتها حتى الوصول إذا كانت الصلاحية تبدأ عند التفعيل.",
           ],
         },
         {
@@ -429,7 +451,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
         },
         {
           h: "قبل أن تغادر البيت",
-          p: "فعّل الشريحة وتأكد أنها تعمل وأنت ما زلت على شبكتك المنزلية — فحل مشكلة قبل السفر أسهل من حلها في صالة الوصول بلا إنترنت. وأبقِ شريحتك الأصلية فعّالة للمكالمات والرسائل إن كنت تحتاج رموز التحقق.",
+          p: "تأكد من تثبيت الشريحة وظهورها في إعدادات جهازك وأنت متصل بالإنترنت. لا تبدأ صلاحية الباقة مبكرًا لمجرد اختبارها؛ اتبع تعليمات المزوّد، وأبقِ شريحتك الأصلية للمكالمات والرسائل إن احتجت رموز التحقق، مع مراجعة رسوم التجوال وإيقاف بياناتها عند عدم الحاجة.",
         },
       ],
       en: [
@@ -454,7 +476,7 @@ export const knowledgeArticles: KnowledgeArticle[] = [
           list: [
             "Some plans start at activation, others at first connection in the destination.",
             "If it starts at purchase, the days before you travel are counted against you.",
-            "Install at home but hold off activation until arrival, where the plan allows it.",
+            "Install at home if the provider permits it, check when validity starts, and delay travel-data use until arrival if activation starts the validity clock.",
           ],
         },
         {
@@ -463,11 +485,15 @@ export const knowledgeArticles: KnowledgeArticle[] = [
         },
         {
           h: "Before you leave the house",
-          p: "Activate and confirm it works while still on your home network — a problem is easier to solve before the trip than in an arrivals hall with no internet. Keep your original line active for calls and messages if you need verification codes.",
+          p: "Check that the eSIM is installed and visible in your device settings while you still have internet. Do not start the plan's validity early just to test it; follow the provider's instructions. Keep your home line for calls and verification messages if needed, check roaming charges, and turn off its data when unnecessary.",
         },
       ],
     },
-    updated: "2026-12-25",
+    sources: [
+      { label: { ar: "Apple: استخدام eSIM أثناء السفر", en: "Apple: use eSIM while traveling" }, href: "https://support.apple.com/en-gb/118227" },
+      { label: { ar: "Apple: إعداد الخدمة الخلوية على iPhone", en: "Apple: set up cellular service on iPhone" }, href: "https://support.apple.com/en-sa/guide/iphone/iph3f11fba92/ios" },
+    ],
+    updated: "2026-12-31",
   },
 ];
 

@@ -16,6 +16,7 @@ const UI = {
     toolCta: "افتح أداة مراجعة العرض",
     disclaimer:
       "هذه الصفحة مبادئ عامة للمراجعة قبل الحجز، وليست ضماناً لصحة أي عرض أو بائع. تحقّق دائماً من شروط حجزك نفسه.",
+    sourcesLabel: "المصادر",
   },
   en: {
     answerLabel: "In short",
@@ -26,6 +27,7 @@ const UI = {
     toolCta: "Open the offer review tool",
     disclaimer:
       "This page sets out general principles for reviewing before booking. It does not guarantee any offer or any seller. Always check the terms of your own booking.",
+    sourcesLabel: "Sources",
   },
 } as const;
 
@@ -87,6 +89,19 @@ export function KnowledgeArticleView({ article }: { article: KnowledgeArticle })
               </section>
             ))}
           </div>
+
+          <section className="mt-10 border-t border-border pt-6" aria-label={ui.sourcesLabel}>
+            <h2 className="font-display text-lg font-bold text-foreground">{ui.sourcesLabel}</h2>
+            <ul className="mt-3 space-y-2 text-sm">
+              {article.sources.map((source) => (
+                <li key={source.href}>
+                  <a href={source.href} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:opacity-80">
+                    {source.label[locale]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           <div className="mt-12 rounded-2xl border border-border bg-card p-6">
             <h2 className="font-display text-lg font-bold text-foreground">{ui.toolTitle}</h2>

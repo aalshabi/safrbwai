@@ -42,10 +42,10 @@ export const knowledgeBase: KnowledgeEntry[] = [
   {
     id: "h1",
     category: "hotels",
-    title: { ar: "كيف تكشف المراجعات المزيفة", en: "How to spot fake hotel reviews" },
+    title: { ar: "كيف تفحص مراجعات الفندق", en: "How to evaluate hotel reviews" },
     summary: {
-      ar: "توزيع التواريخ، لغة المراجعة، وردود الإدارة — ست إشارات تفصل الحقيقي عن المزيّف.",
-      en: "Date distribution, review language and management replies — six signals that separate real from fake.",
+      ar: "توزيع التواريخ، لغة المراجعة، وردود الإدارة — إشارات للفحص لا تثبت التزوير وحدها.",
+      en: "Date patterns, review language and management replies are signals to check, not proof of a fake.",
     },
     tags: ["reviews", "fake", "مراجعات", "مزيفة", "تقييمات", "ثقة", "ratings"],
   },
@@ -210,12 +210,12 @@ export const knowledgeBase: KnowledgeEntry[] = [
   {
     id: "f1",
     category: "flights",
-    title: { ar: "الترانزيت الوهمي: أكبر خدعة", en: "Fake transit: the biggest trick" },
+    title: { ar: "الحجز المنفصل في الترانزيت", en: "Separate tickets in transit" },
     summary: {
-      ar: "ترانزيت ١٤ ساعة يوصف كـ\"رحلة مريحة\" — كيف تكشفه قبل الحجز.",
-      en: "A 14-hour layover sold as a 'comfortable trip' — how to spot it before booking.",
+      ar: "قارن تكلفة الربط، وتحقق من تغيير المطار ومخاطر الحجزين المنفصلين قبل الدفع.",
+      en: "Compare connection costs, airport changes and the risk of separate bookings before paying.",
     },
-    tags: ["transit", "layover", "ترانزيت", "وهمي", "fake", "long", "طويل"],
+    tags: ["transit", "layover", "ترانزيت", "حجز منفصل", "مطار", "connection"],
   },
   {
     id: "f2",

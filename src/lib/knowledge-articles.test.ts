@@ -52,6 +52,17 @@ describe("knowledge articles", () => {
     }
   });
 
+  it("shows primary sources for each preview article", () => {
+    for (const article of knowledgeArticles) {
+      expect(article.sources.length, article.slug).toBeGreaterThan(0);
+      for (const source of article.sources) {
+        expect(source.href, article.slug).toMatch(/^https:\/\//);
+        expect(source.label.ar.length).toBeGreaterThan(0);
+        expect(source.label.en.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
   it("looks an article up by slug and by entry id", () => {
     const first = knowledgeArticles[0];
     expect(getArticleBySlug(first.slug)).toBe(first);
